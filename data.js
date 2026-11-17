@@ -144,12 +144,12 @@ const siteData = {
   // ── PUBLICATIONS PAGE ──────────────────────────────────────
   publications: {
     thesis: {
-      title:       "Long-run Performance Effects of Joint Ventures: European M&A in the Chemical and Pharmaceutical Sectors",
+      title:       "Long-run performance effects of joint ventures: A study on European chemical and pharmaceutical firms",
       institution: "KU Leuven",
       year:        "2025",
       degree:      "Master of Business Administration, Corporate Finance Track",
       honour:      "Cum Laude",
-      pdf:         "papers/mba-thesis-jv.pdf",
+      pdf:         "https://lib.is/lbsn9994646620801471",
       projectSlug: "jv-long-run-performance",
       dashboard:   "https://app.powerbi.com/view?r=eyJrIjoiNjRkYjhmNmUtMzI3Mi00OTg5LWI0MDAtMDhmODNlZmFhMWUzIiwidCI6ImMyYzI2MjIxLTY3ZDctNGUwZC05MDYwLWNmY2EyNjJjYzRmZSIsImMiOjl9",
       abstract:    "This study examines whether European parent firms engaging in joint ventures (chemical vs. pharmaceutical; 1998 to 2019) generate long-term abnormal returns. 36-month BHARs were computed for 102 firms and regression analysis was applied to test the role of profitability (ROA) and R&D intensity. Results show chemicals outperform over three years while pharma does not (difference not significant), and a skewness-adjusted test confirms no significant abnormal returns overall. ROA predicts BHAR in pharma (not chemicals), while R&D shows a weak negative relationship in pharma, suggesting investors may prioritize operational efficiency over R&D spend in that sector."
@@ -822,30 +822,263 @@ const siteData = {
   projects: [
     {
       slug:     "jv-long-run-performance",
-      kicker:   "Thesis · Replication package",
+      kicker:   "Thesis · Long-run event study",
       title:    "Do joint ventures create value for European parent firms?",
+      thesisTitle: "Long-run performance effects of joint ventures: A study on European chemical and pharmaceutical firms",
       question: "Do firms announcing European joint ventures earn abnormal returns over the three years that follow, and do pre-announcement profitability and R&D intensity predict those returns?",
       sample:   "102 parent firms (56 speciality chemicals, 46 pharmaceuticals) announcing joint ventures between 1998 and 2019.",
-      dataSource: null,   // TODO: SDC Platinum / Zephyr / Bloomberg — the first thing a committee asks.
+      dataSource: "Announcement data are drawn from Moody's Orbis M&A for 1998 to 2019, from which 249 candidate parents were screened to 102 following listing checks and news verification. Monthly closing prices are taken from S&P Capital IQ Pro, with gaps completed from Compustat Global. Firm-year accounting variables are taken from Moody's Orbis and collected on a firm-by-firm basis.",
       method: [
-        "36-month buy-and-hold abnormal returns (BHAR) against the STOXX Europe 600",
-        "Skewness-adjusted significance test (Lyon, Barber & Tsai) rather than a naive t-test on BHARs",
-        "Cross-sectional OLS of BHAR on pre-announcement ROA and R&D intensity, by sector"
+        "Thirty-six-month buy-and-hold abnormal returns (BHAR) measured against the STOXX Europe 600 and constructed month by month from closing prices.",
+        "Johnson's skewness-adjusted t statistic, following Lyon, Barber and Tsai (1999), in preference to a conventional t test, because the distribution of BHARs is skewed.",
+        "Cross-sectional ordinary least squares of BHAR on pre-announcement ROA and R&D intensity, estimated on the pooled sample and separately by sector.",
+        "Bootstrap inference on the skewness-adjusted statistic, with 1,000 resamples per sector, computed in R."
       ],
       result: [
-        "No significant abnormal returns across the pooled sample — average BHAR is indistinguishable from zero.",
-        "Chemicals average +4.2% against the benchmark, pharmaceuticals −2.5%. The gap is visible but not statistically conclusive at this sample size.",
-        "Prior ROA predicts higher BHAR in pharmaceuticals only; the relationship is absent in chemicals.",
-        "R&D intensity is negatively associated with long-run returns in pharmaceuticals, consistent with the mining-out hypothesis."
+        "H1a, that parent firms earn positive abnormal returns over three years, is not supported. Mean BHAR is 0.012 (t = 0.264, p = 0.396), which is not distinguishable from zero.",
+        "H1b, that chemical parents outperform pharmaceutical parents, is not supported. The chemical subsample averages +4.2% against the benchmark and the pharmaceutical subsample −2.5%, but the difference is not significant (p = 0.404).",
+        "H2a, that pre-announcement ROA predicts higher BHAR, is partially supported. The coefficient is positive and significant in the pooled sample (b = 1.93, p < 0.001), but it loses significance when the window is shortened to 24 months.",
+        "H2b, that the ROA effect is stronger in chemicals, is not supported. ROA is significant in the pharmaceutical subsample (b = 1.42, p = 0.045) and not in the chemical subsample (b = 2.00, p = 0.133).",
+        "H3, that R&D intensity reduces BHAR among pharmaceutical parents, is partially supported. The coefficient is negative (b = −1.74, p = 0.102) and increases in magnitude under a 24-month window."
       ],
       limits: [
-        "The sector gap cannot be distinguished from chance at n = 102; it is a pattern, not a finding.",
-        "A 36-month window and a single broad European benchmark carry well-known event-study biases.",
-        "No controls for deal size, JV ownership share, or announcement-period market conditions."
+        "Sectoral samples are small (56 chemical, 46 pharmaceutical), which limits the power available for the sub-sample tests.",
+        "The sectoral difference cannot be distinguished from sampling variation at n = 102; it is a pattern in the data rather than an established finding.",
+        "BHARs measured over long horizons are susceptible to confounding corporate events that occur inside the window.",
+        "Model misspecification and cross-correlated errors may inflate the reported p values (Kothari and Warner, 1997).",
+        "A 36-month window and a single broad European benchmark introduce the event-study biases documented in the long-run performance literature."
       ],
-      stack:    ["Excel", "Power BI", "DAX"],
-      repo:     null,   // TODO: port the BHAR + regression work to R or Python. This is the load-bearing artefact.
-      paper:    "papers/mba-thesis-jv.pdf",
+      provenance: "The command record presented below is not a reconstruction. Each SPSS output file stores the Notes attached to the procedures that produced it, and those Notes retain the command and subcommand lines. Thirty output files were examined, from which 170 distinct command lines were recovered. Every line marked [RECOVERED] is quoted from that record. Lines marked [RECONSTRUCTED] were written to join the recovered lines into a runnable program and are not evidence of what was originally executed.",
+      eventStudy: [
+        "Monthly return. The return on the firm's equity in each month of the window, computed from the monthly closing price as \\(R_t=(P_t-P_{t-1})/P_{t-1}\\).",
+        "Cumulative factor. The product of \\((1+R_t)\\) taken over the 36 months from the announcement date, so that the final value embodies the entire window.",
+        "Firm holding-period return. The cumulative factor at month 36 less one.",
+        "Benchmark holding-period return. The same construction applied to the STOXX Europe 600 index level over the corresponding 36 months.",
+        "Abnormal return. The firm's holding-period return less the benchmark's, computed for each firm and then averaged within sector.",
+        "Re-anchoring. Because each firm's window begins on its own announcement date, the index series is aligned to that firm's event month rather than shared across the sample."
+      ],
+      resultHeadline: {
+        value: "0.012",
+        unit: "",
+        label: "Mean 36-month BHAR, pooled sample",
+        detail: "t = 0.264, p = 0.396, n = 102. The estimate is not distinguishable from zero."
+      },
+      equations: [
+        {
+          number: "(1)",
+          label: "Buy-and-hold abnormal return for firm i",
+          tex: "\\mathrm{BHAR}_i=\\Big[\\prod_{t=1}^{36}(1+R_{i,t})-1\\Big]-\\Big[\\prod_{t=1}^{36}(1+R_{m,t})-1\\Big]"
+        },
+        {
+          number: "(2)",
+          label: "Sector mean abnormal return",
+          tex: "\\overline{\\mathrm{BHAR}}_{K}=\\frac{1}{N_{K}}\\sum_{i\\in K}\\mathrm{BHAR}_{i}"
+        },
+        {
+          number: "(3)",
+          label: "Skewness-adjusted test statistic",
+          tex: "t_{sk}=\\sqrt{n}\\Big(S+\\tfrac{1}{3}\\gamma S^{2}+\\tfrac{1}{6n}\\gamma\\Big),\\qquad S=\\frac{\\bar{x}}{s}"
+        },
+        {
+          number: "(4)",
+          label: "Model 1b, estimated by ordinary least squares",
+          tex: "\\mathrm{BHAR}_{i}=\\beta_{0}+\\beta_{1}\\ln(\\mathrm{TA}_{i})+\\beta_{2}\\,\\mathrm{Chem}_{i}+\\varepsilon_{i}"
+        }
+      ],
+      workedExample: {
+        tableNumber: "Table 1",
+        tableTitle: "Construction of the buy-and-hold abnormal return for BASF, announced 20 April 2000",
+        tableNote: "Closing prices in euro; index values in index points. Cumulative factors are rebased to 1.0000 at month 0. BHR = buy-and-hold return; BHAR = buy-and-hold abnormal return.",
+        firm: "BASF",
+        event: "20 April 2000",
+        window: "36 months to 30 April 2003",
+        benchmark: "STOXX Europe 600",
+        rows: [
+          { m: "0",  date: "2000-04-28", price: "23.78", firm: "1.0000", index: "499.73", bench: "1.0000" },
+          { m: "12", date: "2001-04-30", price: "24.00", firm: "1.0095", index: "442.34", bench: "0.8852" },
+          { m: "24", date: "2002-04-30", price: "23.77", firm: "1.0000", index: "383.08", bench: "0.7666" },
+          { m: "36", date: "2003-04-30", price: "19.98", firm: "0.8406", index: "263.62", bench: "0.5275" }
+        ],
+        arithmetic: [
+          { label: "Firm BHR", expr: "0.8406 − 1", value: "−15.94%" },
+          { label: "Benchmark BHR", expr: "0.5275 − 1", value: "−47.25%" },
+          { label: "BHAR", expr: "−15.94% − (−47.25%)", value: "+31.31%", total: true }
+        ],
+        note: "The firm's holding-period return was −15.94% over the three years, against −47.25% for the benchmark. The abnormal return is positive despite a negative absolute return because the measure is relative: it compares the firm with the market rather than recording whether the firm gained or lost value."
+      },
+      figures: [
+        {
+          number: "Figure 1",
+          title: "Construction of the buy-and-hold window",
+          src: "img/bhar-window.svg",
+          alt: "Two lanes, firm and benchmark, running from the announcement month to month 36, with cumulative factors at each end.",
+          note: "Both series are rebased to 1.0000 at the announcement month and compounded forward over 36 months. The abnormal return is the difference between the two terminal values."
+        },
+        {
+          number: "Figure 2",
+          title: "Calendar time and event time",
+          src: "img/window-alignment.svg",
+          alt: "Three event windows staggered on a shared calendar, then re-anchored to month zero.",
+          note: "Each firm's 36 months begin on its own announcement date, so the event occupies a different position in every series on a shared calendar. Re-anchoring to month zero makes the windows comparable, and required the wide-to-long restructuring recorded in the command record."
+        }
+      ],
+      diagnostics: [
+        { name: "Residual normality", why: "Histogram and normal probability plot of the standardised residuals, examined for each estimated model.", cmd: "/RESIDUALS HISTOGRAM(ZRESID) NORMPROB(ZRESID)", ref: "Appendix 1, Tables A1 a to A1 j" },
+        { name: "Homoskedasticity plots", why: "Studentised residuals plotted against standardised predicted values to assess dispersion.", cmd: "/SCATTERPLOT=(*ZRESID ,*ZPRED)", ref: "" },
+        { name: "White's test", why: "Squared residuals regressed on their own fitted values, giving a White-type test conducted directly rather than through a menu procedure.", cmd: "/DEPENDENT RES1_SQ /METHOD=ENTER PRE_2 pre_2_squared_2.", ref: "Appendix 1, Tables A1 b, A1 f, A1 i" },
+        { name: "Breusch–Pagan test", why: "A second heteroskedasticity test, reported alongside White's so that the conclusion does not rest on a single procedure.", cmd: "Squared residuals on the fitted values, chi-squared criterion", ref: "Appendix 1, Table A1 c" },
+        { name: "Collinearity", why: "Tolerance and variance inflation factors for every predictor, with an explicit tolerance floor.", cmd: "/STATISTICS COEFF OUTS R ANOVA COLLIN TOL /CRITERIA=TOLERANCE(.0001)", ref: "" },
+        { name: "Influence", why: "Leverage values and DFBETA statistics retained for each observation.", cmd: "/SAVE PRED ZPRED RESID ZRESID DFBETA SDBETA", ref: "" },
+        { name: "Distributional inspection", why: "Percentiles and extreme values inspected before any test was applied.", cmd: "/PERCENTILES(5,10,25,50,75,90,95) HAVERAGE", ref: "" },
+        { name: "Bootstrap inference", why: "The skewness-adjusted statistic resampled 1,000 times per sector, giving confidence intervals that do not rely on asymptotic normality.", cmd: "R, 1,000 resamples per sector", ref: "Appendix 2, Tables A2 m to A2 o" },
+        { name: "Linear model cross-check", why: "The specification re-estimated as an analysis of covariance with factors and covariates.", cmd: "UNIANOVA BHAR BY ... WITH RD_Intensity ROA", ref: "" }
+      ],
+      robustness: {
+        title: "The 24-month window",
+        paragraphs: [
+          "Both models were re-estimated with a shorter buy-and-hold window of 24 months, in order to test whether the results depend on the length of the horizon rather than on the corporate event itself.",
+          "Model 2a is the specification most sensitive to the change. The ROA coefficient remains positive but loses significance at 24 months, so the support it offers H2a should be read as conditional on the 36-month horizon.",
+          "In the pharmaceutical specification the R&D coefficient remains negative and increases in magnitude from −1.74 to −2.4. The direction predicted by H3 is therefore not reversed by shortening the window."
+        ]
+      },
+      variablesTable: {
+        number: "Table 2",
+        title: "Variables used in the cross-sectional models",
+        columns: [
+          { label: "Variable", align: "left" },
+          { label: "Construct", align: "left" },
+          { label: "Role", align: "left" },
+          { label: "Measurement", align: "left" }
+        ],
+        rows: [
+          ["Parent firm age", "Firm experience", "Main", "Years between the JV announcement and the parent firm's incorporation"],
+          ["Equity in JV", "Ownership in JV", "Main", "Percentage of equity held by the parent in the joint venture"],
+          ["R&D intensity", "Research investment", "Main", "R&D expenditure divided by total assets, at the fiscal year end before announcement"],
+          ["Parent firm size", "Operating scale", "Control", "Natural logarithm of total assets, at the fiscal year end before announcement"],
+          ["ROA", "Profitability", "Main", "Net income divided by total assets, at the fiscal year end before announcement"]
+        ],
+        note: "Age and equity share were explored in preliminary specifications and excluded from the reported models on grounds of parsimony and statistical power."
+      },
+      resultsTable: {
+        number: "Table 3",
+        title: "Estimated 36-month buy-and-hold abnormal return models",
+        panels: [
+          {
+            label: "Panel A. Model fit",
+            columns: [
+              { label: "Model", align: "left" },
+              { label: "Sample", align: "left" },
+              { label: "n", align: "right" },
+              { label: "R²", align: "right" },
+              { label: "F", align: "right" },
+              { label: "p", align: "right" }
+            ],
+            rows: [
+              ["1b", "Full sample", "102", "0.047", "2.450", "0.091"],
+              ["2a", "Full sample", "102", "0.166", "9.851", "0.001"],
+              ["2b", "Chemical", "56", "0.044", "1.212", "0.306"],
+              ["3", "Pharmaceutical", "46", "0.310", "6.288", "0.001"]
+            ]
+          },
+          {
+            label: "Panel B. Predictors significant at the 5% level",
+            columns: [
+              { label: "Model", align: "left" },
+              { label: "Predictor", align: "left" },
+              { label: "b", align: "right" },
+              { label: "p", align: "right" },
+              { label: "Sign", align: "right" }
+            ],
+            rows: [
+              ["1b", "Ln total assets", "0.053", "0.041", "+"],
+              ["2a", "ROA", "1.93", "0.001", "+"],
+              ["3", "ROA", "1.42", "0.045", "+"]
+            ]
+          }
+        ],
+        note: "Dependent variable is the 36-month BHAR in every model. Models 2a and 2b share a specification and differ only in the estimation sample. Predictors absent from Panel B are not significant at conventional levels."
+      },
+      hypothesesTable: {
+        number: "Table 4",
+        title: "Hypotheses and outcomes",
+        columns: [
+          { label: "", align: "left" },
+          { label: "Prediction", align: "left" },
+          { label: "Outcome", align: "left" }
+        ],
+        rows: [
+          ["H1a", "Parent firms earn positive abnormal returns over three years", "Not supported"],
+          ["H1b", "Chemical parents outperform pharmaceutical parents", "Not supported"],
+          ["H2a", "Higher pre-announcement ROA is associated with higher BHAR", "Partially supported"],
+          ["H2b", "The ROA effect is stronger in the chemical sector", "Not supported"],
+          ["H3", "Higher R&D intensity reduces BHAR among pharmaceutical parents", "Partially supported"]
+        ],
+        note: "Partially supported denotes a coefficient in the predicted direction that reaches significance in one specification but not in the corresponding sub-sample."
+      },
+      codeGroups: [
+        {
+          title: "The four reported models",
+          lines: [
+            "/DEPENDENT BHAR",
+            "/METHOD=ENTER LN_Total_Assets ChemicalJV_Dummy",
+            "/METHOD=ENTER LN_Total_Assets ROA",
+            "/METHOD=ENTER LN_Total_Assets ROA RD_Intensity",
+            "/STATISTICS COEFF OUTS R ANOVA COLLIN TOL",
+            "/CRITERIA=PIN(.05) POUT(.10) TOLERANCE(.0001)"
+          ]
+        },
+        {
+          title: "Diagnostics carried out on every model",
+          lines: [
+            "/RESIDUALS HISTOGRAM(ZRESID) NORMPROB(ZRESID)",
+            "/SCATTERPLOT=(*ZRESID ,*ZPRED)",
+            "/SAVE PRED ZPRED RESID ZRESID DFBETA SDBETA",
+            "/SAVE RESID(RES_1) LEVER(LEV_1)",
+            "/PERCENTILES(5,10,25,50,75,90,95) HAVERAGE"
+          ]
+        },
+        {
+          title: "Heteroskedasticity test on squared residuals",
+          lines: [
+            "/DEPENDENT RES1_SQ",
+            "/METHOD=ENTER PRE_2 pre_2_squared_2.",
+            "/STATISTICS COEFF OUTS R ANOVA"
+          ]
+        },
+        {
+          title: "Remedy: robust covariance",
+          lines: [
+            "/CRITERIA SCALE=MLE COVB=ROBUST PCONVERGE=1E-006(ABSOLUTE) SINGULAR=1E-012 ANALYSISTYPE=3(WALD)",
+            "/PRINT CPS DESCRIPTIVES MODELINFO FIT SUMMARY SOLUTION",
+            "/METHOD=SSTYPE(3)",
+            "/PRINT PARAMETER"
+          ]
+        },
+        {
+          title: "Specifications tested and set aside",
+          lines: [
+            "/METHOD=ENTER LN_Total_Assets ChemicalJV_Dummy LN_Total_Assets_SQ ChemicalJV_Dummy_SQ",
+            "/METHOD=ENTER ChemicalJV_Dummy Age_C DomesticJV_Dummy RDInt_C ROA_C LNAssets_C",
+            "/METHOD=ENTER RD_Intensity LN_Total_Assets ROA RD_Intensity_SQ ROA_SQ LN_Total_Assets_SQ RDxROA",
+            "/METHOD=ENTER ParentFirmRDxChemicalJV DomesticJVxChemicalJV Firm_Equity_stakexChemicalJV"
+          ]
+        },
+        {
+          title: "Event-time restructuring",
+          lines: [
+            "/VARIABLES=BHAR_1 TO BHAR_46",
+            "/VARIABLES=BHAR.1.00 TO BHAR.46.00",
+            "/VARIABLES=BHAR_Firm1 TO BHAR_FirmN"
+          ]
+        }
+      ],
+      codeDownloads: [
+        { label: "SPSS analysis syntax (.sps)", href: "code/spss-analysis.sps" },
+        { label: "Recovered command record", href: "code/spss-record.md" }
+      ],
+      stack:    ["SPSS", "Stata", "R", "Excel"],
+      repo:     null,
+      paper:    "https://lib.is/lbsn9994646620801471",
       dashboard: "https://app.powerbi.com/view?r=eyJrIjoiNjRkYjhmNmUtMzI3Mi00OTg5LWI0MDAtMDhmODNlZmFhMWUzIiwidCI6ImMyYzI2MjIxLTY3ZDctNGUwZC05MDYwLWNmY2EyNjJjYzRmZSIsImMiOjl9",
       blogSlug: "102-firms-21-years-one-dashboard"
     }

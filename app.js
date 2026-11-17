@@ -31,7 +31,7 @@
         <div class="project-status-dot done">Paper</div></div>
         <div class="project-desc">${esc(thesis.sample)} No significant abnormal returns overall, and I say so.</div>
         <div class="project-tags">${(thesis.stack || []).map(t => `<span class="project-tag">${t}</span>`).join("")}</div>
-        <div class="project-blog-link"><a href="${thesis.slug}.html" class="blog-link-btn">Read the package &rarr;</a></div>
+        <div class="project-blog-link"><a href="${thesis.slug}.html" class="blog-link-btn">Read the study &rarr;</a></div>
       </div>`;
     }
     if (tool) {
@@ -178,7 +178,7 @@
           <div style="font-size:0.7rem;color:var(--text-light);text-transform:uppercase;letter-spacing:0.08em;margin-top:4px;">${esc(p.kicker)}</div>
         </td>
         <td style="padding:14px 10px;font-size:0.8rem;color:var(--text-light);vertical-align:top;">${esc(p.sample)}</td>
-        <td style="padding:14px 10px;font-size:0.8rem;color:var(--text-light);vertical-align:top;">${(p.method || []).length} tests</td>
+        <td style="padding:14px 10px;font-size:0.8rem;color:var(--text-light);vertical-align:top;">${(p.method || []).length} steps</td>
         <td style="padding:14px 10px;font-size:0.8rem;color:var(--text-light);vertical-align:top;">${(p.stack || []).join(" · ")}</td>
         <td style="padding:14px 10px;font-size:0.8rem;vertical-align:top;white-space:nowrap;">${artefactBits(p)}</td>
       </tr>`).join("");
@@ -197,18 +197,97 @@
   }
 
   function artefactBits(p) {
+    const hasCode = !!(p.repo || (p.codeDownloads && p.codeDownloads.length));
     const bits = [];
     if (p.paper)     bits.push("paper");
-    if (p.repo)      bits.push("code");
+    if (hasCode)     bits.push("code");
     if (p.dataSource) bits.push("data");
     if (p.dashboard) bits.push("dashboard");
     const missing = [];
-    if (!p.repo) missing.push("code");
+    if (!hasCode) missing.push("code");
     if (!p.dataSource) missing.push("data");
-    const shown = bits.length ? bits.join(" · ") : "—";
+    const shown = bits.length ? bits.join(" · ") : "none";
     const todo = missing.length
       ? `<div style="font-size:0.66rem;color:#b08a3e;margin-top:4px;">missing: ${missing.join(", ")}</div>` : "";
     return shown + todo;
+  }
+
+  /* ────────── helpers shared by research project pages ────────── */
+  const escHtml = s => String(s == null ? "" : s)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+  // SPSS-ish highlighting with three tokens only: comment, sub-command, command.
+  function hlLine(s) {
+    const t = escHtml(s);
+    if (/^\s*\*/.test(s)) return '<span class="tok-comment">' + t + "</span>";
+    if (/^\s*\//.test(s)) return t.replace(/^(\/[A-Za-z]+)/, '<span class="tok-sub">$1</span>');
+    return t.replace(/^([A-Z][A-Z0-9_]{1,})/, '<span class="tok-cmd">$1</span>');
+  }
+
+  function codeCard(title, lines) {
+    return `<div class="code-card">
+      <div class="code-head">
+        <span class="code-title">${escHtml(title)}</span>
+        <button class="code-copy" type="button" onclick="copyCode(this)">Copy</button>
+      </div>
+      <pre>${lines.map(l => hlLine(l)).join("\n")}</pre>
+    </div>`;
+  }
+
+  // APA-style table block. Accepts {columns, rows} or {panels:[{label, columns, rows}]}.
+  function apaTable3(t) {
+    if (!t) return "";
+    const head = cols => cols.map(c =>
+      `<th${c.align === "left" ? ' class="left"' : ""}>${escHtml(c.label)}</th>`).join("");
+    const body = (cols, rows) => rows.map(r =>
+      `<tr>${r.map((cell, i) =>
+        `<td${cols[i] && cols[i].align === "right" ? ' class="num"' : ""}>${escHtml(cell)}</td>`).join("")}</tr>`).join("");
+
+    const panel = pn => `
+      ${pn.label ? `<div class="apa-panel-label">${escHtml(pn.label)}</div>` : ""}
+      <table class="apa-table">
+        <thead><tr>${head(pn.columns)}</tr></thead>
+        <tbody>${body(pn.columns, pn.rows)}</tbody>
+      </table>`;
+
+    const panels = t.panels || [{ columns: t.columns, rows: t.rows }];
+
+    return `
+      <div class="apa-table-wrap">
+        <div class="apa-table-number">${escHtml(t.number)}</div>
+        <div class="apa-table-title">${escHtml(t.title)}</div>
+        ${panels.map(panel).join("")}
+        ${t.note ? `<p class="apa-note"><em>Note.</em> ${escHtml(t.note)}</p>` : ""}
+      </div>`;
+  }
+
+  window.copyCode = function (btn) {
+    const card = btn.closest(".code-card");
+    if (!card) return;
+    const text = card.querySelector("pre").textContent;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => {
+        btn.textContent = "Copied";
+        setTimeout(() => { btn.textContent = "Copy"; }, 1400);
+      }, () => { btn.textContent = "Copy"; });
+    }
+  };
+
+  // Maths is an enhancement, never a blocker. KaTeX may load after this runs.
+  function typesetMath(root) {
+    if (window.renderMathInElement) {
+      try {
+        window.renderMathInElement(root, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "\\(", right: "\\)", display: false }
+          ],
+          throwOnError: false
+        });
+      } catch (e) { /* a formula must never break the page */ }
+    } else {
+      window.addEventListener("load", () => typesetMath(root), { once: true });
+    }
   }
 
   /* ────────── PROJECTS: DETAIL ────────── */
@@ -224,42 +303,188 @@
              <td style="padding:9px 0;font-size:0.88rem;color:var(--text);line-height:1.6;">${v}</td></tr>`
       : "";
 
-    const block = (title, items) => `</section>
-      <section>
+    const block = (title, items, id) => `</section>
+      <section${id ? ` id="${id}"` : ""}>
         <div class="section-label">${title}</div>
         <ul style="margin:0;padding-left:20px;font-size:0.9rem;line-height:1.75;color:var(--text);">
           ${items.map(i => `<li style="margin-bottom:9px;">${i}</li>`).join("")}
         </ul>`;
 
+    const figure = f => `
+      <figure class="apa-figure">
+        <div class="apa-figure-number">${escHtml(f.number || "Figure")}</div>
+        <div class="apa-figure-title">${escHtml(f.title || "")}</div>
+        <img src="${f.src}" alt="${escHtml(f.alt || "")}" loading="lazy" decoding="async"/>
+        ${f.note ? `<p class="apa-note"><em>Note.</em> ${escHtml(f.note)}</p>` : ""}
+      </figure>`;
+
+    const nav = [
+      ["overview", "Overview"], ["method", "Method"], ["worked", "Worked example"],
+      ["result", "Result"], ["robustness", "Robustness"], ["diagnostics", "Diagnostics"],
+      ["limits", "Limits"], ["record", "Command record"]
+    ].map(([id, label]) => `<a href="#${id}">${label}</a>`).join("");
+
+    const headline = p.resultHeadline ? `
+      <div class="result-block">
+        <div class="result-figure">${esc(p.resultHeadline.value)}${p.resultHeadline.unit ? `<span class="unit">${esc(p.resultHeadline.unit)}</span>` : ""}</div>
+        <div>
+          <div class="result-label">${esc(p.resultHeadline.label)}</div>
+          <div class="result-caption">${esc(p.resultHeadline.detail)}</div>
+        </div>
+      </div>` : "";
+
     let html = `
       <div class="section-label">${esc(p.kicker)}</div>
       <h2 class="section-title" style="margin-bottom:18px;">${esc(p.title)}</h2>
-      <p style="font-size:1.02rem;line-height:1.7;color:var(--text);max-width:680px;margin-bottom:30px;">${esc(p.question)}</p>
+      <p style="font-size:1.02rem;line-height:1.7;color:var(--text);max-width:680px;margin-bottom:26px;">${esc(p.question)}</p>
+      ${headline}
+      <nav class="method-nav" aria-label="On this page">${nav}</nav>
 
       <table style="border-collapse:collapse;margin-bottom:8px;max-width:760px;">
+        ${row("Thesis", esc(p.thesisTitle))}
         ${row("Sample", esc(p.sample))}
         ${row("Data", p.dataSource
             ? esc(p.dataSource)
-            : '<em style="color:#b08a3e;">Not yet documented — the first thing a committee asks.</em>')}
+            : '<em style="color:#b08a3e;">Not yet documented. This is the first item a committee examines.</em>')}
         ${row("Stack", (p.stack || []).map(s => `<span class="project-tag">${s}</span>`).join(""))}
       </table>
-      <section>`;
+      <section id="overview">`;
 
-    html += block("Method", p.method || []);
-    html += block("Result", p.result || []);
-    html += block("Limits", p.limits || []);
+    // ---- method ----------------------------------------------------------
+    html += block("Method", p.method || [], "method");
+
+    if (p.eventStudy && p.eventStudy.length) {
+      html += `</section>
+      <section>
+        <div class="section-label">Construction</div>
+        <ul style="margin:0;padding-left:20px;font-size:0.9rem;line-height:1.75;color:var(--text);max-width:800px;">
+          ${p.eventStudy.map(i => `<li style="margin-bottom:9px;">${i}</li>`).join("")}
+        </ul>`;
+    }
+
+    if (p.equations && p.equations.length) {
+      html += `</section>
+      <section>
+        <div class="section-label">Formulae</div>
+        ${p.equations.map(e => `
+          <div class="eq">
+            <div class="eq-label">${esc(e.label)}</div>
+            <div class="eq-body">
+              <div class="eq-math">$$${e.tex}$$</div>
+              <div class="eq-num">${esc(e.number || "")}</div>
+            </div>
+          </div>`).join("")}`;
+    }
+
+    if (p.figures && p.figures[0]) {
+      html += `</section><section>${figure(p.figures[0])}</section><section>`;
+    }
+
+    // ---- worked example --------------------------------------------------
+    if (p.workedExample) {
+      const w = p.workedExample;
+      html += `</section>
+      <section id="worked">
+        <div class="section-label">Worked example</div>
+        <p style="font-size:0.9rem;line-height:1.75;color:var(--text-light);max-width:710px;margin-bottom:24px;">
+          Table 1 applies Equations 1 and 2 to a single observation: <b style="color:var(--navy);">${esc(w.firm)}</b>, announced ${esc(w.event)}, measured over ${esc(w.window)} against the ${esc(w.benchmark)}.
+        </p>
+        <div class="apa-table-wrap">
+          <div class="apa-table-number">${escHtml(w.tableNumber || "Table 1")}</div>
+          <div class="apa-table-title">${escHtml(w.tableTitle || "")}</div>
+          <table class="apa-table">
+            <thead><tr>
+              <th class="left">Month</th><th class="left">Date</th><th>Closing price</th><th>Firm cumulative factor</th><th>Index level</th><th>Index cumulative factor</th>
+            </tr></thead>
+            <tbody>
+              ${w.rows.map(r => `<tr>
+                <td>${esc(r.m)}</td><td>${esc(r.date)}</td><td class="num">${esc(r.price)}</td>
+                <td class="num">${esc(r.firm)}</td><td class="num">${esc(r.index)}</td><td class="num">${esc(r.bench)}</td>
+              </tr>`).join("")}
+            </tbody>
+          </table>
+          ${w.tableNote ? `<p class="apa-note"><em>Note.</em> ${escHtml(w.tableNote)}</p>` : ""}
+        </div>
+        <div class="wx-arithmetic">
+          ${w.arithmetic.map(a => `<div class="wx-line${a.total ? " total" : ""}">
+            <span>${esc(a.label)}</span><span>${esc(a.expr)}</span><span>${esc(a.value)}</span>
+          </div>`).join("")}
+        </div>
+        <p class="wx-note">${esc(w.note)}</p>`;
+    }
+
+    if (p.variablesTable) {
+      html += `</section><section>${apaTable3(p.variablesTable)}</section><section>`;
+    }
+
+    if (p.figures && p.figures[1]) {
+      html += `</section><section>${figure(p.figures[1])}</section><section>`;
+    }
+
+    // ---- result ----------------------------------------------------------
+    html += block("Result", p.result || [], "result");
+
+    if (p.resultsTable || p.hypothesesTable) {
+      html += `</section><section>
+        ${p.resultsTable ? apaTable3(p.resultsTable) : ""}
+        ${p.hypothesesTable ? apaTable3(p.hypothesesTable) : ""}`;
+    }
+
+    if (p.robustness) {
+      html += `</section>
+      <section id="robustness">
+        <div class="section-label">${esc(p.robustness.title)}</div>
+        ${p.robustness.paragraphs.map(t => `<p style="font-size:0.9rem;line-height:1.75;color:var(--text);max-width:790px;margin-bottom:14px;">${esc(t)}</p>`).join("")}`;
+    }
+
+    // ---- diagnostics -----------------------------------------------------
+    if (p.diagnostics && p.diagnostics.length) {
+      html += `</section>
+      <section id="diagnostics">
+        <div class="section-label">Diagnostics</div>
+        <p style="font-size:0.85rem;line-height:1.75;color:var(--text-light);max-width:720px;">
+          Every model was followed by the checks below. The command on each card is quoted from the recovered record.
+        </p>
+        <div class="diag-grid">
+          ${p.diagnostics.map(dc => `<div class="diag-card">
+            <div class="diag-name">${esc(dc.name)}</div>
+            <div class="diag-why">${esc(dc.why)}</div>
+            <div class="diag-cmd">${escHtml(dc.cmd)}</div>
+            ${dc.ref ? `<div class="diag-ref">${escHtml(dc.ref)}</div>` : ""}
+          </div>`).join("")}
+        </div>`;
+    }
+
+    // ---- limits ----------------------------------------------------------
+    html += block("Limits", p.limits || [], "limits");
+
+    // ---- provenance and the command record -------------------------------
+    if (p.provenance) {
+      html += `</section>
+      <section>
+        <div class="section-label">Provenance</div>
+        <p style="font-size:0.85rem;line-height:1.75;color:var(--text-light);max-width:720px;">${esc(p.provenance)}</p>`;
+    }
+
+    if (p.codeGroups && p.codeGroups.length) {
+      html += `</section>
+      <section id="record">
+        <div class="section-label">Command record</div>
+        ${p.codeGroups.map(g => codeCard(g.title, g.lines)).join("")}`;
+    }
 
     const links = [];
-    if (p.paper)     links.push(`<a href="${p.paper}" class="pub-link-btn">Paper (PDF) &rarr;</a>`);
+    if (p.paper)     links.push(`<a href="${p.paper}" target="_blank" rel="noopener" class="pub-link-btn">Full thesis, KU Leuven library &rarr;</a>`);
     if (p.repo)      links.push(`<a href="${p.repo}" target="_blank" rel="noopener" class="pub-link-btn">Code &rarr;</a>`);
     if (p.dashboard) links.push(`<a href="${p.dashboard}" target="_blank" rel="noopener" class="pub-link-btn">Dashboard &rarr;</a>`);
     if (p.blogSlug)  links.push(`<a href="writing-${p.blogSlug}.html" class="pub-link-btn">Behind the project &rarr;</a>`);
+    (p.codeDownloads || []).forEach(f => links.push(`<a href="${f.href}" class="pub-link-btn" download>${esc(f.label)} &rarr;</a>`));
 
     html += `</section>
       <section>
         <div class="section-label">Artefacts</div>
         <div class="pub-links" style="display:flex;flex-wrap:wrap;gap:10px;">${links.join("")}</div>
-        ${p.repo ? "" : `<p style="font-size:0.78rem;color:#b08a3e;margin-top:14px;line-height:1.6;">No repository yet. The analysis lives in Excel; porting it to R or Python is what turns this page from a description into a replication package.</p>`}
+        ${(p.repo || (p.codeDownloads || []).length) ? "" : `<p style="font-size:0.78rem;color:#b08a3e;margin-top:14px;line-height:1.6;">No code repository. The analysis was run in SPSS and Stata.</p>`}
         ${p.dataSource ? "" : `<p style="font-size:0.78rem;color:#b08a3e;margin-top:8px;line-height:1.6;">Sample provenance undocumented.</p>`}
         <p style="font-size:0.8rem;margin-top:18px;">
           <a href="publications.html" style="color:var(--text-light);text-decoration:none;border-bottom:1px solid currentColor;">Full citation and abstract on Publications &rarr;</a>
@@ -267,6 +492,7 @@
       </section>`;
 
     el.innerHTML = html;
+    typesetMath(el);
   }
 
   /* ────────── PUBLICATIONS ────────── */
@@ -277,8 +503,8 @@
     const t = pub.thesis;
 
     const links = [];
-    if (t.pdf)         links.push(`<a href="${t.pdf}" class="pub-link-btn">Paper (PDF) &rarr;</a>`);
-    if (t.projectSlug) links.push(`<a href="${t.projectSlug}.html" class="pub-link-btn">Replication package &rarr;</a>`);
+    if (t.pdf)         links.push(`<a href="${t.pdf}" target="_blank" rel="noopener" class="pub-link-btn">Full text, KU Leuven library &rarr;</a>`);
+    if (t.projectSlug) links.push(`<a href="${t.projectSlug}.html" class="pub-link-btn">Project page &rarr;</a>`);
     if (t.dashboard)   links.push(`<a href="${t.dashboard}" target="_blank" rel="noopener" class="pub-link-btn">Dashboard &rarr;</a>`);
 
     el.innerHTML += `<div class="pub-card">
@@ -327,7 +553,7 @@
   // A post belongs to the thing it is about, so it points home to that thing.
   function backLinkFor(slug) {
     const proj = (d.projects || []).find(p => p.blogSlug === slug);
-    if (proj) return `<p style="margin-top:44px;"><a href="${proj.slug}.html" class="pub-link-btn">Replication package &rarr;</a></p>`;
+    if (proj) return `<p style="margin-top:44px;"><a href="${proj.slug}.html" class="pub-link-btn">Project page &rarr;</a></p>`;
     const item = ((d.portfolio && d.portfolio.personal) || []).find(p => p.blogSlug === slug);
     if (item) return `<p style="margin-top:44px;"><a href="portfolio.html" class="pub-link-btn">See the dashboard &rarr;</a></p>`;
     return "";

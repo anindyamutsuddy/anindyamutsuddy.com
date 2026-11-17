@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 300" width="100%"
+     role="img" aria-label="The 36-month buy-and-hold window: firm and benchmark cumulative factors from the announcement month to month 36">
+  <defs>
+    <marker id="arrowGold" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#c9a84c"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1000" height="300" fill="#ffffff"/>
+
+  <!-- the window -->
+  <rect x="112" y="68" width="728" height="148" rx="10" fill="#faf8f4" stroke="#e8e3d9"/>
+
+  <!-- announcement -->
+  <line x1="112" y1="58" x2="112" y2="230" stroke="#c9a84c" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <text x="112" y="48" font-family="Helvetica, Arial, sans-serif" font-size="9"
+        letter-spacing="1.2" fill="#8a6d1f">ANNOUNCEMENT · MONTH 0</text>
+
+  <!-- compounding direction -->
+  <line x1="330" y1="90" x2="716" y2="90" stroke="#c9a84c" stroke-width="1.2" marker-end="url(#arrowGold)"/>
+  <text x="523" y="82" text-anchor="middle" font-family="Helvetica, Arial, sans-serif"
+        font-size="9" letter-spacing="0.8" fill="#8a6d1f">EACH MONTH COMPOUNDS ON THE LAST</text>
+
+  <!-- firm lane -->
+  <line x1="112" y1="116" x2="840" y2="116" stroke="#c9a84c" stroke-width="3"/>
+  <circle cx="112" cy="116" r="6" fill="#c9a84c"/>
+  <circle cx="840" cy="116" r="6" fill="#c9a84c"/>
+  <text x="104" y="120" text-anchor="end" font-family="Helvetica, Arial, sans-serif"
+        font-size="10.5" font-weight="600" fill="#1e1814">BASF</text>
+
+  <!-- benchmark lane -->
+  <line x1="112" y1="172" x2="840" y2="172" stroke="#1e1814" stroke-width="3"/>
+  <circle cx="112" cy="172" r="6" fill="#1e1814"/>
+  <circle cx="840" cy="172" r="6" fill="#1e1814"/>
+  <text x="104" y="176" text-anchor="end" font-family="Helvetica, Arial, sans-serif"
+        font-size="9" letter-spacing="0.4" fill="#1e1814">STOXX EUROPE 600</text>
+
+  <!-- endpoint values -->
+  <text x="856" y="112" font-family="'Courier New', monospace" font-size="11" fill="#1e1814">×0.8406</text>
+  <text x="856" y="128" font-family="'Courier New', monospace" font-size="11" fill="#8a6d1f">−15.9%</text>
+  <text x="856" y="168" font-family="'Courier New', monospace" font-size="11" fill="#1e1814">×0.5275</text>
+  <text x="856" y="184" font-family="'Courier New', monospace" font-size="11" fill="#8a6d1f">−47.2%</text>
+
+  <!-- month axis -->
+  <line x1="112" y1="236" x2="840" y2="236" stroke="#ddd" stroke-width="1"/>
+  <g stroke="#ddd" stroke-width="1">
+    <line x1="112" y1="236" x2="112" y2="242"/>
+    <line x1="354.7" y1="236" x2="354.7" y2="242"/>
+    <line x1="597.3" y1="236" x2="597.3" y2="242"/>
+    <line x1="840" y1="236" x2="840" y2="242"/>
+  </g>
+  <g font-family="'Courier New', monospace" font-size="10" fill="#555" text-anchor="middle">
+    <text x="112" y="258">0</text>
+    <text x="354.7" y="258">12</text>
+    <text x="597.3" y="258">24</text>
+    <text x="840" y="258">36</text>
+  </g>
+  <text x="476" y="278" text-anchor="middle" font-family="Helvetica, Arial, sans-serif"
+        font-size="9" letter-spacing="1" fill="#555">MONTHS AFTER ANNOUNCEMENT</text>
+</svg>
