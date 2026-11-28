@@ -1,6 +1,6 @@
 # anindyamutsuddy.com
 
-Static site. Five pages plus one page per artefact. No build step — every file
+Static site. Five pages plus one page per artefact. No build step; every file
 here is exactly what GitHub Pages serves.
 
 ```
@@ -8,7 +8,7 @@ index.html                     About (+ Writing)
 certifications.html            Academic and professional certifications
 portfolio.html                 Client mandates and the R&D capitalisation model
 projects.html                  Index of research projects
-jv-long-run-performance.html   MBA thesis — replication package
+jv-long-run-performance.html   MBA thesis: worked example, tables and figures
 publications.html              Thesis and published paper
 writing-<slug>.html            One page per post
 work-authorization.html        Belgian work authorization (not in the main nav)
@@ -32,16 +32,17 @@ page picks it up.
 
 ## Pre-flight before publishing
 
-- [ ] `papers/mba-thesis-jv.pdf` — **absent. The Papers link currently 404s.**
-      This is the single most expected artefact in a PhD application.
-- [ ] `pfp.jpg` — sidebar portrait. Falls back to "AM" initials if missing.
-- [ ] `og-image.png` — 1200×630 social preview card. Without it, shared links
-      show no image.
-- [ ] `dataSource` is `null` in `projects[0]` — the thesis page shows an amber
-      "not yet documented" note. Fill in SDC Platinum / Zephyr / Bloomberg.
-- [ ] `repo` is `null` in `projects[0]` — no replication package yet.
+- [x] `pfp.jpg` and `og-image.png` present, so the sidebar portrait and the
+      social card resolve.
+- [x] `dataSource` is filled in `projects[0]`; the amber "not yet documented"
+      note no longer appears.
+- [x] The thesis page was rebuilt from the thesis on 28 November 2026: the BASF
+      worked example, tables 2 to 11 and 13, and the thesis's own sentences for
+      method, results and limitations.
+- [ ] `repo` is still `null` in `projects[0]`; there is no public replication
+      package.
 - [ ] The thesis post still promises "25 years of EU merger control" as next up.
-      That project was cut; the sentence needs replacing.
+      That project was cut, and the sentence needs replacing.
 
 ## Publishing
 

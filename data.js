@@ -1,4 +1,4 @@
-// Last updated: 4 October 2026
+// Last updated: 28 November 2026
 // ============================================================
 //  SITE DATA · the only file you need to edit
 //  No HTML knowledge needed. Follow the patterns below.
@@ -151,7 +151,6 @@ const siteData = {
       honour:      "Cum Laude",
       pdf:         "https://lib.is/lbsn9994646620801471",
       projectSlug: "jv-long-run-performance",
-      dashboard:   "https://app.powerbi.com/view?r=eyJrIjoiNjRkYjhmNmUtMzI3Mi00OTg5LWI0MDAtMDhmODNlZmFhMWUzIiwidCI6ImMyYzI2MjIxLTY3ZDctNGUwZC05MDYwLWNmY2EyNjJjYzRmZSIsImMiOjl9",
       abstract:    "This study examines whether European parent firms engaging in joint ventures (chemical vs. pharmaceutical; 1998 to 2019) generate long-term abnormal returns. 36-month BHARs were computed for 102 firms and regression analysis was applied to test the role of profitability (ROA) and R&D intensity. Results show chemicals outperform over three years while pharma does not (difference not significant), and a skewness-adjusted test confirms no significant abnormal returns overall. ROA predicts BHAR in pharma (not chemicals), while R&D shows a weak negative relationship in pharma, suggesting investors may prioritize operational efficiency over R&D spend in that sector."
     },
     papers: [
@@ -821,266 +820,1386 @@ const siteData = {
   // whatever artefacts exist. Classify by what it PRODUCES, not who reads it.
   projects: [
     {
-      slug:     "jv-long-run-performance",
-      kicker:   "Thesis · Long-run event study",
-      title:    "Do joint ventures create value for European parent firms?",
-      thesisTitle: "Long-run performance effects of joint ventures: A study on European chemical and pharmaceutical firms",
-      question: "Do firms announcing European joint ventures earn abnormal returns over the three years that follow, and do pre-announcement profitability and R&D intensity predict those returns?",
-      sample:   "102 parent firms (56 speciality chemicals, 46 pharmaceuticals) announcing joint ventures between 1998 and 2019.",
-      dataSource: "Announcement data are drawn from Moody's Orbis M&A for 1998 to 2019, from which 249 candidate parents were screened to 102 following listing checks and news verification. Monthly closing prices are taken from S&P Capital IQ Pro, with gaps completed from Compustat Global. Firm-year accounting variables are taken from Moody's Orbis and collected on a firm-by-firm basis.",
-      method: [
-        "Thirty-six-month buy-and-hold abnormal returns (BHAR) measured against the STOXX Europe 600 and constructed month by month from closing prices.",
-        "Johnson's skewness-adjusted t statistic, following Lyon, Barber and Tsai (1999), in preference to a conventional t test, because the distribution of BHARs is skewed.",
-        "Cross-sectional ordinary least squares of BHAR on pre-announcement ROA and R&D intensity, estimated on the pooled sample and separately by sector.",
-        "Bootstrap inference on the skewness-adjusted statistic, with 1,000 resamples per sector, computed in R."
+      "slug": "jv-long-run-performance",
+      "kicker": "Thesis · Long-run event study",
+      "title": "Long-run performance effects of joint ventures",
+      "thesisTitle": "Long-run performance effects of joint ventures: A study on European chemical and pharmaceutical firms",
+      "question": "This thesis examines the long-term performance of European parent firms engaging in joint ventures, across the chemical and pharmaceutical sectors from 1998 to 2019.",
+      "sample": "46 firms for the pharmaceutical sector and 56 firms for the chemical sector, yielding a total sample size 102.",
+      "dataSource": "The sample of joint ventures spans the years 1998 to 2019 and was acquired from the secondary database Moody's Orbis M&A database. The monthly stock prices were obtained from the S&P Capital IQ Pro database, and prices that were missing were found using the Compustat Global database. Unqualified accounting data such as the working capital, operating revenue, total assets, and R&D expenses were acquired from Moody's Orbis on a firm-by-firm basis.",
+      "stack": [
+        "SPSS",
+        "Stata",
+        "R",
+        "Excel"
       ],
-      result: [
-        "H1a, that parent firms earn positive abnormal returns over three years, is not supported. Mean BHAR is 0.012 (t = 0.264, p = 0.396), which is not distinguishable from zero.",
-        "H1b, that chemical parents outperform pharmaceutical parents, is not supported. The chemical subsample averages +4.2% against the benchmark and the pharmaceutical subsample −2.5%, but the difference is not significant (p = 0.404).",
-        "H2a, that pre-announcement ROA predicts higher BHAR, is partially supported. The coefficient is positive and significant in the pooled sample (b = 1.93, p < 0.001), but it loses significance when the window is shortened to 24 months.",
-        "H2b, that the ROA effect is stronger in chemicals, is not supported. ROA is significant in the pharmaceutical subsample (b = 1.42, p = 0.045) and not in the chemical subsample (b = 2.00, p = 0.133).",
-        "H3, that R&D intensity reduces BHAR among pharmaceutical parents, is partially supported. The coefficient is negative (b = −1.74, p = 0.102) and increases in magnitude under a 24-month window."
-      ],
-      limits: [
-        "Sectoral samples are small (56 chemical, 46 pharmaceutical), which limits the power available for the sub-sample tests.",
-        "The sectoral difference cannot be distinguished from sampling variation at n = 102; it is a pattern in the data rather than an established finding.",
-        "BHARs measured over long horizons are susceptible to confounding corporate events that occur inside the window.",
-        "Model misspecification and cross-correlated errors may inflate the reported p values (Kothari and Warner, 1997).",
-        "A 36-month window and a single broad European benchmark introduce the event-study biases documented in the long-run performance literature."
-      ],
-      provenance: "The command record presented below is not a reconstruction. Each SPSS output file stores the Notes attached to the procedures that produced it, and those Notes retain the command and subcommand lines. Thirty output files were examined, from which 170 distinct command lines were recovered. Every line marked [RECOVERED] is quoted from that record. Lines marked [RECONSTRUCTED] were written to join the recovered lines into a runnable program and are not evidence of what was originally executed.",
-      eventStudy: [
-        "Monthly return. The return on the firm's equity in each month of the window, computed from the monthly closing price as \\(R_t=(P_t-P_{t-1})/P_{t-1}\\).",
-        "Cumulative factor. The product of \\((1+R_t)\\) taken over the 36 months from the announcement date, so that the final value embodies the entire window.",
-        "Firm holding-period return. The cumulative factor at month 36 less one.",
-        "Benchmark holding-period return. The same construction applied to the STOXX Europe 600 index level over the corresponding 36 months.",
-        "Abnormal return. The firm's holding-period return less the benchmark's, computed for each firm and then averaged within sector.",
-        "Re-anchoring. Because each firm's window begins on its own announcement date, the index series is aligned to that firm's event month rather than shared across the sample."
-      ],
-      resultHeadline: {
-        value: "0.012",
-        unit: "",
-        label: "Mean 36-month BHAR, pooled sample",
-        detail: "t = 0.264, p = 0.396, n = 102. The estimate is not distinguishable from zero."
+      "resultHeadline": {
+        "value": "0.012",
+        "unit": "",
+        "label": "Mean 36-month BHAR, full sample",
+        "detail": "Mean difference 0.0117537, t = 0.264, one-sided p = 0.396, 95% interval -0.07646321 to 0.09997053."
       },
-      equations: [
-        {
-          number: "(1)",
-          label: "Buy-and-hold abnormal return for firm i",
-          tex: "\\mathrm{BHAR}_i=\\Big[\\prod_{t=1}^{36}(1+R_{i,t})-1\\Big]-\\Big[\\prod_{t=1}^{36}(1+R_{m,t})-1\\Big]"
-        },
-        {
-          number: "(2)",
-          label: "Sector mean abnormal return",
-          tex: "\\overline{\\mathrm{BHAR}}_{K}=\\frac{1}{N_{K}}\\sum_{i\\in K}\\mathrm{BHAR}_{i}"
-        },
-        {
-          number: "(3)",
-          label: "Skewness-adjusted test statistic",
-          tex: "t_{sk}=\\sqrt{n}\\Big(S+\\tfrac{1}{3}\\gamma S^{2}+\\tfrac{1}{6n}\\gamma\\Big),\\qquad S=\\frac{\\bar{x}}{s}"
-        },
-        {
-          number: "(4)",
-          label: "Model 1b, estimated by ordinary least squares",
-          tex: "\\mathrm{BHAR}_{i}=\\beta_{0}+\\beta_{1}\\ln(\\mathrm{TA}_{i})+\\beta_{2}\\,\\mathrm{Chem}_{i}+\\varepsilon_{i}"
-        }
-      ],
-      workedExample: {
-        tableNumber: "Table 1",
-        tableTitle: "Construction of the buy-and-hold abnormal return for BASF, announced 20 April 2000",
-        tableNote: "Closing prices in euro; index values in index points. Cumulative factors are rebased to 1.0000 at month 0. BHR = buy-and-hold return; BHAR = buy-and-hold abnormal return.",
-        firm: "BASF",
-        event: "20 April 2000",
-        window: "36 months to 30 April 2003",
-        benchmark: "STOXX Europe 600",
-        rows: [
-          { m: "0",  date: "2000-04-28", price: "23.78", firm: "1.0000", index: "499.73", bench: "1.0000" },
-          { m: "12", date: "2001-04-30", price: "24.00", firm: "1.0095", index: "442.34", bench: "0.8852" },
-          { m: "24", date: "2002-04-30", price: "23.77", firm: "1.0000", index: "383.08", bench: "0.7666" },
-          { m: "36", date: "2003-04-30", price: "19.98", firm: "0.8406", index: "263.62", bench: "0.5275" }
-        ],
-        arithmetic: [
-          { label: "Firm BHR", expr: "0.8406 − 1", value: "−15.94%" },
-          { label: "Benchmark BHR", expr: "0.5275 − 1", value: "−47.25%" },
-          { label: "BHAR", expr: "−15.94% − (−47.25%)", value: "+31.31%", total: true }
-        ],
-        note: "The firm's holding-period return was −15.94% over the three years, against −47.25% for the benchmark. The abnormal return is positive despite a negative absolute return because the measure is relative: it compares the firm with the market rather than recording whether the firm gained or lost value."
-      },
-      figures: [
-        {
-          number: "Figure 1",
-          title: "Construction of the buy-and-hold window",
-          src: "img/bhar-window.svg",
-          alt: "Two lanes, firm and benchmark, running from the announcement month to month 36, with cumulative factors at each end.",
-          note: "Both series are rebased to 1.0000 at the announcement month and compounded forward over 36 months. The abnormal return is the difference between the two terminal values."
-        },
-        {
-          number: "Figure 2",
-          title: "Calendar time and event time",
-          src: "img/window-alignment.svg",
-          alt: "Three event windows staggered on a shared calendar, then re-anchored to month zero.",
-          note: "Each firm's 36 months begin on its own announcement date, so the event occupies a different position in every series on a shared calendar. Re-anchoring to month zero makes the windows comparable, and required the wide-to-long restructuring recorded in the command record."
-        }
-      ],
-      diagnostics: [
-        { name: "Residual normality", why: "Histogram and normal probability plot of the standardised residuals, examined for each estimated model.", cmd: "/RESIDUALS HISTOGRAM(ZRESID) NORMPROB(ZRESID)", ref: "Appendix 1, Tables A1 a to A1 j" },
-        { name: "Homoskedasticity plots", why: "Studentised residuals plotted against standardised predicted values to assess dispersion.", cmd: "/SCATTERPLOT=(*ZRESID ,*ZPRED)", ref: "" },
-        { name: "White's test", why: "Squared residuals regressed on their own fitted values, giving a White-type test conducted directly rather than through a menu procedure.", cmd: "/DEPENDENT RES1_SQ /METHOD=ENTER PRE_2 pre_2_squared_2.", ref: "Appendix 1, Tables A1 b, A1 f, A1 i" },
-        { name: "Breusch–Pagan test", why: "A second heteroskedasticity test, reported alongside White's so that the conclusion does not rest on a single procedure.", cmd: "Squared residuals on the fitted values, chi-squared criterion", ref: "Appendix 1, Table A1 c" },
-        { name: "Collinearity", why: "Tolerance and variance inflation factors for every predictor, with an explicit tolerance floor.", cmd: "/STATISTICS COEFF OUTS R ANOVA COLLIN TOL /CRITERIA=TOLERANCE(.0001)", ref: "" },
-        { name: "Influence", why: "Leverage values and DFBETA statistics retained for each observation.", cmd: "/SAVE PRED ZPRED RESID ZRESID DFBETA SDBETA", ref: "" },
-        { name: "Distributional inspection", why: "Percentiles and extreme values inspected before any test was applied.", cmd: "/PERCENTILES(5,10,25,50,75,90,95) HAVERAGE", ref: "" },
-        { name: "Bootstrap inference", why: "The skewness-adjusted statistic resampled 1,000 times per sector, giving confidence intervals that do not rely on asymptotic normality.", cmd: "R, 1,000 resamples per sector", ref: "Appendix 2, Tables A2 m to A2 o" },
-        { name: "Linear model cross-check", why: "The specification re-estimated as an analysis of covariance with factors and covariates.", cmd: "UNIANOVA BHAR BY ... WITH RD_Intensity ROA", ref: "" }
-      ],
-      robustness: {
-        title: "The 24-month window",
-        paragraphs: [
-          "Both models were re-estimated with a shorter buy-and-hold window of 24 months, in order to test whether the results depend on the length of the horizon rather than on the corporate event itself.",
-          "Model 2a is the specification most sensitive to the change. The ROA coefficient remains positive but loses significance at 24 months, so the support it offers H2a should be read as conditional on the 36-month horizon.",
-          "In the pharmaceutical specification the R&D coefficient remains negative and increases in magnitude from −1.74 to −2.4. The direction predicted by H3 is therefore not reversed by shortening the window."
-        ]
-      },
-      variablesTable: {
-        number: "Table 2",
-        title: "Variables used in the cross-sectional models",
-        columns: [
-          { label: "Variable", align: "left" },
-          { label: "Construct", align: "left" },
-          { label: "Role", align: "left" },
-          { label: "Measurement", align: "left" }
-        ],
-        rows: [
-          ["Parent firm age", "Firm experience", "Main", "Years between the JV announcement and the parent firm's incorporation"],
-          ["Equity in JV", "Ownership in JV", "Main", "Percentage of equity held by the parent in the joint venture"],
-          ["R&D intensity", "Research investment", "Main", "R&D expenditure divided by total assets, at the fiscal year end before announcement"],
-          ["Parent firm size", "Operating scale", "Control", "Natural logarithm of total assets, at the fiscal year end before announcement"],
-          ["ROA", "Profitability", "Main", "Net income divided by total assets, at the fiscal year end before announcement"]
-        ],
-        note: "Age and equity share were explored in preliminary specifications and excluded from the reported models on grounds of parsimony and statistical power."
-      },
-      resultsTable: {
-        number: "Table 3",
-        title: "Estimated 36-month buy-and-hold abnormal return models",
-        panels: [
+      "workedExample": {
+        "tableNumber": "",
+        "tableTitle": "Construction of the buy-and-hold abnormal return for BASF, announced 20 April 2000",
+        "tableNote": "Closing prices in euro; index values in index points. Cumulative factors are rebased to 1.0000 at month 0. BHR, buy-and-hold return; BHAR, buy-and-hold abnormal return.",
+        "firm": "BASF",
+        "event": "20 April 2000",
+        "window": "the 36 months to 30 April 2003",
+        "benchmark": "STOXX Europe 600",
+        "rows": [
           {
-            label: "Panel A. Model fit",
-            columns: [
-              { label: "Model", align: "left" },
-              { label: "Sample", align: "left" },
-              { label: "n", align: "right" },
-              { label: "R²", align: "right" },
-              { label: "F", align: "right" },
-              { label: "p", align: "right" }
-            ],
-            rows: [
-              ["1b", "Full sample", "102", "0.047", "2.450", "0.091"],
-              ["2a", "Full sample", "102", "0.166", "9.851", "0.001"],
-              ["2b", "Chemical", "56", "0.044", "1.212", "0.306"],
-              ["3", "Pharmaceutical", "46", "0.310", "6.288", "0.001"]
-            ]
+            "m": "0",
+            "date": "2000-04-28",
+            "price": "23.78",
+            "firm": "1.0000",
+            "index": "499.73",
+            "bench": "1.0000"
           },
           {
-            label: "Panel B. Predictors significant at the 5% level",
-            columns: [
-              { label: "Model", align: "left" },
-              { label: "Predictor", align: "left" },
-              { label: "b", align: "right" },
-              { label: "p", align: "right" },
-              { label: "Sign", align: "right" }
-            ],
-            rows: [
-              ["1b", "Ln total assets", "0.053", "0.041", "+"],
-              ["2a", "ROA", "1.93", "0.001", "+"],
-              ["3", "ROA", "1.42", "0.045", "+"]
-            ]
+            "m": "12",
+            "date": "2001-04-30",
+            "price": "24.00",
+            "firm": "1.0095",
+            "index": "442.34",
+            "bench": "0.8852"
+          },
+          {
+            "m": "24",
+            "date": "2002-04-30",
+            "price": "23.77",
+            "firm": "1.0000",
+            "index": "383.08",
+            "bench": "0.7666"
+          },
+          {
+            "m": "36",
+            "date": "2003-04-30",
+            "price": "19.98",
+            "firm": "0.8406",
+            "index": "263.62",
+            "bench": "0.5275"
           }
         ],
-        note: "Dependent variable is the 36-month BHAR in every model. Models 2a and 2b share a specification and differ only in the estimation sample. Predictors absent from Panel B are not significant at conventional levels."
-      },
-      hypothesesTable: {
-        number: "Table 4",
-        title: "Hypotheses and outcomes",
-        columns: [
-          { label: "", align: "left" },
-          { label: "Prediction", align: "left" },
-          { label: "Outcome", align: "left" }
+        "arithmetic": [
+          {
+            "label": "Firm BHR",
+            "expr": "0.8406 - 1",
+            "value": "-15.94%"
+          },
+          {
+            "label": "Benchmark BHR",
+            "expr": "0.5275 - 1",
+            "value": "-47.25%"
+          },
+          {
+            "label": "BHAR",
+            "expr": "-15.94% - (-47.25%)",
+            "value": "+31.31%",
+            "total": true
+          }
         ],
-        rows: [
-          ["H1a", "Parent firms earn positive abnormal returns over three years", "Not supported"],
-          ["H1b", "Chemical parents outperform pharmaceutical parents", "Not supported"],
-          ["H2a", "Higher pre-announcement ROA is associated with higher BHAR", "Partially supported"],
-          ["H2b", "The ROA effect is stronger in the chemical sector", "Not supported"],
-          ["H3", "Higher R&D intensity reduces BHAR among pharmaceutical parents", "Partially supported"]
-        ],
-        note: "Partially supported denotes a coefficient in the predicted direction that reaches significance in one specification but not in the corresponding sub-sample."
+        "note": "The measure is relative. The shares fell over the window and the abnormal return is still positive, because the benchmark fell further.",
+        "chart": {
+          "number": "",
+          "title": "Cumulative factor, BASF against the STOXX Europe 600",
+          "src": "img/basf-cumulative-factors.svg",
+          "alt": "Two lines from 1.0000 at month 0: BASF ends at 0.8406 and the index at 0.5275 after 36 months.",
+          "note": "Plotted from the four observation points in the table above; the lines join them."
+        }
       },
-      codeGroups: [
+      "method": [
+        "The chosen buy and hold window were 36 months after the JV announcement was made.",
+        "A 36-month window is convenient for measuring long-term market reactions to JV announcements while helping reduce large noise from corporate events that are not linked to the JV in question, which can be more pronounced in a 48 or 60-month window.",
+        "A one-sample t test for the mean BHAR was used to see whether it is statistically different from zero.",
+        "An ordinary least squares regression on cross-sectional data was applied to estimate the coefficients on the statistical package SPSS.",
+        "A hierarchical regression consisting of separate models is used to test for hypothesis 1b, 2a, 2b and 3.",
+        "As a second robustness check, an improved version of a t-test along with its bootstrapped version is used."
+      ],
+      "estimation": {
+        "label": "The analysis in SPSS",
+        "paragraphs": [
+          "Estimates were produced in SPSS. Descriptives and distributions came from DESCRIPTIVES and EXAMINE, the correlation matrix from CORRELATIONS, and the sector comparison from T-TEST, grouping on the chemical joint venture dummy.",
+          "The four models were estimated with REGRESSION, which returns the model summary, the ANOVA table, the coefficients, collinearity diagnostics and residual statistics in one pass. The 24-month window was re-estimated with HC3 robust standard errors, obtained through UNIANOVA with the robust covariance option, and the pharmaceutical model was also re-estimated as a generalised linear model with GENLIN.",
+          "The event-time panel was built in SPSS as well: the monthly returns were restructured into event months with VARSTOCASES, and the resulting model data folded back with CASESTOCASE."
+        ]
+      },
+      "eventStudy": [
+        "The BHAR approach consists of calculating the cumulative returns for a given stock of a firm and the cumulative returns of a given benchmark index as a product for 36 months, and subtracting the return of the benchmark index from the stock return.",
+        "The BHAR is computed using the STOXX Europe 600 index as a benchmark in order to compare how the firm performed in terms of accumulated returns.",
+        "After calculating the BHAR for each selected parent firm, the mean BHAR for each sector is computed."
+      ],
+      "equations": [
         {
-          title: "The four reported models",
-          lines: [
-            "/DEPENDENT BHAR",
-            "/METHOD=ENTER LN_Total_Assets ChemicalJV_Dummy",
-            "/METHOD=ENTER LN_Total_Assets ROA",
-            "/METHOD=ENTER LN_Total_Assets ROA RD_Intensity",
-            "/STATISTICS COEFF OUTS R ANOVA COLLIN TOL",
-            "/CRITERIA=PIN(.05) POUT(.10) TOLERANCE(.0001)"
+          "number": "(1)",
+          "label": "Buy-and-hold abnormal return",
+          "tex": "\\mathrm{BHAR}=\\Big[\\prod_{t=1}^{36}(1+R_{stock,t})-1\\Big]-\\Big[\\prod_{t=1}^{36}(1+R_{benchmark,t})-1\\Big]"
+        },
+        {
+          "number": "(2)",
+          "label": "Sector mean abnormal return",
+          "tex": "\\overline{\\mathrm{BHAR}}_{K}=\\frac{1}{N_{K}}\\sum_{i\\in K}\\mathrm{BHAR}_{i}"
+        },
+        {
+          "number": "(6)",
+          "label": "One-sample t test of mean BHAR",
+          "tex": "t_{BHAR}=\\frac{\\overline{\\mathrm{BHAR}}-\\mu_{0}}{\\sqrt{S^{2}/n}}"
+        },
+        {
+          "number": "(7)",
+          "label": "Model 1b",
+          "tex": "\\mathrm{BHAR}=\\beta_{0}+\\beta_{1}LN(ParentFirmSize)+\\beta_{2}\\,\\mathrm{ChemicalJVDummy}+\\varepsilon"
+        },
+        {
+          "number": "(8)",
+          "label": "Model 2a",
+          "tex": "\\mathrm{BHAR}=\\beta_{0}+\\beta_{1}LN(ParentFirmSize)+\\beta_{2}\\,\\mathrm{ParentFirmROA}+\\varepsilon"
+        },
+        {
+          "number": "(9)",
+          "label": "Model 2b, chemical sample",
+          "tex": "\\mathrm{BHAR}_{chemical}=\\beta_{0}+\\beta_{1}LN(ParentFirmSize)+\\beta_{2}\\,\\mathrm{ParentFirmROA}+\\varepsilon"
+        },
+        {
+          "number": "(10)",
+          "label": "Model 3, pharmaceutical sample",
+          "tex": "\\mathrm{BHAR}_{pharmaceutical}=\\beta_{0}+\\beta_{1}LN(ParentFirmSize)+\\beta_{2}\\,\\mathrm{ParentFirmROA}+\\beta_{3}\\,\\mathrm{ParentFirmRDIntensity}+\\varepsilon"
+        }
+      ],
+      "variablesTable": {
+        "number": "",
+        "title": "Variables used in the models",
+        "columns": [
+          {
+            "label": "Variable name",
+            "align": "left"
+          },
+          {
+            "label": "Construct",
+            "align": "left"
+          },
+          {
+            "label": "Type",
+            "align": "left"
+          },
+          {
+            "label": "Numerical nature",
+            "align": "left"
+          },
+          {
+            "label": "Operationalized metric",
+            "align": "left"
+          }
+        ],
+        "rows": [
+          [
+            "Parent Firm Age",
+            "Firm Experience",
+            "Main",
+            "Continuous",
+            "Difference in years between the JV announcement year and the parent firm's incorporation"
+          ],
+          [
+            "Parent Firm Equity in JV",
+            "Ownership in JV",
+            "Main",
+            "Continuous",
+            "Percentage of equity owned by parent firm in the JV"
+          ],
+          [
+            "Parent Firm R&D Intensity",
+            "Research investment",
+            "Main",
+            "Continuous",
+            "R&D Intensity = (R&D Expenditure) / (total assets) at fiscal year-end before JV announcement"
+          ],
+          [
+            "Parent Firm Size",
+            "Firm operation scale",
+            "Control",
+            "Continuous",
+            "Total assets of the parent firm at fiscal year-end before JV announcement, log-transformed into ln(Total Assets)"
+          ],
+          [
+            "Parent firm return on assets",
+            "Profitability",
+            "Main",
+            "Continuous",
+            "ROA = net income / total assets, at the fiscal year-end before the JV announcement"
+          ]
+        ]
+      },
+      "result": [
+        "The test resulted in failing to reject the null hypothesis (one-sided p value = 0.396), meaning that the difference in mean BHAR of the full sample (n = 102) is not statistically significant. H1a is not supported.",
+        "Chemical firms showed a positive mean BHAR (+4.23%) while pharmaceutical firms exhibited a negative mean BHAR (-2.54%), though this difference was statistically insignificant (p value = 0.404). H1b is not supported.",
+        "The full sample model, Model 2a, was found to be significant (p value &lt; 0.001), and ROA is significant (p value &lt; 0.001). ROA lost significance in the 24-month window, and it can therefore be concluded that H2a is supported but not robust.",
+        "Model 2b showed that ROA in the chemical sector was not significant (p value = 0.13), but it was significant in the pharmaceutical sector (p value = 0.045). H2b is not supported.",
+        "The coefficient of R&D intensity in Model 3 was negative and was flagged insignificant (b = -1.74, p value = 0.10). In the 24-month robustness test the same coefficient is negative and insignificant (b = -2.4, p value = 0.167 using HC3 robust standard errors). H3 is partially supported."
+      ],
+      "tables": [
+        {
+          "number": "Table 2",
+          "title": "Summary of models and hypotheses",
+          "columns": [
+            {
+              "label": "Hypothesis",
+              "align": "left"
+            },
+            {
+              "label": "Model",
+              "align": "left"
+            },
+            {
+              "label": "Equation",
+              "align": "right"
+            },
+            {
+              "label": "Detail",
+              "align": "left"
+            },
+            {
+              "label": "Prediction",
+              "align": "left"
+            }
+          ],
+          "rows": [
+            [
+              "H1a",
+              "T-Test",
+              "6",
+              "Overall BHAR",
+              "BHARs will yield positive returns"
+            ],
+            [
+              "H1b",
+              "1",
+              "7",
+              "Sectoral BHAR difference",
+              "Chemical sector BHAR > Pharmaceutical sector BHAR."
+            ],
+            [
+              "H2a",
+              "2a",
+              "8",
+              "ROA impact on BHAR",
+              "Higher pre-JV ROA correlates with higher BHARs."
+            ],
+            [
+              "H2b",
+              "2b",
+              "9",
+              "Sector-specific ROA effect",
+              "ROA's impact stronger in chemicals"
+            ],
+            [
+              "H3",
+              "3",
+              "10",
+              "R&D intensity in pharmaceuticals",
+              "Higher R&D intensity reduces BHAR in pharma"
+            ]
           ]
         },
         {
-          title: "Diagnostics carried out on every model",
-          lines: [
-            "/RESIDUALS HISTOGRAM(ZRESID) NORMPROB(ZRESID)",
-            "/SCATTERPLOT=(*ZRESID ,*ZPRED)",
-            "/SAVE PRED ZPRED RESID ZRESID DFBETA SDBETA",
-            "/SAVE RESID(RES_1) LEVER(LEV_1)",
-            "/PERCENTILES(5,10,25,50,75,90,95) HAVERAGE"
+          "number": "Table 3",
+          "title": "Sample distribution",
+          "columns": [
+            {
+              "label": "Sector",
+              "align": "left"
+            },
+            {
+              "label": "n",
+              "align": "right"
+            },
+            {
+              "label": "Frequency",
+              "align": "right"
+            }
+          ],
+          "rows": [
+            [
+              "Pharmaceutical",
+              "46",
+              "45.09%"
+            ],
+            [
+              "Chemical",
+              "56",
+              "54.90%"
+            ],
+            [
+              "Total",
+              "102",
+              "100%"
+            ]
           ]
         },
         {
-          title: "Heteroskedasticity test on squared residuals",
-          lines: [
-            "/DEPENDENT RES1_SQ",
-            "/METHOD=ENTER PRE_2 pre_2_squared_2.",
-            "/STATISTICS COEFF OUTS R ANOVA"
+          "number": "Table 4",
+          "title": "Descriptive statistics",
+          "columns": [
+            {
+              "label": "Variable",
+              "align": "left"
+            },
+            {
+              "label": "Group",
+              "align": "left"
+            },
+            {
+              "label": "Var. type",
+              "align": "left"
+            },
+            {
+              "label": "Mean",
+              "align": "right"
+            },
+            {
+              "label": "Standard dev.",
+              "align": "right"
+            },
+            {
+              "label": "Min",
+              "align": "right"
+            },
+            {
+              "label": "Max",
+              "align": "right"
+            }
+          ],
+          "rows": [
+            [
+              "BHAR",
+              "Full sample",
+              "Dependent",
+              "0.01175",
+              "0.44912",
+              "-1.1595",
+              "1.244"
+            ],
+            [
+              "Parent Firm age in years",
+              "Full sample",
+              "Independent",
+              "65.81",
+              "52.88",
+              "1",
+              "153"
+            ],
+            [
+              "Parent Firm Equity in JV",
+              "Full sample",
+              "Independent",
+              "0.48",
+              "0.105",
+              "0",
+              "1"
+            ],
+            [
+              "Parent Firm R&D Intensity",
+              "Full sample",
+              "Independent",
+              "0.05059",
+              "0.05957",
+              "0.00165",
+              "0.39779"
+            ],
+            [
+              "Parent firm size (Total Assets in USD)",
+              "Full sample",
+              "Independent",
+              "29,869,330",
+              "34,532,512",
+              "67,994",
+              "206,914,000"
+            ],
+            [
+              "Return on assets",
+              "Full sample",
+              "Independent",
+              "0.03316",
+              "0.10266",
+              "-0.54609",
+              "0.15758"
+            ],
+            [
+              "BHAR",
+              "Pharmaceuticals",
+              "Dependent",
+              "-0.025498",
+              "0.4962544",
+              "-1.15951",
+              "0.85604"
+            ],
+            [
+              "Parent Firm age in years",
+              "Pharmaceuticals",
+              "Independent",
+              "54.13",
+              "54.79",
+              "1",
+              "153"
+            ],
+            [
+              "Parent Firm Equity in JV",
+              "Pharmaceuticals",
+              "Independent",
+              "0.488",
+              "0.088",
+              "0.09",
+              "0.68"
+            ],
+            [
+              "Parent Firm R&D Intensity",
+              "Pharmaceuticals",
+              "Independent",
+              "0.07863",
+              "0.07768",
+              "0.0075",
+              "0.397"
+            ],
+            [
+              "Parent firm size (Total Assets in USD)",
+              "Pharmaceuticals",
+              "Independent",
+              "35,401,610",
+              "30,497,334",
+              "98,664",
+              "104,672,000"
+            ],
+            [
+              "Return on assets",
+              "Pharmaceuticals",
+              "Independent",
+              "0.00936",
+              "0.14199",
+              "-0.54609",
+              "0.15758"
+            ],
+            [
+              "BHAR",
+              "Chemical",
+              "Dependent",
+              "0.042353",
+              "0.4084305",
+              "-0.78072",
+              "1.24408"
+            ],
+            [
+              "Parent Firm age in years",
+              "Chemical",
+              "Independent",
+              "75.41",
+              "49.71",
+              "2",
+              "149"
+            ],
+            [
+              "Parent Firm Equity in JV",
+              "Chemical",
+              "Independent",
+              "0.575",
+              "0.106",
+              "0.5",
+              "0.65"
+            ],
+            [
+              "Parent Firm R&D Intensity",
+              "Chemical",
+              "Independent",
+              "0.02756",
+              "0.01955",
+              "0.00165",
+              "0.06851"
+            ],
+            [
+              "Parent firm size (Total Assets in USD)",
+              "Chemical",
+              "Independent",
+              "25,324,957",
+              "37,178,598",
+              "67,994",
+              "206,914,000"
+            ],
+            [
+              "Return on assets",
+              "Chemical",
+              "Independent",
+              "0.0527",
+              "0.0446",
+              "-0.17632",
+              "0.129"
+            ]
           ]
         },
         {
-          title: "Remedy: robust covariance",
-          lines: [
-            "/CRITERIA SCALE=MLE COVB=ROBUST PCONVERGE=1E-006(ABSOLUTE) SINGULAR=1E-012 ANALYSISTYPE=3(WALD)",
-            "/PRINT CPS DESCRIPTIVES MODELINFO FIT SUMMARY SOLUTION",
-            "/METHOD=SSTYPE(3)",
-            "/PRINT PARAMETER"
+          "number": "Table 5",
+          "title": "Tiered correlation table",
+          "columns": [
+            {
+              "label": "Variable",
+              "align": "left"
+            },
+            {
+              "label": "1",
+              "align": "right"
+            },
+            {
+              "label": "2",
+              "align": "right"
+            },
+            {
+              "label": "3",
+              "align": "right"
+            },
+            {
+              "label": "4",
+              "align": "right"
+            },
+            {
+              "label": "5",
+              "align": "right"
+            }
+          ],
+          "rows": [
+            [
+              "1. BHAR",
+              "1",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "2. ChemicalJV_Dummy",
+              "0.076",
+              "1",
+              "",
+              "",
+              ""
+            ],
+            [
+              "3. LN_Total_Assets",
+              "0.201*",
+              "-0.033",
+              "1",
+              "",
+              ""
+            ],
+            [
+              "4. ROA",
+              "0.404**",
+              "0.211",
+              "0.596**",
+              "1",
+              ""
+            ],
+            [
+              "5. RD_Intensity",
+              "-0.357**",
+              "-0.429**",
+              "-0.357**",
+              "-0.576**",
+              "1"
+            ]
+          ],
+          "note": "** Correlation is significant at the 0.01 level (2-tailed). * Correlation is significant at the 0.05 level (2-tailed)."
+        },
+        {
+          "number": "Table 6",
+          "title": "Hypothesis 1a, one-sample test",
+          "columns": [
+            {
+              "label": "Test Value = 0",
+              "align": "left"
+            },
+            {
+              "label": "t",
+              "align": "right"
+            },
+            {
+              "label": "df",
+              "align": "right"
+            },
+            {
+              "label": "One-Sided p",
+              "align": "right"
+            },
+            {
+              "label": "Two-Sided p",
+              "align": "right"
+            },
+            {
+              "label": "Mean Difference",
+              "align": "right"
+            },
+            {
+              "label": "Lower",
+              "align": "right"
+            },
+            {
+              "label": "Upper",
+              "align": "right"
+            }
+          ],
+          "rows": [
+            [
+              "BHAR",
+              "0.264",
+              "101",
+              "0.396",
+              "0.792",
+              "0.0117537",
+              "-0.07646321",
+              "0.09997053"
+            ]
           ]
         },
         {
-          title: "Specifications tested and set aside",
-          lines: [
-            "/METHOD=ENTER LN_Total_Assets ChemicalJV_Dummy LN_Total_Assets_SQ ChemicalJV_Dummy_SQ",
-            "/METHOD=ENTER ChemicalJV_Dummy Age_C DomesticJV_Dummy RDInt_C ROA_C LNAssets_C",
-            "/METHOD=ENTER RD_Intensity LN_Total_Assets ROA RD_Intensity_SQ ROA_SQ LN_Total_Assets_SQ RDxROA",
-            "/METHOD=ENTER ParentFirmRDxChemicalJV DomesticJVxChemicalJV Firm_Equity_stakexChemicalJV"
+          "number": "Table 7",
+          "title": "Model 1b, ANOVA, coefficients and model summary",
+          "panels": [
+            {
+              "label": "Panel A. Model summary",
+              "columns": [
+                {
+                  "label": "Model",
+                  "align": "left"
+                },
+                {
+                  "label": "R",
+                  "align": "right"
+                },
+                {
+                  "label": "R squared",
+                  "align": "right"
+                },
+                {
+                  "label": "Adjusted R squared",
+                  "align": "right"
+                },
+                {
+                  "label": "Std. error of the estimate",
+                  "align": "right"
+                }
+              ],
+              "rows": [
+                [
+                  "1b",
+                  "0.217",
+                  "0.047",
+                  "0.028",
+                  "0.4428138"
+                ]
+              ]
+            },
+            {
+              "label": "Panel B. ANOVA",
+              "columns": [
+                {
+                  "label": "Source",
+                  "align": "left"
+                },
+                {
+                  "label": "Sum of squares",
+                  "align": "right"
+                },
+                {
+                  "label": "df",
+                  "align": "right"
+                },
+                {
+                  "label": "Mean square",
+                  "align": "right"
+                },
+                {
+                  "label": "F",
+                  "align": "right"
+                },
+                {
+                  "label": "p",
+                  "align": "right"
+                }
+              ],
+              "rows": [
+                [
+                  "Regression",
+                  "0.961",
+                  "2",
+                  "0.480",
+                  "2.450",
+                  "0.091"
+                ],
+                [
+                  "Residual",
+                  "19.412",
+                  "99",
+                  "0.196",
+                  "",
+                  ""
+                ],
+                [
+                  "Total",
+                  "20.373",
+                  "101",
+                  "",
+                  "",
+                  ""
+                ]
+              ]
+            },
+            {
+              "label": "Panel C. Coefficients",
+              "columns": [
+                {
+                  "label": "Variable",
+                  "align": "left"
+                },
+                {
+                  "label": "B",
+                  "align": "right"
+                },
+                {
+                  "label": "Std. error",
+                  "align": "right"
+                },
+                {
+                  "label": "Beta",
+                  "align": "right"
+                },
+                {
+                  "label": "t",
+                  "align": "right"
+                },
+                {
+                  "label": "p",
+                  "align": "right"
+                }
+              ],
+              "rows": [
+                [
+                  "(Constant)",
+                  "-0.891",
+                  "0.422",
+                  "",
+                  "-2.111",
+                  "0.037"
+                ],
+                [
+                  "LN_Total_Assets",
+                  "0.053",
+                  "0.025",
+                  "0.204",
+                  "2.075",
+                  "0.041"
+                ],
+                [
+                  "ChemicalJV_Dummy",
+                  "0.074",
+                  "0.088",
+                  "0.082",
+                  "0.838",
+                  "0.404"
+                ]
+              ]
+            }
+          ],
+          "note": "Predictors: (Constant), ChemicalJV_Dummy, LN_Total_Assets. Dependent Variable: BHAR."
+        },
+        {
+          "number": "Table 8",
+          "title": "Model 2a, ANOVA, coefficients and model summary",
+          "panels": [
+            {
+              "label": "Panel A. Model summary",
+              "columns": [
+                {
+                  "label": "Model",
+                  "align": "left"
+                },
+                {
+                  "label": "R",
+                  "align": "right"
+                },
+                {
+                  "label": "R squared",
+                  "align": "right"
+                },
+                {
+                  "label": "Adjusted R squared",
+                  "align": "right"
+                },
+                {
+                  "label": "Std. error of the estimate",
+                  "align": "right"
+                }
+              ],
+              "rows": [
+                [
+                  "2a",
+                  "0.407",
+                  "0.166",
+                  "0.149",
+                  "0.4142846"
+                ]
+              ]
+            },
+            {
+              "label": "Panel B. ANOVA",
+              "columns": [
+                {
+                  "label": "Source",
+                  "align": "left"
+                },
+                {
+                  "label": "Sum of squares",
+                  "align": "right"
+                },
+                {
+                  "label": "df",
+                  "align": "right"
+                },
+                {
+                  "label": "Mean square",
+                  "align": "right"
+                },
+                {
+                  "label": "F",
+                  "align": "right"
+                },
+                {
+                  "label": "p",
+                  "align": "right"
+                }
+              ],
+              "rows": [
+                [
+                  "Regression",
+                  "3.382",
+                  "2",
+                  "1.691",
+                  "9.851",
+                  "0.000"
+                ],
+                [
+                  "Residual",
+                  "16.992",
+                  "99",
+                  "0.172",
+                  "",
+                  ""
+                ],
+                [
+                  "Total",
+                  "20.373",
+                  "101",
+                  "",
+                  "",
+                  ""
+                ]
+              ]
+            },
+            {
+              "label": "Panel C. Coefficients",
+              "columns": [
+                {
+                  "label": "Variable",
+                  "align": "left"
+                },
+                {
+                  "label": "B",
+                  "align": "right"
+                },
+                {
+                  "label": "Std. error",
+                  "align": "right"
+                },
+                {
+                  "label": "Beta",
+                  "align": "right"
+                },
+                {
+                  "label": "t",
+                  "align": "right"
+                },
+                {
+                  "label": "p",
+                  "align": "right"
+                }
+              ],
+              "rows": [
+                [
+                  "(Constant)",
+                  "0.209",
+                  "0.476",
+                  "",
+                  "0.439",
+                  "0.662"
+                ],
+                [
+                  "LN_Total_Assets",
+                  "-0.016",
+                  "0.030",
+                  "-0.062",
+                  "-0.540",
+                  "0.591"
+                ],
+                [
+                  "ROA",
+                  "1.930",
+                  "0.500",
+                  "0.441",
+                  "3.861",
+                  "0.000"
+                ]
+              ]
+            }
+          ],
+          "note": "Predictors: (Constant), ROA, LN_Total_Assets. Dependent Variable: BHAR."
+        },
+        {
+          "number": "Table 9",
+          "title": "Model 2b, ANOVA, coefficients and model summary",
+          "panels": [
+            {
+              "label": "Panel A. Model summary",
+              "columns": [
+                {
+                  "label": "Model",
+                  "align": "left"
+                },
+                {
+                  "label": "R",
+                  "align": "right"
+                },
+                {
+                  "label": "R squared",
+                  "align": "right"
+                },
+                {
+                  "label": "Adjusted R squared",
+                  "align": "right"
+                },
+                {
+                  "label": "Std. error of the estimate",
+                  "align": "right"
+                }
+              ],
+              "rows": [
+                [
+                  "2b",
+                  "0.209",
+                  "0.044",
+                  "0.008",
+                  "0.406"
+                ]
+              ]
+            },
+            {
+              "label": "Panel B. ANOVA",
+              "columns": [
+                {
+                  "label": "Source",
+                  "align": "left"
+                },
+                {
+                  "label": "Sum of squares",
+                  "align": "right"
+                },
+                {
+                  "label": "df",
+                  "align": "right"
+                },
+                {
+                  "label": "Mean square",
+                  "align": "right"
+                },
+                {
+                  "label": "F",
+                  "align": "right"
+                },
+                {
+                  "label": "p",
+                  "align": "right"
+                }
+              ],
+              "rows": [
+                [
+                  "Regression",
+                  "0.401",
+                  "2",
+                  "0.201",
+                  "1.212",
+                  "0.306"
+                ],
+                [
+                  "Residual",
+                  "8.774",
+                  "53",
+                  "0.166",
+                  "",
+                  ""
+                ],
+                [
+                  "Total",
+                  "9.175",
+                  "55",
+                  "",
+                  "",
+                  ""
+                ]
+              ]
+            },
+            {
+              "label": "Panel C. Coefficients",
+              "columns": [
+                {
+                  "label": "Variable",
+                  "align": "left"
+                },
+                {
+                  "label": "B",
+                  "align": "right"
+                },
+                {
+                  "label": "Std. error",
+                  "align": "right"
+                },
+                {
+                  "label": "Beta",
+                  "align": "right"
+                },
+                {
+                  "label": "t",
+                  "align": "right"
+                },
+                {
+                  "label": "p",
+                  "align": "right"
+                }
+              ],
+              "rows": [
+                [
+                  "(Constant)",
+                  "0.487",
+                  "0.661",
+                  "",
+                  "0.736",
+                  "0.465"
+                ],
+                [
+                  "LN_Total_Assets",
+                  "-0.034",
+                  "0.042",
+                  "-0.116",
+                  "-0.809",
+                  "0.422"
+                ],
+                [
+                  "ROA",
+                  "1.999",
+                  "1.309",
+                  "0.219",
+                  "1.527",
+                  "0.133"
+                ]
+              ]
+            }
+          ],
+          "note": "Predictors: (Constant), LN_Total_Assets, ROA. Dependent Variable: BHAR."
+        },
+        {
+          "number": "Table 10",
+          "title": "Model 3, ANOVA, coefficients and model summary",
+          "panels": [
+            {
+              "label": "Panel A. Model summary",
+              "columns": [
+                {
+                  "label": "Model",
+                  "align": "left"
+                },
+                {
+                  "label": "R",
+                  "align": "right"
+                },
+                {
+                  "label": "R squared",
+                  "align": "right"
+                },
+                {
+                  "label": "Adjusted R squared",
+                  "align": "right"
+                },
+                {
+                  "label": "Std. error of the estimate",
+                  "align": "right"
+                }
+              ],
+              "rows": [
+                [
+                  "3",
+                  "0.557",
+                  "0.310",
+                  "0.261",
+                  "0.4267088"
+                ]
+              ]
+            },
+            {
+              "label": "Panel B. ANOVA",
+              "columns": [
+                {
+                  "label": "Source",
+                  "align": "left"
+                },
+                {
+                  "label": "Sum of squares",
+                  "align": "right"
+                },
+                {
+                  "label": "df",
+                  "align": "right"
+                },
+                {
+                  "label": "Mean square",
+                  "align": "right"
+                },
+                {
+                  "label": "F",
+                  "align": "right"
+                },
+                {
+                  "label": "p",
+                  "align": "right"
+                }
+              ],
+              "rows": [
+                [
+                  "Regression",
+                  "3.435",
+                  "3",
+                  "1.145",
+                  "6.288",
+                  "0.001"
+                ],
+                [
+                  "Residual",
+                  "7.647",
+                  "42",
+                  "0.182",
+                  "",
+                  ""
+                ],
+                [
+                  "Total",
+                  "11.082",
+                  "45",
+                  "",
+                  "",
+                  ""
+                ]
+              ]
+            },
+            {
+              "label": "Panel C. Coefficients",
+              "columns": [
+                {
+                  "label": "Variable",
+                  "align": "left"
+                },
+                {
+                  "label": "B",
+                  "align": "right"
+                },
+                {
+                  "label": "Std. error",
+                  "align": "right"
+                },
+                {
+                  "label": "Beta",
+                  "align": "right"
+                },
+                {
+                  "label": "t",
+                  "align": "right"
+                },
+                {
+                  "label": "p",
+                  "align": "right"
+                }
+              ],
+              "rows": [
+                [
+                  "(Constant)",
+                  "0.388",
+                  "0.768",
+                  "",
+                  "0.506",
+                  "0.616"
+                ],
+                [
+                  "LN_Total_Assets",
+                  "-0.018",
+                  "0.046",
+                  "-0.074",
+                  "-0.389",
+                  "0.699"
+                ],
+                [
+                  "ROA",
+                  "1.420",
+                  "0.689",
+                  "0.406",
+                  "2.062",
+                  "0.045"
+                ],
+                [
+                  "RD_Intensity",
+                  "-1.741",
+                  "1.043",
+                  "-0.273",
+                  "-1.670",
+                  "0.102"
+                ]
+              ]
+            }
+          ],
+          "note": "Predictors: (Constant), RD_Intensity, LN_Total_Assets, ROA. Dependent Variable: BHAR."
+        },
+        {
+          "number": "Table 11",
+          "title": "Robustness test, skewness-adjusted t test",
+          "columns": [
+            {
+              "label": "Sector",
+              "align": "left"
+            },
+            {
+              "label": "Observed tSA",
+              "align": "right"
+            },
+            {
+              "label": "95% Percentile Confidence Interval",
+              "align": "left"
+            },
+            {
+              "label": "Conclusion",
+              "align": "left"
+            }
+          ],
+          "rows": [
+            [
+              "Pharmaceutical",
+              "-0.35",
+              "(-2.50, 2.10)",
+              "Insignificant BHARs"
+            ],
+            [
+              "Chemical",
+              "0.8",
+              "(-1.82, 2.51)",
+              "Insignificant BHARs"
+            ],
+            [
+              "Full sample",
+              "0.26",
+              "(-1.91, 2.26)",
+              "Insignificant BHARs"
+            ]
           ]
         },
         {
-          title: "Event-time restructuring",
-          lines: [
-            "/VARIABLES=BHAR_1 TO BHAR_46",
-            "/VARIABLES=BHAR.1.00 TO BHAR.46.00",
-            "/VARIABLES=BHAR_Firm1 TO BHAR_FirmN"
+          "number": "Table 13",
+          "title": "Summary, hypothesis testing",
+          "columns": [
+            {
+              "label": "Hypothesis",
+              "align": "left"
+            },
+            {
+              "label": "Detail",
+              "align": "left"
+            },
+            {
+              "label": "Prediction",
+              "align": "left"
+            },
+            {
+              "label": "Result",
+              "align": "left"
+            }
+          ],
+          "rows": [
+            [
+              "H1a",
+              "Positive BHAR for Parent Firms",
+              "Parent firms engaging in JVs would exhibit positive BHARs over 3 years",
+              "Not supported"
+            ],
+            [
+              "H1b",
+              "Sectoral BHAR Difference",
+              "Chemical sector BHAR > Pharmaceutical sector BHAR.",
+              "Not supported"
+            ],
+            [
+              "H2a",
+              "ROA Impact on BHAR",
+              "Higher pre-JV ROA correlates with higher BHARs",
+              "Partially Supported"
+            ],
+            [
+              "H2b",
+              "Sector-Specific ROA Effect",
+              "ROA's impact stronger in chemicals",
+              "Not supported"
+            ],
+            [
+              "H3",
+              "R&D Intensity in Pharma",
+              "Higher R&D intensity reduces BHAR in pharma",
+              "Partially Supported"
+            ]
           ]
         }
       ],
-      codeDownloads: [
-        { label: "SPSS analysis syntax (.sps)", href: "code/spss-analysis.sps" },
-        { label: "Recovered command record", href: "code/spss-record.md" }
+      "robustness": {
+        "title": "The 24-month window and the skewness adjustment",
+        "paragraphs": [
+          "In the pharmaceutical sector, reducing the window to 24 months raises the adjusted R squared to 19% and yields a significant model (p value = 0.006). Compared to the 36-month model, ROA lost significance in the 24-month model. R&D intensity was therefore the only predictor that was flagged as significant in the 24-month pharmaceutical model (p value = 0.026).",
+          "In the chemical sector, no predictor was found to be significant. The model was flagged as insignificant (p value = 0.399).",
+          "In all three versions of the test, the observed skewness-adjusted test statistic fell within the bootstrapped confidence interval, so the null hypothesis cannot be rejected (95% CI -1.91 to 2.26). Aligning with our original findings, the non-parametric tests confirmed no significant BHARs in either sector nor in the full sample."
+        ]
+      },
+      "limits": [
+        "The first limitation is that the sample size for each sector is small and therefore hinders the degree to which reliable inferences can be made.",
+        "The second limitation is that the BHAR methodology used is susceptible to confounding events, possibly contaminating the impact of the predictors measured by the model.",
+        "Third, the study is prone to model misspecification risk and cross-correlated errors (Kothari and Warner, 1997; Kolari et al., 2018), which could inflate p values reported in the study.",
+        "R&D costs could further be narrowed down by stage of development, for example clinical trial phase, which could disentangle the relationship more clearly instead of lumping all R&D costs into one total figure."
       ],
-      stack:    ["SPSS", "Stata", "R", "Excel"],
-      repo:     null,
-      paper:    "https://lib.is/lbsn9994646620801471",
-      dashboard: "https://app.powerbi.com/view?r=eyJrIjoiNjRkYjhmNmUtMzI3Mi00OTg5LWI0MDAtMDhmODNlZmFhMWUzIiwidCI6ImMyYzI2MjIxLTY3ZDctNGUwZC05MDYwLWNmY2EyNjJjYzRmZSIsImMiOjl9",
-      blogSlug: "102-firms-21-years-one-dashboard"
+      "repo": null,
+      "paper": "https://lib.is/lbsn9994646620801471",
+      "blogSlug": "102-firms-21-years-one-dashboard",
+      "methodChart": {
+        "number": "",
+        "title": "The 36-month window and the 24-month robustness window",
+        "src": "img/window-timeline.svg",
+        "alt": "Two bars from the announcement month: a 36-month window to April 2003 and a nested 24-month window to April 2002.",
+        "note": "Both windows start in the month of the announcement."
+      },
+      "sampleFigure": {
+        "label": "Sample",
+        "intro": "A search through the Orbis M&A platform yielded a sample size for the chemical sector in the Europe region of 250 parent firms and 112 parent firms for the pharmaceutical sector.",
+        "chart": {
+          "number": "",
+          "title": "How the sample was built",
+          "src": "img/sample-funnel.svg",
+          "alt": "Three stages: 250 chemical and 112 pharmaceutical parent firms from the Orbis M&A search, 149 and 100 in the preliminary sample, 56 and 46 in the final sample, 102 in all.",
+          "note": "Parent firms that were not publicly listed or could not be corroborated through news announcements were excluded before the preliminary sample. The final sample follows verification of each joint venture by checking multiple news sources."
+        }
+      }
     }
   ],
 

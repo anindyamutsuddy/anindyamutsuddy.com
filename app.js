@@ -312,16 +312,16 @@
 
     const figure = f => `
       <figure class="apa-figure">
-        <div class="apa-figure-number">${escHtml(f.number || "Figure")}</div>
+        ${f.number ? `<div class="apa-figure-number">${escHtml(f.number)}</div>` : ""}
         <div class="apa-figure-title">${escHtml(f.title || "")}</div>
         <img src="${f.src}" alt="${escHtml(f.alt || "")}" loading="lazy" decoding="async"/>
         ${f.note ? `<p class="apa-note"><em>Note.</em> ${escHtml(f.note)}</p>` : ""}
       </figure>`;
 
     const nav = [
-      ["overview", "Overview"], ["method", "Method"], ["worked", "Worked example"],
-      ["result", "Result"], ["robustness", "Robustness"], ["diagnostics", "Diagnostics"],
-      ["limits", "Limits"], ["record", "Command record"]
+      ["overview", "Overview"], ["worked", "Worked example"], ["sample", "Sample"],
+      ["method", "Method"], ["estimation", "SPSS"], ["result", "Result"],
+      ["tables", "Tables"], ["robustness", "Robustness"], ["limits", "Limits"]
     ].map(([id, label]) => `<a href="#${id}">${label}</a>`).join("");
 
     const headline = p.resultHeadline ? `
@@ -350,8 +350,62 @@
       </table>
       <section id="overview">`;
 
+    // ---- worked example: as close to the top as it will read -------------
+    if (p.workedExample) {
+      const w = p.workedExample;
+      html += `</section>
+      <section id="worked">
+        <div class="section-label">Worked example</div>
+        <p style="font-size:0.9rem;line-height:1.75;color:var(--text-light);max-width:710px;margin-bottom:24px;">
+          One observation, worked end to end: <b style="color:var(--navy);">${esc(w.firm)}</b>, announced ${esc(w.event)}, measured over ${esc(w.window)} against the ${esc(w.benchmark)}. The construction and the formulae follow below.
+        </p>
+        <div class="apa-table-wrap">
+          ${w.tableNumber ? `<div class="apa-table-number">${escHtml(w.tableNumber)}</div>` : ""}
+          <div class="apa-table-title">${escHtml(w.tableTitle || "")}</div>
+          <table class="apa-table">
+            <thead><tr>
+              <th class="left">Month</th><th class="left">Date</th><th>Closing price</th><th>Firm cumulative factor</th><th>Index level</th><th>Index cumulative factor</th>
+            </tr></thead>
+            <tbody>
+              ${w.rows.map(r => `<tr>
+                <td>${esc(r.m)}</td><td>${esc(r.date)}</td><td class="num">${esc(r.price)}</td>
+                <td class="num">${esc(r.firm)}</td><td class="num">${esc(r.index)}</td><td class="num">${esc(r.bench)}</td>
+              </tr>`).join("")}
+            </tbody>
+          </table>
+          ${w.tableNote ? `<p class="apa-note"><em>Note.</em> ${escHtml(w.tableNote)}</p>` : ""}
+        </div>
+        <div class="wx-arithmetic">
+          ${w.arithmetic.map(a => `<div class="wx-line${a.total ? " total" : ""}">
+            <span>${esc(a.label)}</span><span>${esc(a.expr)}</span><span>${esc(a.value)}</span>
+          </div>`).join("")}
+        </div>
+        ${w.chart ? `<div style="margin:22px 0 10px;">${figure(w.chart)}</div>` : ""}
+        <p class="wx-note">${esc(w.note)}</p>`;
+    }
+
+    // ---- sample ----------------------------------------------------------
+    if (p.sampleFigure) {
+      html += `</section>
+      <section id="sample">
+        <div class="section-label">${esc(p.sampleFigure.label || "Sample")}</div>
+        ${p.sampleFigure.intro ? `<p style="font-size:0.9rem;line-height:1.75;color:var(--text);max-width:790px;margin-bottom:24px;">${esc(p.sampleFigure.intro)}</p>` : ""}
+        ${p.sampleFigure.chart ? figure(p.sampleFigure.chart) : ""}`;
+    }
+
     // ---- method ----------------------------------------------------------
     html += block("Method", p.method || [], "method");
+    if (p.methodChart) {
+      html += `<div style="margin:30px 0 6px;max-width:920px;">${figure(p.methodChart)}</div>`;
+    }
+
+    // ---- estimation ------------------------------------------------------
+    if (p.estimation) {
+      html += `</section>
+      <section id="estimation">
+        <div class="section-label">${esc(p.estimation.label || "Estimation")}</div>
+        ${p.estimation.paragraphs.map(t => `<p style="font-size:0.9rem;line-height:1.75;color:var(--text);max-width:790px;margin-bottom:14px;">${esc(t)}</p>`).join("")}`;
+    }
 
     if (p.eventStudy && p.eventStudy.length) {
       html += `</section>
@@ -380,39 +434,6 @@
       html += `</section><section>${figure(p.figures[0])}</section><section>`;
     }
 
-    // ---- worked example --------------------------------------------------
-    if (p.workedExample) {
-      const w = p.workedExample;
-      html += `</section>
-      <section id="worked">
-        <div class="section-label">Worked example</div>
-        <p style="font-size:0.9rem;line-height:1.75;color:var(--text-light);max-width:710px;margin-bottom:24px;">
-          Table 1 applies Equations 1 and 2 to a single observation: <b style="color:var(--navy);">${esc(w.firm)}</b>, announced ${esc(w.event)}, measured over ${esc(w.window)} against the ${esc(w.benchmark)}.
-        </p>
-        <div class="apa-table-wrap">
-          <div class="apa-table-number">${escHtml(w.tableNumber || "Table 1")}</div>
-          <div class="apa-table-title">${escHtml(w.tableTitle || "")}</div>
-          <table class="apa-table">
-            <thead><tr>
-              <th class="left">Month</th><th class="left">Date</th><th>Closing price</th><th>Firm cumulative factor</th><th>Index level</th><th>Index cumulative factor</th>
-            </tr></thead>
-            <tbody>
-              ${w.rows.map(r => `<tr>
-                <td>${esc(r.m)}</td><td>${esc(r.date)}</td><td class="num">${esc(r.price)}</td>
-                <td class="num">${esc(r.firm)}</td><td class="num">${esc(r.index)}</td><td class="num">${esc(r.bench)}</td>
-              </tr>`).join("")}
-            </tbody>
-          </table>
-          ${w.tableNote ? `<p class="apa-note"><em>Note.</em> ${escHtml(w.tableNote)}</p>` : ""}
-        </div>
-        <div class="wx-arithmetic">
-          ${w.arithmetic.map(a => `<div class="wx-line${a.total ? " total" : ""}">
-            <span>${esc(a.label)}</span><span>${esc(a.expr)}</span><span>${esc(a.value)}</span>
-          </div>`).join("")}
-        </div>
-        <p class="wx-note">${esc(w.note)}</p>`;
-    }
-
     if (p.variablesTable) {
       html += `</section><section>${apaTable3(p.variablesTable)}</section><section>`;
     }
@@ -424,10 +445,17 @@
     // ---- result ----------------------------------------------------------
     html += block("Result", p.result || [], "result");
 
-    if (p.resultsTable || p.hypothesesTable) {
-      html += `</section><section>
-        ${p.resultsTable ? apaTable3(p.resultsTable) : ""}
-        ${p.hypothesesTable ? apaTable3(p.hypothesesTable) : ""}`;
+    if ((p.tables && p.tables.length) || p.resultsTable || p.hypothesesTable) {
+      const tables = (p.tables && p.tables.length)
+        ? p.tables
+        : [p.resultsTable, p.hypothesesTable].filter(Boolean);
+      html += `</section>
+      <section id="tables">
+        <div class="section-label">Tables</div>
+        <p style="font-size:0.85rem;line-height:1.75;color:var(--text-light);max-width:720px;">
+          Reproduced from the thesis, with the table numbers it uses. Table 12 summarises tables 7 to 11 and is not reproduced here.
+        </p>
+        ${tables.map(apaTable3).join("")}`;
     }
 
     if (p.robustness) {
@@ -437,22 +465,13 @@
         ${p.robustness.paragraphs.map(t => `<p style="font-size:0.9rem;line-height:1.75;color:var(--text);max-width:790px;margin-bottom:14px;">${esc(t)}</p>`).join("")}`;
     }
 
-    // ---- diagnostics -----------------------------------------------------
-    if (p.diagnostics && p.diagnostics.length) {
+    // ---- analysis record --------------------------------------------------
+    if (p.archive) {
       html += `</section>
-      <section id="diagnostics">
-        <div class="section-label">Diagnostics</div>
-        <p style="font-size:0.85rem;line-height:1.75;color:var(--text-light);max-width:720px;">
-          Every model was followed by the checks below. The command on each card is quoted from the recovered record.
-        </p>
-        <div class="diag-grid">
-          ${p.diagnostics.map(dc => `<div class="diag-card">
-            <div class="diag-name">${esc(dc.name)}</div>
-            <div class="diag-why">${esc(dc.why)}</div>
-            <div class="diag-cmd">${escHtml(dc.cmd)}</div>
-            ${dc.ref ? `<div class="diag-ref">${escHtml(dc.ref)}</div>` : ""}
-          </div>`).join("")}
-        </div>`;
+      <section id="archive">
+        <div class="section-label">${esc(p.archive.label || "Analysis record")}</div>
+        ${p.archive.intro ? `<p style="font-size:0.85rem;line-height:1.75;color:var(--text-light);max-width:720px;">${esc(p.archive.intro)}</p>` : ""}
+        ${p.archive.table ? apaTable3(p.archive.table) : ""}`;
     }
 
     // ---- limits ----------------------------------------------------------
@@ -484,7 +503,7 @@
       <section>
         <div class="section-label">Artefacts</div>
         <div class="pub-links" style="display:flex;flex-wrap:wrap;gap:10px;">${links.join("")}</div>
-        ${(p.repo || (p.codeDownloads || []).length) ? "" : `<p style="font-size:0.78rem;color:#b08a3e;margin-top:14px;line-height:1.6;">No code repository. The analysis was run in SPSS and Stata.</p>`}
+        ${(p.repo || (p.codeDownloads || []).length) ? "" : `<p style="font-size:0.78rem;color:#b08a3e;margin-top:14px;line-height:1.6;">No code repository.</p>`}
         ${p.dataSource ? "" : `<p style="font-size:0.78rem;color:#b08a3e;margin-top:8px;line-height:1.6;">Sample provenance undocumented.</p>`}
         <p style="font-size:0.8rem;margin-top:18px;">
           <a href="publications.html" style="color:var(--text-light);text-decoration:none;border-bottom:1px solid currentColor;">Full citation and abstract on Publications &rarr;</a>
@@ -505,7 +524,6 @@
     const links = [];
     if (t.pdf)         links.push(`<a href="${t.pdf}" target="_blank" rel="noopener" class="pub-link-btn">Full text, KU Leuven library &rarr;</a>`);
     if (t.projectSlug) links.push(`<a href="${t.projectSlug}.html" class="pub-link-btn">Project page &rarr;</a>`);
-    if (t.dashboard)   links.push(`<a href="${t.dashboard}" target="_blank" rel="noopener" class="pub-link-btn">Dashboard &rarr;</a>`);
 
     el.innerHTML += `<div class="pub-card">
       <span class="pub-type thesis">MBA Thesis</span>

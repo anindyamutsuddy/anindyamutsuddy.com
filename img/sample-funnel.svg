@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 268" width="760" height="268" role="img" aria-labelledby="t d" font-family="IBM Plex Sans, Segoe UI, Helvetica, Arial, sans-serif">
+  <title id="t">How the sample was built, from 362 parent firms to 102</title>
+  <desc id="d">Stacked bars at three stages. Orbis M&amp;A search: 250 chemical and 112 pharmaceutical, 362 in all. Preliminary sample: 149 chemical and 100 pharmaceutical, 249. Final sample: 56 chemical and 46 pharmaceutical, 102.</desc>
+  <rect x="168" y="34" width="12" height="12" fill="#1e1814"/>
+  <text x="186" y="44" font-size="11" fill="#2d3748">Chemical</text>
+  <rect x="260" y="34" width="12" height="12" fill="#c9a84c"/>
+  <text x="278" y="44" font-size="11" fill="#2d3748">Pharmaceutical</text>
+  <text x="644" y="60" font-size="10" fill="#718096">total</text>
+  <text x="156" y="109.0" font-size="11.5" fill="#2d3748" text-anchor="end">Orbis M&amp;A search</text>
+  <rect x="168" y="92" width="320.4" height="26" fill="#1e1814"/>
+  <text x="177" y="109.0" font-size="11" fill="#ffffff" font-weight="600">250</text>
+  <rect x="488.4" y="92" width="143.6" height="26" fill="#c9a84c"/>
+  <text x="497.4" y="109.0" font-size="11" fill="#1e1814" font-weight="600">112</text>
+  <text x="644" y="109.0" font-size="12" fill="#1e1814" font-weight="700">362</text>
+  <text x="156" y="171.0" font-size="11.5" fill="#2d3748" text-anchor="end">Preliminary sample</text>
+  <rect x="168" y="154" width="191.0" height="26" fill="#1e1814"/>
+  <text x="177" y="171.0" font-size="11" fill="#ffffff" font-weight="600">149</text>
+  <rect x="359.0" y="154" width="128.2" height="26" fill="#c9a84c"/>
+  <text x="368.0" y="171.0" font-size="11" fill="#1e1814" font-weight="600">100</text>
+  <text x="644" y="171.0" font-size="12" fill="#1e1814" font-weight="700">249</text>
+  <text x="156" y="233.0" font-size="11.5" fill="#2d3748" text-anchor="end">Final sample</text>
+  <rect x="168" y="216" width="71.8" height="26" fill="#1e1814"/>
+  <text x="177" y="233.0" font-size="11" fill="#ffffff" font-weight="600">56</text>
+  <rect x="239.8" y="216" width="59.0" height="26" fill="#c9a84c"/>
+  <text x="248.8" y="233.0" font-size="11" fill="#1e1814" font-weight="600">46</text>
+  <text x="644" y="233.0" font-size="12" fill="#1e1814" font-weight="700">102</text>
+</svg>
