@@ -1,52 +1,36 @@
 # anindyamutsuddy.com
 
-Static site. Five pages plus one page per artefact. No build step; every file
-here is exactly what GitHub Pages serves.
+The source of [anindyamutsuddy.com](https://anindyamutsuddy.com), the personal site of Anindya Mutsuddy.
 
-```
-index.html                     About (+ Writing)
-certifications.html            Academic and professional certifications
-portfolio.html                 Client mandates and the R&D capitalisation model
-projects.html                  Index of research projects
-jv-long-run-performance.html   MBA thesis: worked example, tables and figures
-publications.html              Thesis and published paper
-writing-<slug>.html            One page per post
-work-authorization.html        Belgian work authorization (not in the main nav)
+## What is here
 
-style.css     all styling
-layout.js     sidebar, nav, scroll progress, scrollspy
-app.js        page renderers, reads everything from data.js
-data.js       all content
-```
+| File | Page |
+|---|---|
+| `index.html` | About, selected work, education, skills, writing |
+| `projects.html` | Index of research projects |
+| `jv-long-run-performance.html` | MBA thesis: worked example, tables and figures |
+| `publications.html` | Thesis and published paper |
+| `portfolio.html` | Client mandates and the R&D capitalisation model |
+| `certifications.html` | Academic and professional certifications |
+| `work-authorization.html` | Belgian work authorization |
+| `writing-*.html` | One page per post |
 
-## Editing content
+## How it is built
 
-Almost all text lives in `data.js`, not in the HTML. Change it there and every
-page picks it up.
+Plain HTML, CSS and JavaScript. No build step and no framework, so every file in this repository is served exactly as it stands.
 
-- New **post**: append to the `blog` array in `data.js`, copy any
-  `writing-*.html`, then change three things in the copy: `data-post` on
-  `<body>`, the `<title>`, and `rel="canonical"`.
-- New **project**: append to the `projects` array, copy
-  `jv-long-run-performance.html`, change `data-project`, `<title>`, canonical.
+- `data.js` holds the content.
+- `app.js` renders each page from it.
+- `layout.js` holds the sidebar and navigation.
+- `style.css` and `styles-method.css` hold the styling.
+- `img/` holds the figures, as static SVG.
 
-## Pre-flight before publishing
-
-- [x] `pfp.jpg` and `og-image.png` present, so the sidebar portrait and the
-      social card resolve.
-- [x] `dataSource` is filled in `projects[0]`; the amber "not yet documented"
-      note no longer appears.
-- [x] The thesis page was rebuilt from the thesis on 28 November 2026: the BASF
-      worked example, tables 2 to 11 and 13, and the thesis's own sentences for
-      method, results and limitations.
-- [ ] `repo` is still `null` in `projects[0]`; there is no public replication
-      package.
-- [ ] The thesis post still promises "25 years of EU merger control" as next up.
-      That project was cut, and the sentence needs replacing.
+Adding a post or a project means appending an entry to the relevant array in `data.js` and copying an existing page shell, then changing its `data-` attribute, its `<title>` and its canonical link.
 
 ## Publishing
 
-Repo → Settings → Pages → Source: *Deploy from a branch*, branch `main`, folder
-`/ (root)`. `CNAME` points the site at `anindyamutsuddy.com`; delete that file
-if you'd rather use the `github.io` address, and update the canonical and
-`og:url` tags in each page if the domain changes.
+GitHub Pages serves this repository from the root of the `main` branch. `CNAME` points the site at the custom domain.
+
+## Contact
+
+anindya.mutsuddy@gmail.com
