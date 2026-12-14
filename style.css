@@ -2,7 +2,7 @@
    anindyamutsuddy.com
    Theme: Rosé Pine Dawn, taken from the Obsidian snippets
    (rose-pine-dawn.css + colored-folders.css)
-   Type: Lora / IBM Plex Sans / JetBrains Mono
+   Type: Lora for all text; JetBrains Mono for code and technical identifiers
    ============================================================ */
 
 :root {
@@ -53,7 +53,7 @@ body {
   margin: 0;
   background: var(--base);
   color: var(--ink);
-  font-family: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;
+  font-family: Lora, Georgia, "Times New Roman", serif;
   font-size: 15px;
   font-weight: 400;
   line-height: 1.75;
@@ -87,7 +87,7 @@ h1, h2, h3, h4 {
   padding: 10px 14px;
   background: var(--ink);
   color: var(--surface);
-  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-family: Lora, Georgia, "Times New Roman", serif;
   font-size: 11px;
   text-decoration: none;
 }
@@ -142,7 +142,7 @@ a.wordmark:hover { color: var(--iris-strong); text-decoration: none; }
   flex-wrap: wrap;
   align-items: center;
   gap: 6px 20px;
-  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: Lora, Georgia, "Times New Roman", serif;
   font-size: 10.5px;
   line-height: 1.5;
   letter-spacing: 0.045em;
@@ -185,7 +185,7 @@ a.wordmark:hover { color: var(--iris-strong); text-decoration: none; }
   display: inline-block;
   margin-left: 4px;
   color: var(--meta);
-  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-family: Lora, Georgia, "Times New Roman", serif;
   font-size: 9.5px;
   letter-spacing: 0.02em;
   text-transform: uppercase;
@@ -195,7 +195,7 @@ a.wordmark:hover { color: var(--iris-strong); text-decoration: none; }
   flex: 0 0 auto;
   text-align: right;
   color: var(--meta);
-  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-family: Lora, Georgia, "Times New Roman", serif;
   font-size: 10px;
   line-height: 1.8;
 }
@@ -206,7 +206,7 @@ a.wordmark:hover { color: var(--iris-strong); text-decoration: none; }
 .micro-label,
 .eyebrow {
   margin: 0 0 8px;
-  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: Lora, Georgia, "Times New Roman", serif;
   font-size: 10px;
   font-weight: 500;
   letter-spacing: 0.085em;
@@ -219,7 +219,7 @@ a.wordmark:hover { color: var(--iris-strong); text-decoration: none; }
 
 .backlink {
   margin: 20px 0 0;
-  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-family: Lora, Georgia, "Times New Roman", serif;
   font-size: 10px;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -299,7 +299,7 @@ html.js .tabs { display: inline-flex; }
   background: transparent;
   color: var(--meta);
   padding: 9px 16px;
-  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-family: Lora, Georgia, "Times New Roman", serif;
   font-size: 11px;
   font-weight: 500;
   line-height: 1.2;
@@ -379,7 +379,7 @@ html.js .tab-panel[hidden] { display: none; }
   gap: 7px;
   margin: 2px 0 10px;
   color: var(--meta);
-  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-family: Lora, Georgia, "Times New Roman", serif;
   font-size: 9.5px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -405,7 +405,7 @@ html.js .tab-panel[hidden] { display: none; }
   padding-bottom: 2px;
   border-bottom: 1px solid rgba(40, 105, 131, 0.32);
   color: var(--pine);
-  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-family: Lora, Georgia, "Times New Roman", serif;
   font-size: 10.5px;
   font-weight: 500;
   line-height: 1.5;
@@ -427,7 +427,7 @@ html.js .tab-panel[hidden] { display: none; }
   background: var(--surface);
   padding: 9px 13px;
   color: var(--iris-strong);
-  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-family: Lora, Georgia, "Times New Roman", serif;
   font-size: 10.5px;
   font-weight: 500;
   line-height: 1.4;
@@ -445,7 +445,7 @@ html.js .tab-panel[hidden] { display: none; }
   padding-bottom: 7px;
   border-bottom: 1px solid var(--line);
   color: var(--meta);
-  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-family: Lora, Georgia, "Times New Roman", serif;
   font-size: 10px;
   font-weight: 500;
   letter-spacing: 0.1em;
@@ -460,10 +460,12 @@ html.js .tab-panel[hidden] { display: none; }
   padding: 20px 0 10px;
   border-top: 1px solid var(--line);
 }
-.entry-figure img {
+.entry-figure img,
+.entry-figure svg {
   display: block;
   width: 100%;
   max-width: 760px;
+  height: auto;
 }
 .entry-figure figcaption {
   max-width: 720px;
@@ -501,7 +503,7 @@ html.js .tab-panel[hidden] { display: none; }
 .stat-label {
   display: block;
   color: var(--meta);
-  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-family: Lora, Georgia, "Times New Roman", serif;
   font-size: 9px;
   line-height: 1.55;
   letter-spacing: 0.055em;
@@ -528,7 +530,7 @@ html.js .tab-panel[hidden] { display: none; }
 }
 .mini-stat span {
   color: var(--meta);
-  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-family: Lora, Georgia, "Times New Roman", serif;
   font-size: 8.5px;
   letter-spacing: 0.055em;
   text-transform: uppercase;
@@ -548,7 +550,7 @@ html.js .tab-panel[hidden] { display: none; }
   border-radius: 4px;
   background: var(--surface);
   color: var(--meta);
-  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-family: Lora, Georgia, "Times New Roman", serif;
   font-size: 8.5px;
   line-height: 1.45;
   letter-spacing: 0.035em;
@@ -564,7 +566,7 @@ details > summary {
   align-items: center;
   gap: 7px;
   color: var(--iris-strong);
-  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-family: Lora, Georgia, "Times New Roman", serif;
   font-size: 10px;
   font-weight: 500;
   line-height: 1.5;
@@ -643,7 +645,7 @@ details[open] > summary { margin-bottom: 10px; }
 .status-line {
   margin: 14px 0 0;
   color: var(--meta);
-  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-family: Lora, Georgia, "Times New Roman", serif;
   font-size: 9.5px;
   letter-spacing: 0.055em;
   line-height: 1.6;
@@ -680,7 +682,7 @@ details[open] > summary { margin-bottom: 10px; }
   padding-bottom: 2px;
   border-bottom: 1px solid transparent;
   color: var(--meta);
-  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-family: Lora, Georgia, "Times New Roman", serif;
   font-size: 9px;
   letter-spacing: 0.05em;
   text-decoration: none;
@@ -723,6 +725,7 @@ code {
   color: var(--iris-strong);
   font-family: "JetBrains Mono", ui-monospace, monospace;
   font-size: 0.86em;
+  overflow-wrap: anywhere;
 }
 pre code { padding: 0; background: none; }
 
@@ -786,7 +789,7 @@ pre code { padding: 0; background: none; }
   padding: 8px 11px;
   border-bottom: 1px solid var(--ink);
   color: var(--ink);
-  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-family: Lora, Georgia, "Times New Roman", serif;
   font-size: 8.5px;
   font-weight: 500;
   letter-spacing: 0.05em;
@@ -840,7 +843,7 @@ pre code { padding: 0; background: none; }
   display: block;
   margin-bottom: 10px;
   color: var(--iris);
-  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-family: Lora, Georgia, "Times New Roman", serif;
   font-size: 9px;
   letter-spacing: 0.07em;
 }
@@ -909,7 +912,7 @@ pre code { padding: 0; background: none; }
   padding: 8px 10px;
   border-bottom: 1px solid var(--ink);
   color: var(--ink);
-  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-family: Lora, Georgia, "Times New Roman", serif;
   font-size: 8.5px;
   font-weight: 500;
   letter-spacing: 0.04em;
@@ -928,7 +931,7 @@ pre code { padding: 0; background: none; }
 .prose td[colspan] {
   padding-top: 15px;
   color: var(--ink);
-  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-family: Lora, Georgia, "Times New Roman", serif;
   font-size: 9px;
   font-weight: 500;
   letter-spacing: 0.05em;
@@ -1040,7 +1043,7 @@ pre code { padding: 0; background: none; }
   border-bottom: 1px solid var(--ink);
   border-top: 1px solid var(--ink);
   color: var(--ink);
-  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-family: Lora, Georgia, "Times New Roman", serif;
   font-size: 9.5px;
   font-weight: 500;
   letter-spacing: 0.06em;
@@ -1064,7 +1067,7 @@ pre code { padding: 0; background: none; }
   padding-bottom: 7px;
   border-bottom: 1px solid var(--line);
   color: var(--meta);
-  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-family: Lora, Georgia, "Times New Roman", serif;
   font-size: 10px;
   font-weight: 500;
   letter-spacing: 0.09em;
@@ -1104,7 +1107,7 @@ pre code { padding: 0; background: none; }
 .cred-side {
   margin: 0;
   color: var(--meta);
-  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-family: Lora, Georgia, "Times New Roman", serif;
   font-size: 9px;
   line-height: 1.7;
   letter-spacing: 0.02em;
@@ -1165,7 +1168,7 @@ pre code { padding: 0; background: none; }
   border: 1px solid var(--line-strong);
   border-radius: 3px;
   color: var(--pine);
-  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-family: Lora, Georgia, "Times New Roman", serif;
   font-size: 8px;
   line-height: 1.4;
   letter-spacing: 0.04em;
@@ -1192,7 +1195,7 @@ pre code { padding: 0; background: none; }
 .skill-row h4 {
   margin: 0;
   color: var(--ink);
-  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-family: Lora, Georgia, "Times New Roman", serif;
   font-size: 9.5px;
   font-weight: 500;
   line-height: 1.65;
@@ -1221,7 +1224,7 @@ pre code { padding: 0; background: none; }
 }
 .lang-level {
   color: var(--meta);
-  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-family: Lora, Georgia, "Times New Roman", serif;
   font-size: 9.5px;
   line-height: 1.7;
   letter-spacing: 0.025em;
@@ -1245,7 +1248,7 @@ pre code { padding: 0; background: none; }
 .case-body .ssl-section-heading {
   margin: 4px 0 13px;
   color: var(--iris-strong);
-  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-family: Lora, Georgia, "Times New Roman", serif;
   font-size: 10px;
   font-weight: 500;
   line-height: 1.5;
@@ -1299,7 +1302,7 @@ pre code { padding: 0; background: none; }
 .ppk-kpi-label,
 .ssl-kpi-label {
   color: var(--meta);
-  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-family: Lora, Georgia, "Times New Roman", serif;
   font-size: 8.5px;
   line-height: 1.5;
   letter-spacing: 0.06em;
@@ -1339,7 +1342,7 @@ pre code { padding: 0; background: none; }
   height: 26px;
   padding: 0 9px;
   color: var(--surface);
-  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-family: Lora, Georgia, "Times New Roman", serif;
   font-size: 9px;
   font-weight: 500;
   line-height: 1;
@@ -1375,7 +1378,7 @@ pre code { padding: 0; background: none; }
   border-bottom: 1px solid var(--ink);
   border-top: 1px solid var(--ink);
   color: var(--ink);
-  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-family: Lora, Georgia, "Times New Roman", serif;
   font-size: 9px;
   font-weight: 500;
   letter-spacing: 0.05em;
@@ -1494,7 +1497,7 @@ pre code { padding: 0; background: none; }
 .ssl-phase-label {
   margin-bottom: 9px;
   color: var(--ink);
-  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-family: Lora, Georgia, "Times New Roman", serif;
   font-size: 9px;
   font-weight: 500;
   letter-spacing: 0.055em;
@@ -1544,7 +1547,7 @@ pre code { padding: 0; background: none; }
   display: inline-block;
   margin: 0 0 8px;
   color: var(--iris-strong);
-  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-family: Lora, Georgia, "Times New Roman", serif;
   font-size: 10px;
   font-weight: 500;
   line-height: 1.6;
@@ -1554,7 +1557,7 @@ pre code { padding: 0; background: none; }
 .thesis .section-label {
   margin: 0 0 10px;
   color: var(--iris-strong);
-  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-family: Lora, Georgia, "Times New Roman", serif;
   font-size: 10px;
   font-weight: 500;
   line-height: 1.6;
@@ -1589,7 +1592,7 @@ pre code { padding: 0; background: none; }
   border-radius: 4px;
   background: var(--surface);
   color: var(--meta);
-  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-family: Lora, Georgia, "Times New Roman", serif;
   font-size: 8.5px;
   letter-spacing: 0.03em;
   text-transform: uppercase;
@@ -1612,7 +1615,7 @@ pre code { padding: 0; background: none; }
   width: 98px;
   padding-right: 20px;
   color: var(--meta);
-  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-family: Lora, Georgia, "Times New Roman", serif;
   font-size: 9px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -1631,7 +1634,7 @@ pre code { padding: 0; background: none; }
   padding-bottom: 2px;
   border-bottom: 1px solid transparent;
   color: var(--meta);
-  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-family: Lora, Georgia, "Times New Roman", serif;
   font-size: 9px;
   font-weight: 500;
   letter-spacing: 0.065em;
@@ -1666,7 +1669,7 @@ pre code { padding: 0; background: none; }
 .result-label {
   margin-bottom: 4px;
   color: var(--ink);
-  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-family: Lora, Georgia, "Times New Roman", serif;
   font-size: 9.5px;
   font-weight: 500;
   letter-spacing: 0.065em;
@@ -1687,7 +1690,7 @@ pre code { padding: 0; background: none; }
 }
 .apa-table-number {
   color: var(--ink);
-  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-family: Lora, Georgia, "Times New Roman", serif;
   font-size: 9px;
   font-weight: 500;
   letter-spacing: 0.04em;
@@ -1714,7 +1717,7 @@ pre code { padding: 0; background: none; }
   padding: 8px 11px;
   border-bottom: 1px solid var(--ink);
   color: var(--ink);
-  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-family: Lora, Georgia, "Times New Roman", serif;
   font-size: 8.5px;
   font-weight: 500;
   letter-spacing: 0.03em;
@@ -1754,7 +1757,7 @@ pre code { padding: 0; background: none; }
 .apa-figure { max-width: 900px; margin: 18px 0; }
 .apa-figure-number {
   color: var(--ink);
-  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-family: Lora, Georgia, "Times New Roman", serif;
   font-size: 9px;
   font-weight: 500;
 }
@@ -1767,13 +1770,14 @@ pre code { padding: 0; background: none; }
   font-weight: 500;
   line-height: 1.4;
 }
-.apa-figure img { display: block; width: 100%; height: auto; }
+.apa-figure img,
+.apa-figure svg { display: block; width: 100%; height: auto; }
 
 .eq { margin: 0 0 18px; }
 .eq-label {
   margin-bottom: 8px;
   color: var(--meta);
-  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-family: Lora, Georgia, "Times New Roman", serif;
   font-size: 9px;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -1799,7 +1803,7 @@ pre code { padding: 0; background: none; }
 .eq-body .katex { font-size: 1.02rem; }
 .eq-num {
   color: var(--meta);
-  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-family: Lora, Georgia, "Times New Roman", serif;
   font-size: 10px;
   white-space: nowrap;
 }
@@ -1821,7 +1825,7 @@ pre code { padding: 0; background: none; }
 }
 .wx-line > span:nth-child(2) {
   color: var(--meta);
-  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-family: Lora, Georgia, "Times New Roman", serif;
   font-size: 10px;
 }
 .wx-line > span:last-child {

@@ -27,8 +27,9 @@ not break. The 102 Firms essay is no longer part of the site.
   Work or Publications; separate Publications/Projects pages were retired.
 - The BASF figure lives with the thesis, not on the home page.
 - The two client case studies and the R&D Power BI model are under Writings.
-- Credentials includes education, training statuses, tools, languages and work
-  authorisation. The CV itself is request-only; no CV PDF is published.
+- Credentials includes education, selected MBA modules, training statuses, tools,
+  languages and work authorisation. The CV itself is request-only; no CV PDF is
+  published.
 - The SSRN paper lists all six authors. The undergraduate CGPA is 3.51 / 4.00.
 - The CSRD working paper is deliberately not included until there is a shareable
   draft to link to.
@@ -38,9 +39,10 @@ not break. The 102 Firms essay is no longer part of the site.
 ## Theme
 
 Rosé Pine Dawn, taken from the Obsidian vault snippets:
-`rose-pine-dawn.css` and the palette in `colored-folders.css`. The site uses
-Lora for headings, IBM Plex Sans for body text and JetBrains Mono for labels.
-The three thesis figures were recoloured to the same palette.
+`rose-pine-dawn.css` and the palette in `colored-folders.css`. Lora is used for
+prose and interface text, with JetBrains Mono reserved for code and technical
+identifiers. The three thesis figures are inline SVG and use Lora; the source
+files are in `img/`.
 
 ## How it is built
 
