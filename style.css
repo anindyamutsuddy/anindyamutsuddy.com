@@ -1937,3 +1937,62 @@ pre code { padding: 0; background: none; }
   .case-body,
   .prose { max-width: none; }
 }
+
+/* ── Companies House long-form pages ───────────────────────── */
+
+.source-block {
+  max-width: 760px;
+  margin: 28px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  color: var(--meta);
+  font-size: 11.5px;
+  line-height: 1.65;
+}
+.source-block p { margin: 0 0 6px; }
+.source-block p:last-child { margin-bottom: 0; }
+.source-block .micro-label { margin-bottom: 10px; }
+
+.route-figure {
+  max-width: 760px;
+  margin: 20px 0 8px;
+}
+.route-scroll {
+  margin: 0 -2px;
+  padding: 0 2px 3px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.route-figure svg {
+  display: block;
+  width: 100%;
+  min-width: 680px;
+  height: auto;
+}
+.route-figure figcaption {
+  max-width: 720px;
+  margin-top: 8px;
+  color: var(--meta);
+  font-size: 11.5px;
+  line-height: 1.65;
+}
+
+@media (max-width: 620px) {
+  .tabs .tab:last-child { grid-column: 1 / -1; }
+
+  .companies-house-page .data-table,
+  .measurement-page .data-table,
+  .lab-note-page .data-table {
+    min-width: 0;
+    font-size: 11px;
+  }
+  .companies-house-page .data-table th,
+  .companies-house-page .data-table td,
+  .measurement-page .data-table th,
+  .measurement-page .data-table td,
+  .lab-note-page .data-table th,
+  .lab-note-page .data-table td {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+}

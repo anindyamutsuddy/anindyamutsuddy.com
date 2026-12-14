@@ -29,7 +29,9 @@
     education: "credentials",
     skills: "credentials",
     languages: "credentials",
-    certifications: "credentials"
+    certifications: "credentials",
+    lab: "lab-notes",
+    logs: "lab-notes"
   };
 
   function resolvePanel(id) {

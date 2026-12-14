@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An independent parser for the same 260,255 filings · Anindya Mutsuddy</title>
+<meta name="description" content="An independent parser built to check the ixbrlparse route on 260,255 Companies House filings: the fact model, tests, failure modes and what the comparison can and cannot establish.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://anindyamutsuddy.com/code/companies-house-parser-independent.html">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<meta name="theme-color" content="#FAF4ED">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://anindyamutsuddy.com/code/companies-house-parser-independent.html">
+<meta property="og:title" content="An independent parser for the same 260,255 filings · Anindya Mutsuddy">
+<meta property="og:description" content="An independent parser built to check the ixbrlparse route on 260,255 Companies House filings: the fact model, tests, failure modes and what the comparison can and cannot establish.">
+<meta property="og:image" content="https://anindyamutsuddy.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="An independent parser for the same 260,255 filings · Anindya Mutsuddy">
+<meta name="twitter:description" content="An independent parser built to check the ixbrlparse route on 260,255 Companies House filings: the fact model, tests, failure modes and what the comparison can and cannot establish.">
+<meta name="twitter:image" content="https://anindyamutsuddy.com/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="detail code-page companies-house-page">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="page">
+
+  <header class="site-header">
+    <a class="wordmark" href="../index.html">Anindya Mutsuddy</a>
+    <nav class="contact-nav" aria-label="Contact">
+      <a href="mailto:anindya.mutsuddy@gmail.com">Email</a>
+      <a href="https://linkedin.com/in/anindyamutsuddy" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="mailto:anindya.mutsuddy@gmail.com?subject=CV%20Request%20%E2%80%93%20Anindya%20Mutsuddy&amp;body=Hi%20Anindya%2C%0A%0AI%20came%20across%20your%20profile%20and%20would%20love%20to%20receive%20your%20CV.%0A%0ABest%20regards%2C">Request CV</a>
+    </nav>
+  </header>
+  <div class="rule" role="presentation"></div>
+
+  <p class="backlink"><a href="../index.html#code"><span aria-hidden="true">←</span> Code</a></p>
+
+  <main id="main" class="detail">
+    <article class="code-article">
+      <header class="case-header">
+        <p class="eyebrow">Code · Companies House iXBRL</p>
+        <h1>An independent parser for the same 260,255 filings</h1>
+        <p class="deck">This is an independent implementation built to check the first route. It is not presented as a parser written from nothing.</p>
+        <p class="status-line">Code note <span aria-hidden="true">·</span> 14 December 2026</p>
+      </header>
+
+      <div class="stat-strip">
+        <div class="stat">
+          <span class="stat-value">577</span>
+          <span class="stat-label">cost-of-debt ratios</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value">260,255</span>
+          <span class="stat-label">documents parsed</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value">99.9777%</span>
+          <span class="stat-label">agreement between routes</span>
+        </div>
+      </div>
+
+      <p>I wrote a second parser to see whether the same facts and the same measure would come out of an independent implementation. It shares the construction rules with the first route and uses its own code to read the filings.</p>
+
+      <aside class="callout measure-box" aria-labelledby="measure-box-title">
+        <p class="micro-label" id="measure-box-title">What the measure is</p>
+        <p>A firm-year cost of debt: finance costs divided by interest-bearing debt, both read from the same filing. The numerator is the finance-cost total from the profit and loss account where one exists, otherwise the sum of five component concepts. The denominator is bank loans and overdrafts, current and non-current, averaged over opening and closing balance dates where both appear. A 0–30 per cent screen keeps ratios inside that range. It is reconstructed, not observed: 577 ratios from 260,255 documents, or 0.222 per cent.</p>
+        <p><a class="text-link" href="../writings/measurement-note-cost-of-debt.html">Measurement note <span aria-hidden="true">→</span></a></p>
+      </aside>
+
+      <nav class="toc" aria-label="On this page">
+        <span class="micro-label">On this page</span>
+        <a href="#why">Why a second implementation</a>
+        <a href="#fact-model">The fact model</a>
+        <a href="#rules">The rules</a>
+        <a href="#tests">Tests</a>
+        <a href="#failure-modes">Failure modes</a>
+        <a href="#results">Results</a>
+        <a href="#cannot-claim">What it cannot claim</a>
+      </nav>
+
+      <section class="code-section" id="why">
+        <h2>Why I wrote a second implementation</h2>
+        <p>A single implementation cannot tell me whether a result comes from the filing or from the implementation's own handling of the filing. A second parser makes that question concrete. The first route starts from <a href="companies-house-parser.html">ixbrlparse and an adapter</a>; this route was written for the project. It reads the same 260,255 documents and keeps its own fact set for each filing.</p>
+      </section>
+
+      <section class="code-section" id="fact-model">
+        <h2>The fact model</h2>
+        <p>A fact is one concept for one period and unit, with a value. For each filing, the independent parser holds its own fact set. The comparison matches facts concept by concept and value by value, and counts a filing as agreeing when every non-zero value matches.</p>
+        <p>5,373 filings carry no non-zero value at all and agree vacuously. The non-vacuous agreement is 254,824 of 254,882. Zero and absent are kept separate: a dash or blank cell can be a placeholder for zero in one route and an absent fact in the other.</p>
+      </section>
+
+      <section class="code-section" id="rules">
+        <h2>The construction rules</h2>
+        <p>The rules are the same as on the ixbrlparse route: finance costs over interest-bearing debt, the exclusions, the two-date averaging and the 0–30 per cent screen. I did not write a second set of rules for the check.</p>
+      </section>
+
+      <section class="code-section" id="tests">
+        <h2>The tests</h2>
+        <p>Before the full comparison, I gated the two fact sets on 2,000 documents. They agreed on every non-zero value in all 2,000. I also checked 27 filings through the Companies House Document API; one returned 67 concepts with no difference in value. The comparison then ran over 260,255 documents.</p>
+        <p>I recomputed the agreement figure from the stored comparison shards on 14 December.</p>
+      </section>
+
+      <section class="code-section" id="failure-modes">
+        <h2>The failure modes</h2>
+        <p>The disagreements fall into two classes. Placeholders: one route reads a dash or blank cell as zero, and the other treats it as absent. Number formats: values written with a European decimal convention, in leading-decimal notation, or with more than one decimal point. The library route also ignores the <code>format</code> attribute.</p>
+        <p>The two-date denominator differs on 33 ratios. That difference is recorded, not resolved away. No ratio was constructed from a disputed concept in a disputed filing.</p>
+      </section>
+
+      <section class="code-section" id="results">
+        <h2>The result</h2>
+        <p>From 260,255 documents, this route constructs 577 cost-of-debt ratios: 0.222 per cent of the parsed documents. The denominator is averaged over two balance dates in 509 cases and uses one date in 68. After the 0–30 per cent screen, 388 remain. Dropping 19 exact zeros leaves 369 positive ratios, with a median of 9.92 per cent.</p>
+        <p>The two routes agree on every non-zero value in 260,197 of the 260,255 filings, or 99.9777 per cent. They differ on 58 filings, covering 407 non-zero facts. Both routes produce 577 ratios before the screen.</p>
+      </section>
+
+      <section class="code-section" id="cannot-claim">
+        <h2>What it cannot claim on its own</h2>
+        <p>Both parsers share an author. Independence here means independent code, not an independent author. The only external anchors are the library, written by someone else, and the Document API, which is a different retrieval path.</p>
+        <p>No fresh library run was possible on 14 December. The figure is verified from stored comparison shards. The comparison also looks at non-zero values; two routes that leave a fact empty can agree vacuously, and an error common to both would not be detected.</p>
+      </section>
+
+      <div class="source-block">
+        <p class="micro-label">Sources and licences</p>
+        <p>Source archive: the <a href="https://www.gov.uk/guidance/companies-house-data-products" target="_blank" rel="noopener noreferrer">Companies House accounts data product</a>. Contains public sector information licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" target="_blank" rel="noopener noreferrer">Open Government Licence v3.0</a>.</p>
+        <p>Inline XBRL library: <a href="https://github.com/kanedata/ixbrl-parse" target="_blank" rel="noopener noreferrer">ixbrlparse</a> by Kane Data Ltd, MIT licence.</p>
+        <p>The code and the sealed record are not yet public.</p>
+      </div>
+
+      <section class="page-actions" aria-label="Related pages">
+        <a class="text-link" href="../index.html#code"><span aria-hidden="true">←</span> Back to Code</a>
+        <a class="arrow-link" href="../lab-notes/where-two-parsers-disagree.html">Where two parsers disagree <span aria-hidden="true">→</span></a>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-reads">
+      <p class="micro-label">Pinned reads</p>
+      <ul>
+        <li><a href="https://www.generalist.com/p/hummingbird" target="_blank" rel="noopener noreferrer">The Best Venture Firm You've Never Heard Of</a> <span class="source">The Generalist, Dec 2023</span></li>
+        <li><a href="https://www.generalist.com/p/ai-and-the-burden-of-knowledge" target="_blank" rel="noopener noreferrer">AI and the Burden of Knowledge</a> <span class="source">The Generalist, Jun 2023</span></li>
+      </ul>
+    </div>
+    <div class="footer-meta">
+      <p><a href="mailto:anindya.mutsuddy@gmail.com">Email</a> <span aria-hidden="true">·</span> <a href="https://linkedin.com/in/anindyamutsuddy" target="_blank" rel="noopener noreferrer">LinkedIn</a></p>
+      <p>Antwerp, Belgium <span aria-hidden="true">·</span> Last updated December 2026</p>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>

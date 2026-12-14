@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where two parsers disagree — 58 filings in 260,255 · Anindya Mutsuddy</title>
+<meta name="description" content="Two implementations read the same 260,255 Companies House filings. They agree on every non-zero value in 260,197 filings; this is the account of the other 58.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://anindyamutsuddy.com/lab-notes/where-two-parsers-disagree.html">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<meta name="theme-color" content="#FAF4ED">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://anindyamutsuddy.com/lab-notes/where-two-parsers-disagree.html">
+<meta property="og:title" content="Where two parsers disagree — 58 filings in 260,255 · Anindya Mutsuddy">
+<meta property="og:description" content="Two implementations read the same 260,255 Companies House filings. They agree on every non-zero value in 260,197 filings; this is the account of the other 58.">
+<meta property="og:image" content="https://anindyamutsuddy.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Where two parsers disagree — 58 filings in 260,255 · Anindya Mutsuddy">
+<meta name="twitter:description" content="Two implementations read the same 260,255 Companies House filings. They agree on every non-zero value in 260,197 filings; this is the account of the other 58.">
+<meta name="twitter:image" content="https://anindyamutsuddy.com/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="detail code-page lab-note-page">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="page">
+
+  <header class="site-header">
+    <a class="wordmark" href="../index.html">Anindya Mutsuddy</a>
+    <nav class="contact-nav" aria-label="Contact">
+      <a href="mailto:anindya.mutsuddy@gmail.com">Email</a>
+      <a href="https://linkedin.com/in/anindyamutsuddy" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="mailto:anindya.mutsuddy@gmail.com?subject=CV%20Request%20%E2%80%93%20Anindya%20Mutsuddy&amp;body=Hi%20Anindya%2C%0A%0AI%20came%20across%20your%20profile%20and%20would%20love%20to%20receive%20your%20CV.%0A%0ABest%20regards%2C">Request CV</a>
+    </nav>
+  </header>
+  <div class="rule" role="presentation"></div>
+
+  <p class="backlink"><a href="../index.html#lab-notes"><span aria-hidden="true">←</span> Lab Notes</a></p>
+
+  <main id="main" class="detail">
+    <article class="code-article">
+      <header class="case-header">
+        <p class="eyebrow">Lab notes · Companies House iXBRL</p>
+        <h1>Where two parsers disagree — 58 filings in 260,255</h1>
+        <p class="deck">The account of the filings where the two implementations do not agree.</p>
+        <p class="status-line">Version 1.0 <span aria-hidden="true">·</span> 14 December 2026</p>
+      </header>
+
+      <div class="stat-strip">
+        <div class="stat">
+          <span class="stat-value">577</span>
+          <span class="stat-label">cost-of-debt ratios</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value">260,255</span>
+          <span class="stat-label">documents parsed</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value">99.9777%</span>
+          <span class="stat-label">agreement between routes</span>
+        </div>
+      </div>
+
+      <nav class="toc" aria-label="On this page">
+        <span class="micro-label">On this page</span>
+        <a href="#what-was-compared">What was compared</a>
+        <a href="#result">The result</a>
+        <a href="#concentration">Concentration</a>
+        <a href="#classes">The classes</a>
+        <a href="#measure">What it changes</a>
+        <a href="#verified">Verification</a>
+        <a href="#cannot-settle">What it cannot settle</a>
+        <a href="#provenance">Provenance</a>
+      </nav>
+
+      <section class="code-section" id="what-was-compared">
+        <h2>What was compared</h2>
+        <p>I compared two implementations on the same archive. On every non-zero value they agree in 260,197 of 260,255 filings, or 99.9777 per cent. This is the account of the other 58.</p>
+        <p>The input is the August 2026 Companies House monthly archive: 260,255 inline XBRL documents, parsed twice. Route one begins from <a href="https://github.com/kanedata/ixbrl-parse" target="_blank" rel="noopener noreferrer">ixbrlparse</a> (Kane Data Ltd, MIT licence), used through an adapter. Route two is <a href="../code/companies-house-parser-independent.html">a parser written for the project</a>. For each filing, I matched the two fact sets concept by concept and value by value, and counted non-zero disagreements. I gated the comparison on 2,000 documents, where agreement was 100 per cent on non-zero values, before the full pass.</p>
+
+        <figure class="route-figure">
+          <div class="route-scroll" tabindex="0" role="group" aria-label="Route diagram">
+            <svg viewBox="0 0 760 520" width="760" height="520" role="img" aria-labelledby="route-title route-desc" font-family="Lora, Georgia, 'Times New Roman', serif">
+              <title id="route-title">How the two extraction routes reach the comparison</title>
+              <desc id="route-desc">The August 2026 archive has 260,255 iXBRL documents. Route 1 uses ixbrlparse with an adapter; route 2 uses an independent parser. Both apply the same construction rules. Each produces 577 cost-of-debt ratios; the two-date and screen counts differ. The document comparison finds that 260,197 of 260,255 filings agree on non-zero values; 58 filings differ on 407 non-zero facts.</desc>
+              <defs>
+                <marker id="route-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M 0 0 L 10 5 L 0 10 z" fill="#6E6988"></path>
+                </marker>
+              </defs>
+              <rect x="270" y="14" width="220" height="56" rx="8" fill="#FFFAF3" stroke="#DFCEC4"></rect>
+              <text x="380" y="38" text-anchor="middle" font-size="14" font-weight="600" fill="#575279">August 2026 archive</text>
+              <text x="380" y="56" text-anchor="middle" font-size="11.5" fill="#6E6988">260,255 iXBRL documents</text>
+              <path d="M 380 70 V 84 H 190 V 96" fill="none" stroke="#6E6988" stroke-width="1.4" marker-end="url(#route-arrow)"></path>
+              <path d="M 380 70 V 84 H 570 V 96" fill="none" stroke="#6E6988" stroke-width="1.4" marker-end="url(#route-arrow)"></path>
+              <rect x="40" y="96" width="300" height="80" rx="8" fill="#FFFAF3" stroke="#DFCEC4"></rect>
+              <text x="60" y="120" font-size="10.5" fill="#78658E">Route 1</text>
+              <text x="60" y="146" font-size="16" font-weight="600" fill="#575279">ixbrlparse + adapter</text>
+              <text x="60" y="164" font-size="10.5" fill="#6E6988">Open-source library, MIT licence</text>
+              <rect x="420" y="96" width="300" height="80" rx="8" fill="#FFFAF3" stroke="#DFCEC4"></rect>
+              <text x="440" y="120" font-size="10.5" fill="#78658E">Route 2</text>
+              <text x="440" y="146" font-size="16" font-weight="600" fill="#575279">independent parser</text>
+              <text x="440" y="164" font-size="10.5" fill="#6E6988">A second implementation for the check</text>
+              <path d="M 190 176 L 300 214" fill="none" stroke="#6E6988" stroke-width="1.4" marker-end="url(#route-arrow)"></path>
+              <path d="M 570 176 L 460 214" fill="none" stroke="#6E6988" stroke-width="1.4" marker-end="url(#route-arrow)"></path>
+              <rect x="160" y="214" width="440" height="68" rx="8" fill="#F2E9E1" stroke="#DFCEC4"></rect>
+              <text x="380" y="240" text-anchor="middle" font-size="15" font-weight="600" fill="#575279">Shared construction rules</text>
+              <text x="380" y="258" text-anchor="middle" font-size="11.5" fill="#6E6988">finance costs ÷ interest-bearing debt · two-date averaging</text>
+              <text x="380" y="274" text-anchor="middle" font-size="11.5" fill="#6E6988">0–30 per cent screen</text>
+              <path d="M 300 282 L 190 330" fill="none" stroke="#6E6988" stroke-width="1.4" marker-end="url(#route-arrow)"></path>
+              <path d="M 460 282 L 570 330" fill="none" stroke="#6E6988" stroke-width="1.4" marker-end="url(#route-arrow)"></path>
+              <rect x="40" y="330" width="300" height="62" rx="8" fill="#FFFAF3" stroke="#DFCEC4"></rect>
+              <text x="190" y="355" text-anchor="middle" font-size="17" font-weight="600" fill="#286983">577 ratios</text>
+              <text x="190" y="374" text-anchor="middle" font-size="11.5" fill="#6E6988">542 two-date · 382 after screen</text>
+              <rect x="420" y="330" width="300" height="62" rx="8" fill="#FFFAF3" stroke="#DFCEC4"></rect>
+              <text x="570" y="355" text-anchor="middle" font-size="17" font-weight="600" fill="#286983">577 ratios</text>
+              <text x="570" y="374" text-anchor="middle" font-size="11.5" fill="#6E6988">509 two-date · 388 after screen</text>
+              <path d="M 190 392 L 300 430" fill="none" stroke="#6E6988" stroke-width="1.4" marker-end="url(#route-arrow)"></path>
+              <path d="M 570 392 L 460 430" fill="none" stroke="#6E6988" stroke-width="1.4" marker-end="url(#route-arrow)"></path>
+              <rect x="120" y="430" width="520" height="70" rx="8" fill="#FFFAF3" stroke="#DFCEC4"></rect>
+              <text x="380" y="454" text-anchor="middle" font-size="15" font-weight="600" fill="#575279">Document-level comparison</text>
+              <text x="380" y="474" text-anchor="middle" font-size="12" fill="#6E6988">260,197 of 260,255 filings agree on non-zero values (99.9777%)</text>
+              <text x="380" y="492" text-anchor="middle" font-size="12" font-weight="500" fill="#575279">58 filings differ on 407 non-zero facts</text>
+            </svg>
+          </div>
+          <figcaption>Two routes from the same archive to a common comparison. The route-specific counts are 542 and 382 for the ixbrlparse route, and 509 and 388 for the independent parser. On a narrow screen, scroll the diagram sideways.</figcaption>
+        </figure>
+      </section>
+
+      <section class="code-section" id="result">
+        <h2>The result</h2>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>Measure</th><th class="num">Value</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Filings compared</td><td class="num">260,255</td></tr>
+              <tr><td>Agree on every non-zero value</td><td class="num">260,197</td></tr>
+              <tr><td>Share agreeing</td><td class="num">99.9777 per cent</td></tr>
+              <tr><td>Filings with at least one disputed non-zero value</td><td class="num">58</td></tr>
+              <tr><td>Disputed non-zero facts in those filings</td><td class="num">407</td></tr>
+              <tr><td>Filings with no non-zero value at all</td><td class="num">5,373</td></tr>
+              <tr><td>Non-vacuous agreement, excluding those</td><td class="num">254,824 of 254,882</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>The 5,373 filings carry no non-zero value in either parse, so they agree without being tested. The non-vacuous agreement is 254,824 of 254,882.</p>
+      </section>
+
+      <section class="code-section" id="concentration">
+        <h2>Concentration of the disagreement</h2>
+        <p>I found that two filings account for 305 of the 407 disputed facts. The largest ten account for 353. The pattern points to a few documents where a structure defeats both parsers differently, not a drift across the corpus.</p>
+      </section>
+
+      <section class="code-section" id="classes">
+        <h2>The classes of disagreement</h2>
+        <p>The first class is placeholders. A value a filing marks as nil or empty is defined as zero. One parser treats the placeholder as an absent fact and the other as a zero, so the difference is in presence rather than amount.</p>
+        <p>The second class is number formats. Filings write values in forms the text model reads differently: the European decimal convention, leading-decimal notation, and a value with more than one decimal point.</p>
+        <p>Neither class touches the 577 ratios. No ratio was constructed from a disputed concept in a disputed filing.</p>
+      </section>
+
+      <section class="code-section" id="measure">
+        <h2>The measure-level consequence</h2>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>Figure</th><th class="num">Our parser</th><th class="num">ixbrlparse route</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Ratios constructed</td><td class="num">577</td><td class="num">577</td></tr>
+              <tr><td>Denominator averaged over two balance dates</td><td class="num">509</td><td class="num">542</td></tr>
+              <tr><td>After the 0–30 per cent screen</td><td class="num">388</td><td class="num">382</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>The number of ratios is identical. The differences appear only when the denominator is averaged over two balance dates (33 ratios) and in what survives the screen. Both implementations yield 577 from 260,255 filings; they differ on a derived step.</p>
+        <p>The difference is not reconciled away. It is recorded as the boundary of the measurement.</p>
+      </section>
+
+      <section class="code-section" id="verified">
+        <h2>Verification</h2>
+        <p>On 14 December 2026 I re-extracted the archive end to end with the production code: 260,255 documents, 577 ratios, 509/68, 388 inside 0–30, 369 after the zeros, median 9.9228. The output file is byte-identical to the published one.</p>
+        <p>I recomputed the agreement figure from the stored comparison shards.</p>
+      </section>
+
+      <section class="code-section" id="cannot-settle">
+        <h2>What it cannot settle</h2>
+        <p>Both parsers have the same author. Independence here means independent code, not an independent author. The only external anchors are the library, written by someone else, and the Document API, which is a different retrieval path.</p>
+        <p>No fresh ixbrlparse run was possible on 14 December: the library and the original Python 3.12 environment were unavailable, and nothing was installed. The agreement figure is verified from the stored comparison shards, not from a new library run.</p>
+        <p>The shards record what the comparison found, not why each filing differs. Filing-by-filing diagnoses exist for the largest cases only.</p>
+      </section>
+
+      <section class="code-section" id="provenance">
+        <h2>Provenance</h2>
+        <p>Sealed record: 41,313 files listed in <code>MANIFEST.sha256</code>; manifest SHA-256 <code>9fa7ffd181be26eda47b73cb60892e89f7cd99d505972123c9d4cebdeca6ce60</code>. The record is not yet public.</p>
+        <ul class="plain-list">
+          <li>Shards: <code>03 - comparison/data/ixcmp_full_shard0..11.jsonl</code>.</li>
+          <li>Disagreeing filings table: <code>03 - comparison/data/validation - disagreeing_filings_table.txt</code>.</li>
+          <li>Summary: <code>validation/ixcmp_full_tables.json</code>.</li>
+        </ul>
+      </section>
+
+      <div class="source-block">
+        <p class="micro-label">Sources and licences</p>
+        <p>Source archive: the <a href="https://www.gov.uk/guidance/companies-house-data-products" target="_blank" rel="noopener noreferrer">Companies House accounts data product</a>. Contains public sector information licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" target="_blank" rel="noopener noreferrer">Open Government Licence v3.0</a>.</p>
+        <p>Inline XBRL library: <a href="https://github.com/kanedata/ixbrl-parse" target="_blank" rel="noopener noreferrer">ixbrlparse</a> by Kane Data Ltd, MIT licence.</p>
+      </div>
+
+      <section class="page-actions" aria-label="Related pages">
+        <a class="text-link" href="../index.html#lab-notes"><span aria-hidden="true">←</span> Back to Lab Notes</a>
+        <a class="arrow-link" href="../writings/measurement-note-cost-of-debt.html">Measurement note <span aria-hidden="true">→</span></a>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-reads">
+      <p class="micro-label">Pinned reads</p>
+      <ul>
+        <li><a href="https://www.generalist.com/p/hummingbird" target="_blank" rel="noopener noreferrer">The Best Venture Firm You've Never Heard Of</a> <span class="source">The Generalist, Dec 2023</span></li>
+        <li><a href="https://www.generalist.com/p/ai-and-the-burden-of-knowledge" target="_blank" rel="noopener noreferrer">AI and the Burden of Knowledge</a> <span class="source">The Generalist, Jun 2023</span></li>
+      </ul>
+    </div>
+    <div class="footer-meta">
+      <p><a href="mailto:anindya.mutsuddy@gmail.com">Email</a> <span aria-hidden="true">·</span> <a href="https://linkedin.com/in/anindyamutsuddy" target="_blank" rel="noopener noreferrer">LinkedIn</a></p>
+      <p>Antwerp, Belgium <span aria-hidden="true">·</span> Last updated December 2026</p>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>

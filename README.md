@@ -7,12 +7,15 @@ contents to the repository root when it is ready to publish.
 
 | Path | Page |
 |---|---|
-| `index.html` | About, with four tabs: Research, Code, Writings, Credentials |
+| `index.html` | About, with five tabs: Research, Code, Writings, Credentials, Lab Notes |
 | `jv-long-run-performance.html` | MBA thesis: worked example, figures, tables and limits |
-| `code/companies-house-parser.html` | Companies House iXBRL parser |
+| `code/companies-house-parser.html` | Reading Companies House iXBRL with ixbrlparse |
+| `code/companies-house-parser-independent.html` | An independent parser for the same 260,255 filings |
 | `writings/more-money-more-debt.html` | Client case study: satellite township |
 | `writings/raw-material-was-everywhere.html` | Client case study: specialty chemicals |
 | `writings/the-spreadsheet-wont-save-you.html` | Essay and live Power BI companion |
+| `writings/measurement-note-cost-of-debt.html` | Measurement note: a firm-year cost of debt |
+| `lab-notes/where-two-parsers-disagree.html` | Parser comparison: 58 filings in 260,255 |
 | `work-authorization.html` | Belgian work authorisation explainer |
 | `404.html` | Not found |
 
@@ -33,6 +36,10 @@ not break. The 102 Firms essay is no longer part of the site.
 - The SSRN paper lists all six authors. The undergraduate CGPA is 3.51 / 4.00.
 - The CSRD working paper is deliberately not included until there is a shareable
   draft to link to.
+- The Companies House work has two Code pages, a measurement note under Writings
+  and a parser comparison under Lab Notes.
+- The code and sealed record are not yet public; the measurement note carries
+  the manifest hash, but no repository or archive link is published.
 - The site does not republish the local `.key` or machine paths from the parser
   working directory.
 
@@ -47,9 +54,10 @@ files are in `img/`.
 ## How it is built
 
 Plain HTML, CSS and JavaScript. No build step, no framework. `style.css` is the
-only stylesheet; `site.js` only switches the four home-page tabs. The tabs fall
-back to a stacked page when JavaScript is off. The thesis uses the local KaTeX
-styles and fonts in `vendor/katex` for its pre-rendered equations.
+site stylesheet; `print.css` adds print styles for the measurement note. `site.js`
+switches the five home-page tabs. The tabs fall back to a stacked page when
+JavaScript is off. The thesis uses the local KaTeX styles and fonts in
+`vendor/katex` for its pre-rendered equations.
 
 ## Local preview
 

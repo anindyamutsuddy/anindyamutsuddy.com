@@ -1,0 +1,63 @@
+@page {
+  size: A4;
+  margin: 18mm 16mm;
+}
+
+@media print {
+  body.measurement-page {
+    background: #fff;
+    color: #222;
+    font-size: 10.5pt;
+    line-height: 1.45;
+  }
+  body.measurement-page .site-header,
+  body.measurement-page .site-footer,
+  body.measurement-page .backlink,
+  body.measurement-page .skip-link,
+  body.measurement-page .toc,
+  body.measurement-page .page-actions {
+    display: none !important;
+  }
+  body.measurement-page .page {
+    max-width: none;
+    padding: 0;
+  }
+  body.measurement-page .case-header h1 {
+    font-size: 24pt;
+    line-height: 1.15;
+  }
+  body.measurement-page .deck {
+    font-size: 12pt;
+    line-height: 1.35;
+  }
+  body.measurement-page .code-section {
+    margin-top: 18pt;
+    padding-top: 0;
+    break-inside: auto;
+  }
+  body.measurement-page .code-section h2,
+  body.measurement-page .code-section h3 {
+    break-after: avoid;
+  }
+  body.measurement-page .table-wrap {
+    overflow: visible;
+  }
+  body.measurement-page table {
+    min-width: 0;
+    font-size: 9pt;
+  }
+  body.measurement-page tr {
+    break-inside: avoid;
+  }
+  body.measurement-page a {
+    color: #222;
+    text-decoration: none;
+  }
+  body.measurement-page .source-block {
+    color: #222;
+    border-top: 1px solid #ccc;
+  }
+  body.measurement-page .stat-strip {
+    margin-top: 10pt;
+  }
+}
