@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Measurement note: a firm-year cost of debt from Companies House iXBRL · Anindya Mutsuddy</title>
+<meta name="description" content="Measurement note: a firm-year cost of debt for UK private companies from Companies House iXBRL. Rules, two implementations, checks and limitations.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://anindyamutsuddy.com/lab-notes/measurement-note-cost-of-debt.html">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<meta name="theme-color" content="#FAF4ED">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://anindyamutsuddy.com/lab-notes/measurement-note-cost-of-debt.html">
+<meta property="og:title" content="Measurement note: a firm-year cost of debt from Companies House iXBRL · Anindya Mutsuddy">
+<meta property="og:description" content="Measurement note: a firm-year cost of debt for UK private companies from Companies House iXBRL. Rules, two implementations, checks and limitations.">
+<meta property="og:image" content="https://anindyamutsuddy.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Measurement note: a firm-year cost of debt from Companies House iXBRL · Anindya Mutsuddy">
+<meta name="twitter:description" content="Measurement note: a firm-year cost of debt for UK private companies from Companies House iXBRL. Rules, two implementations, checks and limitations.">
+<meta name="twitter:image" content="https://anindyamutsuddy.com/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../print.css" media="print">
+</head>
+<body class="detail code-page measurement-page">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="page">
+
+  <header class="site-header">
+    <a class="wordmark" href="../index.html">Anindya Mutsuddy</a>
+    <nav class="contact-nav" aria-label="Contact">
+      <a href="mailto:anindya.mutsuddy@gmail.com">Email</a>
+      <a href="https://linkedin.com/in/anindyamutsuddy" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="mailto:anindya.mutsuddy@gmail.com?subject=CV%20Request%20%E2%80%93%20Anindya%20Mutsuddy&amp;body=Hi%20Anindya%2C%0A%0AI%20came%20across%20your%20profile%20and%20would%20love%20to%20receive%20your%20CV.%0A%0ABest%20regards%2C">Request CV</a>
+    </nav>
+  </header>
+  <div class="rule" role="presentation"></div>
+
+  <p class="backlink"><a href="../index.html#lab-notes"><span aria-hidden="true">←</span> Lab Notes</a></p>
+
+  <main id="main" class="detail">
+    <article class="code-article">
+      <header class="case-header">
+        <p class="eyebrow">Lab notes · Measurement note</p>
+        <h1>Measurement note: a firm-year cost of debt from Companies House iXBRL</h1>
+        <p class="deck">A firm-year cost of debt for UK private companies, from Companies House inline XBRL.</p>
+        <p class="status-line">Version 1.0 <span aria-hidden="true">·</span> 14 December 2026</p>
+      </header>
+
+      <div class="stat-strip">
+        <div class="stat">
+          <span class="stat-value">577</span>
+          <span class="stat-label">cost-of-debt ratios</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value">260,255</span>
+          <span class="stat-label">documents parsed</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value">99.9777%</span>
+          <span class="stat-label">agreement between routes</span>
+        </div>
+      </div>
+
+      <nav class="toc" aria-label="On this page">
+        <span class="micro-label">On this page</span>
+        <a href="#what-the-measure-is">1. What the measure is</a>
+        <a href="#rules">2. The rules</a>
+        <a href="#implementations">3. Two implementations</a>
+        <a href="#checks">4. Checks</a>
+        <a href="#limitations">5. Limitations</a>
+        <a href="#summary">6. One-sentence summary</a>
+      </nav>
+
+      <section class="code-section" id="what-the-measure-is">
+        <h2>1. What the measure is</h2>
+        <p>A firm-year cost of debt: finance costs divided by interest-bearing debt, both read from the same statutory filing. One observation is one company in one financial year. It is a reconstructed price, not an observed one: no loan-level data exist for this population, and there is no vendor measure to license.</p>
+        <p>The unit matters: it is an all-in rate accrued over a year against a balance sheet figure, so it pools borrowing raised at different times and on different terms. It cannot separate repricing from a change in the mix of debt, and it is coarser than a facility-level spread. It is the only outcome available for this population.</p>
+      </section>
+
+      <section class="code-section" id="rules">
+        <h2>2. The rules</h2>
+        <p><strong>Numerator.</strong> The profit and loss account's finance-cost total wherever one exists. Where it does not, five named component concepts are summed, never in addition to a total. All 577 constructed ratios take the total; <code>basis = total</code> for every one.</p>
+        <p><strong>Denominator.</strong> Bank loans and overdrafts, current and non-current, with a single combined concept used only where the split is unavailable. Debt must be positive.</p>
+        <p><strong>Averaging.</strong> Finance costs accrue over a year while borrowings are a point-in-time balance, so the denominator is averaged over the opening and closing balance dates wherever both appear. This was possible for 509 of the 577 observations; the other 68 carry one balance date.</p>
+        <p><strong>Screen.</strong> The ratio must lie between 0% and 30%. Applied to the 577 this leaves 388. Of those, 19 are exact zeros (a firm reporting no finance cost), leaving 369 positive ratios with a median of 9.92%.</p>
+        <p><strong>Not yet coded.</strong> The step from 388 to 369 is arithmetic performed outside any script; the code's screen yields 388 and a median of 9.51%. A scripted positive-ratio filter is the next thing to add.</p>
+      </section>
+
+      <section class="code-section" id="implementations">
+        <h2>3. Two implementations</h2>
+        <p>Extraction was done twice from the same archive. The first begins from <code>ixbrlparse</code> (Kane Data Ltd, MIT licence), an open-source inline XBRL library, used through an adapter that exposes its fact model to the rules above. The second is a parser written for the project. The construction rules are the same for both routes and belong to neither implementation.</p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>Figure</th><th class="num">Our parser</th><th class="num"><code>ixbrlparse</code> route</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Documents parsed</td><td class="num">260,255</td><td class="num">260,255</td></tr>
+              <tr><td>Ratios constructed</td><td class="num">577 (0.2217%)</td><td class="num">577</td></tr>
+              <tr><td>Denominator averaged over two dates</td><td class="num">509</td><td class="num">542</td></tr>
+              <tr><td>After the 0–30% screen</td><td class="num">388</td><td class="num">382</td></tr>
+              <tr><td>After dropping exact zeros</td><td class="num">369 (median 9.92)</td><td class="num">not computed</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>The two differ on 33 ratios in the two-date averaging. That is the boundary of the measurement, recorded rather than reconciled away.</p>
+      </section>
+
+      <section class="code-section" id="checks">
+        <h2>4. Checks</h2>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>Check</th><th>Result</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Two implementations, every non-zero value</td><td>260,197 of 260,255 filings agree: 99.978%</td></tr>
+              <tr><td>Filings that disagree</td><td>58, covering 407 non-zero facts; 5,373 filings carry no non-zero value at all and agree vacuously; non-vacuous agreement 254,824 of 254,882</td></tr>
+              <tr><td>2,000-document gate</td><td>2,000 of 2,000 at 100% agreement on non-zero values</td></tr>
+              <tr><td>Source retrieved a second way</td><td>27 filings through the Companies House Document API; one returned 67 concepts with no difference in value</td></tr>
+              <tr><td>Negative control: keyword search for "interest"</td><td>610 ratios, mean 5,522.8% (5,523 to the nearest whole)</td></tr>
+              <tr><td>Income statement present, one publication day</td><td>251 of 16,866 filings, about 1.5%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>The negative control is the check that matters most here. A search for the word "interest" produces a mean cost of debt of 5,523% and a maximum above 1,000,000%. No plausible borrowing cost looks like that. Those are the records the rules replace.</p>
+        <p>For completeness, the agreement over <em>all</em> facts, counting zeros, is 69.89%. It is low because both parses record a very large number of facts that are zero in both, and it is not the figure the comparison turns on.</p>
+      </section>
+
+      <section class="code-section" id="limitations">
+        <h2>5. Limitations</h2>
+        <ul class="plain-list">
+          <li><strong>The iXBRL <code>format</code> attribute is ignored.</strong> In two filings, 104 values are read 1,000 times too small; three leading-decimal values are read 10 to 100 times too large; two multi-dot values are dropped. These do not touch the 577 ratios.</li>
+          <li><strong>Nested <code>nonFraction</code> handling is text-only</strong>, and loses 13 facts in six filings.</li>
+          <li><strong>Group packages.</strong> The published figures survive the nested-package exposure, but "the escape was luck, not design".</li>
+          <li><strong>A stored <code>has_pnl</code> column is wrong.</strong> A corrected definition exists, but the stored column has not been regenerated.</li>
+          <li><strong>A debt-screen count of 540</strong> against the production 577 remains an open reconciliation.</li>
+          <li><strong>Both implementations have the same author.</strong> Independence here means independent code, not an independent author. The only external anchors are the library, written by someone else, and the Document API, which is a different retrieval path.</li>
+        </ul>
+      </section>
+
+      <section class="code-section" id="summary">
+        <h2>6. One-sentence summary</h2>
+        <p>A firm-year cost of debt for UK private companies, reconstructed from Companies House inline XBRL by two independent implementations whose documented rules produce agreement on 99.978% of filings.</p>
+      </section>
+
+      <div class="source-block">
+        <p class="micro-label">Sources and licences</p>
+        <p>Source archive: the <a href="https://www.gov.uk/guidance/companies-house-data-products" target="_blank" rel="noopener noreferrer">Companies House accounts data product</a>. Contains public sector information licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" target="_blank" rel="noopener noreferrer">Open Government Licence v3.0</a>.</p>
+        <p>Inline XBRL library: <a href="https://github.com/kanedata/ixbrl-parse" target="_blank" rel="noopener noreferrer">ixbrlparse</a> by Kane Data Ltd, MIT licence.</p>
+      </div>
+
+      <section class="page-actions" aria-label="Related pages">
+        <a class="arrow-link" href="where-two-parsers-disagree.html">Where two parsers disagree <span aria-hidden="true">→</span></a>
+        <a class="text-link" href="../index.html#lab-notes"><span aria-hidden="true">←</span> Back to Lab Notes</a>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-reads">
+      <p class="micro-label">Pinned reads</p>
+      <ul>
+        <li><a href="https://www.generalist.com/p/hummingbird" target="_blank" rel="noopener noreferrer">The Best Venture Firm You've Never Heard Of</a> <span class="source">The Generalist, Dec 2023</span></li>
+        <li><a href="https://www.generalist.com/p/ai-and-the-burden-of-knowledge" target="_blank" rel="noopener noreferrer">AI and the Burden of Knowledge</a> <span class="source">The Generalist, Jun 2023</span></li>
+      </ul>
+    </div>
+    <div class="footer-meta">
+      <p><a href="mailto:anindya.mutsuddy@gmail.com">Email</a> <span aria-hidden="true">·</span> <a href="https://linkedin.com/in/anindyamutsuddy" target="_blank" rel="noopener noreferrer">LinkedIn</a></p>
+    <p>Antwerp, Belgium <span aria-hidden="true">·</span> Last edited 15 December 2026</p>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>

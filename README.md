@@ -1,4 +1,4 @@
-# anindyamutsuddy.com — 14 December 2026
+# anindyamutsuddy.com: 15 December 2026
 
 A static rebuild of the personal site. The folder is the whole site: upload its
 contents to the repository root when it is ready to publish.
@@ -14,7 +14,7 @@ contents to the repository root when it is ready to publish.
 | `writings/more-money-more-debt.html` | Client case study: satellite township |
 | `writings/raw-material-was-everywhere.html` | Client case study: specialty chemicals |
 | `writings/the-spreadsheet-wont-save-you.html` | Essay and live Power BI companion |
-| `writings/measurement-note-cost-of-debt.html` | Measurement note: a firm-year cost of debt |
+| `lab-notes/measurement-note-cost-of-debt.html` | Measurement note: a firm-year cost of debt |
 | `lab-notes/where-two-parsers-disagree.html` | Parser comparison: 58 filings in 260,255 |
 | `work-authorization.html` | Belgian work authorisation explainer |
 | `404.html` | Not found |
@@ -22,7 +22,8 @@ contents to the repository root when it is ready to publish.
 The old pages `writing-102-firms-21-years-one-dashboard.html`,
 `writing-the-spreadsheet-wont-save-you.html`, `publications.html`, `projects.html`,
 `portfolio.html` and `certifications.html` are redirect stubs so existing links do
-not break. The 102 Firms essay is no longer part of the site.
+not break. The old measurement-note URL redirects to Lab Notes. The 102 Firms
+essay is no longer part of the site.
 
 ## Content decisions
 
@@ -36,12 +37,12 @@ not break. The 102 Firms essay is no longer part of the site.
 - The SSRN paper lists all six authors. The undergraduate CGPA is 3.51 / 4.00.
 - The CSRD working paper is deliberately not included until there is a shareable
   draft to link to.
-- The Companies House work has two Code pages, a measurement note under Writings
-  and a parser comparison under Lab Notes.
+- The Companies House work has two Code pages, a measurement note under Lab Notes
+  and a parser comparison there as well.
+- Pages changed on 15 December 2026 carry a page-level "Last edited" date and a
+  matching sitemap `lastmod`. The 14 December version dates are separate.
 - Both Code pages use the technical-note structure: scope, data model, processing,
   code map, error analysis, validation and limitations.
-- The code and sealed record are not yet public; the measurement note carries
-  the manifest hash, but no repository or archive link is published.
 - The site does not republish the local `.key` or machine paths from the parser
   working directory.
 
