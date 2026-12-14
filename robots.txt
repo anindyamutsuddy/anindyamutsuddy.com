@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://anindyamutsuddy.com/sitemap.xml

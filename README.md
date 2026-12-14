@@ -1,36 +1,63 @@
-# anindyamutsuddy.com
+# anindyamutsuddy.com — 14 December 2026
 
-The source of [anindyamutsuddy.com](https://anindyamutsuddy.com), the personal site of Anindya Mutsuddy.
+A static rebuild of the personal site. The folder is the whole site: upload its
+contents to the repository root when it is ready to publish.
 
-## What is here
+## Structure
 
-| File | Page |
+| Path | Page |
 |---|---|
-| `index.html` | About, selected work, education, skills, writing |
-| `projects.html` | Index of research projects |
-| `jv-long-run-performance.html` | MBA thesis: worked example, tables and figures |
-| `publications.html` | Thesis and published paper |
-| `portfolio.html` | Client mandates and the R&D capitalisation model |
-| `certifications.html` | Academic and professional certifications |
-| `work-authorization.html` | Belgian work authorization |
-| `writing-*.html` | One page per post |
+| `index.html` | About, with four tabs: Research, Code, Writings, Credentials |
+| `jv-long-run-performance.html` | MBA thesis: worked example, figures, tables and limits |
+| `code/companies-house-parser.html` | Companies House iXBRL parser |
+| `writings/more-money-more-debt.html` | Client case study: satellite township |
+| `writings/raw-material-was-everywhere.html` | Client case study: specialty chemicals |
+| `writings/the-spreadsheet-wont-save-you.html` | Essay and live Power BI companion |
+| `work-authorization.html` | Belgian work authorisation explainer |
+| `404.html` | Not found |
+
+The old pages `writing-102-firms-21-years-one-dashboard.html`,
+`writing-the-spreadsheet-wont-save-you.html`, `publications.html`, `projects.html`,
+`portfolio.html` and `certifications.html` are redirect stubs so existing links do
+not break. The 102 Firms essay is no longer part of the site.
+
+## Content decisions
+
+- One canonical thesis entry lives in Research. The thesis is not repeated under
+  Work or Publications; separate Publications/Projects pages were retired.
+- The BASF figure lives with the thesis, not on the home page.
+- The two client case studies and the R&D Power BI model are under Writings.
+- Credentials includes education, training statuses, tools, languages and work
+  authorisation. The CV itself is request-only; no CV PDF is published.
+- The SSRN paper lists all six authors. The undergraduate CGPA is 3.51 / 4.00.
+- The CSRD working paper is deliberately not included until there is a shareable
+  draft to link to.
+- The site does not republish the local `.key` or machine paths from the parser
+  working directory.
+
+## Theme
+
+Rosé Pine Dawn, taken from the Obsidian vault snippets:
+`rose-pine-dawn.css` and the palette in `colored-folders.css`. The site uses
+Lora for headings, IBM Plex Sans for body text and JetBrains Mono for labels.
+The three thesis figures were recoloured to the same palette.
 
 ## How it is built
 
-Plain HTML, CSS and JavaScript. No build step and no framework, so every file in this repository is served exactly as it stands.
+Plain HTML, CSS and JavaScript. No build step, no framework. `style.css` is the
+only stylesheet; `site.js` only switches the four home-page tabs. The tabs fall
+back to a stacked page when JavaScript is off. The thesis uses the local KaTeX
+styles and fonts in `vendor/katex` for its pre-rendered equations.
 
-- `data.js` holds the content.
-- `app.js` renders each page from it.
-- `layout.js` holds the sidebar and navigation.
-- `style.css` and `styles-method.css` hold the styling.
-- `img/` holds the figures, as static SVG.
+## Local preview
 
-Adding a post or a project means appending an entry to the relevant array in `data.js` and copying an existing page shell, then changing its `data-` attribute, its `<title>` and its canonical link.
+Run a static server from this folder and open `http://localhost:8000/`:
+
+```
+python -m http.server 8000
+```
 
 ## Publishing
 
-GitHub Pages serves this repository from the root of the `main` branch. `CNAME` points the site at the custom domain.
-
-## Contact
-
-anindya.mutsuddy@gmail.com
+GitHub Pages serves the repository root of `main`; `CNAME` points at the custom
+domain and `.nojekyll` must remain. Nothing in this folder has been pushed.

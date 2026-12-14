@@ -1,105 +1,303 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Anindya Mutsuddy &middot; Financial Analysis, Data &amp; Research</title>
-<meta name="description" content="MBA graduate (Cum Laude, KU Leuven). Financial modelling, reporting and data, with the empirical research and working dashboards to show for it."/>
-<meta name="robots" content="index, follow"/>
-<link rel="canonical" href="https://anindyamutsuddy.com/"/>
-<link rel="icon" type="image/svg+xml" href="favicon.svg"/>
-
-<meta property="og:type"        content="website"/>
-<meta property="og:url"         content="https://anindyamutsuddy.com/"/>
-<meta property="og:title"       content="Anindya Mutsuddy &middot; Financial Analysis, Data &amp; Research"/>
-<meta property="og:description" content="MBA graduate (Cum Laude, KU Leuven). Financial modelling, reporting and data, with the empirical research and working dashboards to show for it."/>
-<meta property="og:image"       content="https://anindyamutsuddy.com/og-image.png"/>
-<meta name="twitter:card"       content="summary"/>
-<meta name="twitter:title"      content="Anindya Mutsuddy &middot; Financial Analysis, Data &amp; Research"/>
-<meta name="twitter:description" content="MBA graduate (Cum Laude, KU Leuven). Financial modelling, reporting and data, with the empirical research and working dashboards to show for it."/>
-<meta name="twitter:image"      content="https://anindyamutsuddy.com/og-image.png"/>
-
-<link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="style.css"/>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anindya Mutsuddy · Financial Analysis, Data &amp; Research</title>
+<meta name="description" content="Financial analysis, reporting, data and empirical research. MBA (Cum Laude, KU Leuven), Antwerp. Open to finance, control and research roles in the Benelux.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://anindyamutsuddy.com/">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta name="theme-color" content="#FAF4ED">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://anindyamutsuddy.com/">
+<meta property="og:title" content="Anindya Mutsuddy · Financial Analysis, Data &amp; Research">
+<meta property="og:description" content="Financial analysis, reporting, data and empirical research. MBA (Cum Laude, KU Leuven), Antwerp.">
+<meta property="og:image" content="https://anindyamutsuddy.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Anindya Mutsuddy · Financial Analysis, Data &amp; Research">
+<meta name="twitter:description" content="Financial analysis, reporting, data and empirical research. MBA (Cum Laude, KU Leuven), Antwerp.">
+<meta name="twitter:image" content="https://anindyamutsuddy.com/og-image.png">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500&amp;family=IBM+Plex+Sans:wght@300;400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
-<body data-page="about" data-project="" data-post="">
-  <a href="#main-content" class="skip-link">Skip to main content</a>
-  <div id="progress-bar-wrap"><div id="scroll-progress"></div></div>
-  <div id="sidebar-root"></div>
-  <div class="layout main">
-    <main role="main" id="main-content">
-<div class="hero" id="hero" style="margin:0 0 28px;">
-  <h1 class="hero-name" style="font-size:clamp(1.9rem,4.5vw,2.9rem);line-height:1.1;letter-spacing:-0.02em;font-weight:700;color:var(--navy);margin:0 0 10px;">Anindya Mutsuddy</h1>
-  <p class="hero-role" style="font-size:clamp(1rem,1.8vw,1.15rem);color:var(--text-light);line-height:1.5;margin:0 0 18px;">Financial Analysis &amp; Modelling &middot; Reporting, Data &amp; Research</p>
-  <div class="project-tags" style="margin:0;">
-    <span class="project-tag">Antwerp, Belgium</span>
-    <span class="project-tag">zoekjaar permit</span>
-    <span class="project-tag">Open to finance, control &amp; research in the Benelux</span>
-  </div>
-</div>
-<nav class="scrollspy-nav" id="scrollspy-nav">
-  <a href="#about" class="spy-link active" data-spy="about">About</a>
-  <a href="#work" class="spy-link" data-spy="work">Work</a>
-  <a href="#education" class="spy-link" data-spy="education">Education</a>
-  <a href="#skills" class="spy-link" data-spy="skills">Skills</a>
-  <a href="#languages" class="spy-link" data-spy="languages">Languages</a>
-</nav>
-<section id="about">
-        <h2 class="section-title">About Me</h2>
-    <div id="about-paragraphs"></div>
-    <div class="about-tags" id="about-tags"></div>
-    <p style="font-size:0.75rem;color:var(--text-light);margin-top:20px;" id="last-updated"></p>
-  </section>
+<body class="home">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="page">
 
-  <section id="work">
-    <div class="section-label">Selected</div>
-    <h2 class="section-title">Selected Work</h2>
-    <p style="font-size:0.88rem;color:var(--text-light);line-height:1.7;margin-bottom:22px;max-width:640px;">Working tools, not screenshots. Open any of them and move the assumptions yourself.</p>
-    <div class="selected-work-grid" id="selected-work-render"></div>
-  </section>
+  <header class="site-header">
+    <h1 class="wordmark"><a href="./">Anindya Mutsuddy</a></h1>
+    <nav class="contact-nav" aria-label="Contact">
+      <a href="mailto:anindya.mutsuddy@gmail.com">Email</a>
+      <a href="https://linkedin.com/in/anindyamutsuddy" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="mailto:anindya.mutsuddy@gmail.com?subject=CV%20Request%20%E2%80%93%20Anindya%20Mutsuddy&amp;body=Hi%20Anindya%2C%0A%0AI%20came%20across%20your%20profile%20and%20would%20love%20to%20receive%20your%20CV.%0A%0ABest%20regards%2C">Request CV</a>
+    </nav>
+  </header>
+  <div class="rule" role="presentation"></div>
 
-  <section id="education">
-    <div class="section-label">Academic</div>
-    <h2 class="section-title">Education</h2>
-    <div class="timeline" id="education-cards"></div>
-  </section>
+  <main id="main">
+    <section class="intro" id="about" aria-label="Introduction">
+      <div class="intro-copy">
+        <p class="lede"><strong>I'm Anindya Mutsuddy</strong> — I work where the numbers end: the data, the reporting and the model that have to be right before anyone trusts a decision. MBA, <em>Cum Laude</em>, KU Leuven. Based in Antwerp.</p>
+        <p><strong>Work.</strong> Two years across the deal chain, from rebuilding a client's accounting records through to dealroom conversations. Advisory is episodic: the model gets built, the deal closes, the file goes in a drawer. I am more interested in what outlasts it — why a number moved, whether it is right, and whether you could rebuild it from the source and get the same answer.</p>
+        <p><strong>Research.</strong> My MBA thesis followed 102 European parent firms and the joint ventures they announced between 1998 and 2019. It asked whether those deals created value for the parents that formed them. The answer was mostly no, which is the kind of result that makes you trust the method more, not less.</p>
+        <p class="now"><strong>Now.</strong> In Antwerp on a <strong>zoekjaar permit</strong>, open to roles in finance, control and research across the Benelux.</p>
+      </div>
+      <figure class="portrait">
+        <img src="pfp.jpg" alt="Portrait of Anindya Mutsuddy" width="848" height="768">
+      </figure>
+    </section>
 
-  <section id="skills">
-    <div class="section-label">Toolkit</div>
-    <h2 class="section-title">Skills &amp; Tools</h2>
-    <div class="skills-grid">
-      <div class="skill-group"><h3>Technical Skills</h3><div class="skill-tags" id="skills-technical"></div></div>
-      <div class="skill-group"><h3>Tools &amp; Software</h3><div id="skills-tools"></div></div>
-      <div class="skill-group"><h3>Soft Skills</h3><div class="skill-tags" id="skills-soft"></div></div>
+    <div class="tabs-wrap">
+      <div class="tabs" role="tablist" aria-label="Sections">
+        <button class="tab" type="button" role="tab" id="tab-research" aria-controls="research" aria-selected="true" tabindex="0">Research</button>
+        <button class="tab" type="button" role="tab" id="tab-code" aria-controls="code" aria-selected="false" tabindex="-1">Code</button>
+        <button class="tab" type="button" role="tab" id="tab-writings" aria-controls="writings" aria-selected="false" tabindex="-1">Writings</button>
+        <button class="tab" type="button" role="tab" id="tab-credentials" aria-controls="credentials" aria-selected="false" tabindex="-1">Credentials</button>
+      </div>
     </div>
-    <p style="font-size:0.75rem;color:var(--text-light);margin-top:14px;">&#8599; Actively developing</p>
-  </section>
 
-  <section id="languages">
-    <div class="section-label">Languages</div>
-    <h2 class="section-title">Languages</h2>
-    <div class="lang-grid" id="lang-grid"></div>
-  </section>
+    <!-- ══════════════════════════════════════════════════════════ RESEARCH -->
+    <section class="tab-panel" id="research" role="tabpanel" aria-labelledby="tab-research">
+      <div class="panel-head">
+        <h2>Research</h2>
+        <p>Selected academic work. The full study, tables and robustness checks are on the thesis page.</p>
+      </div>
 
-  <section id="writing">
-    <div class="section-label">Writing</div>
-    <h2 class="section-title">Writing</h2>
-    <p style="font-size:0.88rem;color:var(--text-light);line-height:1.7;margin-bottom:22px;max-width:640px;">
-      Long-form notes on the projects, written for people who will not read the model.
-    </p>
-    <div class="reads-list" id="writing-list"></div>
+      <article class="entry">
+        <p class="eyebrow">MBA thesis · KU Leuven · 2025 · Cum Laude</p>
+        <h3>Long-run performance effects of joint ventures</h3>
+        <p>My thesis followed 102 European parent firms — 56 in chemicals, 46 in pharmaceuticals — through the 36 months after they announced a joint venture between 1998 and 2019. Chemical firms averaged a +4.23% buy-and-hold abnormal return; pharmaceutical firms averaged −2.54%. The difference is not statistically significant, and the full-sample mean, 0.012, is not distinguishable from zero. The result is a warning against reading a sector gap as a rule.</p>
+        <div class="stat-strip">
+          <div class="stat">
+            <span class="stat-value">0.012</span>
+            <span class="stat-label">Mean 36-month BHAR</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value">102</span>
+            <span class="stat-label">European parent firms</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value">p = 0.396</span>
+            <span class="stat-label">One-sided, full sample</span>
+          </div>
+        </div>
+        <figure class="entry-figure">
+          <img src="img/basf-cumulative-factors.svg" alt="Two lines from 1.0000 at month 0: BASF ends at 0.8406 and the STOXX Europe 600 ends at 0.5275 after 36 months." width="760" height="330" loading="lazy" decoding="async">
+          <figcaption>BASF against the STOXX Europe 600, 36 months after a joint-venture announcement in April 2000. BASF ends at 0.8406 of its starting value; the index ends at 0.5275. The gap between the lines is the abnormal return the thesis measures.</figcaption>
+        </figure>
+        <div class="entry-actions">
+          <a class="arrow-link" href="jv-long-run-performance.html">Read the full study <span aria-hidden="true">→</span></a>
+          <a class="arrow-link" href="https://lib.is/lbsn9994646620801471" target="_blank" rel="noopener noreferrer">Full thesis, KU Leuven library <span aria-hidden="true">↗</span></a>
+        </div>
+        <details>
+          <summary>Abstract</summary>
+          <div class="abstract">
+            <p>This study examines whether European parent firms engaging in joint ventures in the chemical and pharmaceutical sectors between 1998 and 2019 generate long-term abnormal returns. Thirty-six-month buy-and-hold abnormal returns are computed for 102 firms, and regression analysis tests the role of profitability (ROA) and R&amp;D intensity. Chemical firms outperform the benchmark over three years while pharmaceutical firms do not, though the difference between sectors is not significant; a skewness-adjusted test confirms no significant abnormal returns overall. ROA predicts BHAR in pharmaceuticals but not chemicals, while R&amp;D intensity shows a weak negative relationship in pharmaceuticals.</p>
+          </div>
+        </details>
+      </article>
 
-    <div class="section-label" style="margin-top:44px;">Reading</div>
-    <h2 class="section-title">Pinned Reads</h2>
-    <div class="reads-list" id="reads-list"></div>
-  </section>
-    </main>
-  </div>
-  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js" defer></script>
-  <script src="data.js" defer></script>
-  <script src="layout.js" defer></script>
-  <script src="app.js" defer></script>
+      <article class="entry">
+        <p class="eyebrow">Conference paper · ICIWO 2019 · SSRN, 2023</p>
+        <h3>Factors affecting the success of female business entrepreneurs in Bangladesh</h3>
+        <p class="byline">Nazrul Islam, Zaima Sultana, Shuddho Huq, Anindya Mutsuddy, Asif Sheikh and Ishtiak Hossain.</p>
+        <p>A survey of 177 women business owners in Bangladesh, using factor analysis and multivariate regression to identify what drives entrepreneurial success. The paper points to four consistent factors: efficiency in handling unexpected events, family support, technical skills and leadership style.</p>
+        <div class="entry-actions">
+          <a class="arrow-link" href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4381557" target="_blank" rel="noopener noreferrer">Read on SSRN <span aria-hidden="true">↗</span></a>
+          <a class="arrow-link" href="https://doi.org/10.2139/ssrn.4381557" target="_blank" rel="noopener noreferrer">DOI <span aria-hidden="true">↗</span></a>
+        </div>
+        <details>
+          <summary>Abstract</summary>
+          <div class="abstract">
+            <p>This study examines the factors driving the success of female entrepreneurs in Bangladesh, drawing on survey data from 177 business owners. Using factor analysis and multivariate regression, it identifies key success drivers including efficiency in handling unexpected events, family support, technical skills, and leadership style. The paper was presented at the International Conference on Inclusive Work Organizations (ICIWO 2019) in Goa and posted to SSRN in 2023.</p>
+          </div>
+        </details>
+      </article>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════════ CODE -->
+    <section class="tab-panel" id="code" role="tabpanel" aria-labelledby="tab-code" hidden>
+      <div class="panel-head">
+        <h2>Code</h2>
+        <p>Small, testable tools built around real data. Each project has its own page.</p>
+      </div>
+
+      <article class="entry">
+        <p class="eyebrow">Python · iXBRL · data extraction</p>
+        <h3><a href="code/companies-house-parser.html">Companies House accounts parser</a></h3>
+        <p class="status">Working pilot</p>
+        <p>An iXBRL extractor that reads the free Companies House accounts archives and writes one structured row per filing. The pilot processed 260,452 documents in under four minutes; the project page covers the parsing logic, the code map, and the bug that the first full run exposed.</p>
+        <div class="mini-stats">
+          <span class="mini-stat"><b>260,452</b><span>filings processed</span></span>
+          <span class="mini-stat"><b>99.90%</b><span>produced usable facts</span></span>
+          <span class="mini-stat"><b>3.97 min</b><span>for one month</span></span>
+        </div>
+        <div class="entry-actions">
+          <a class="arrow-link" href="code/companies-house-parser.html">Read the project <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════════ WRITINGS -->
+    <section class="tab-panel" id="writings" role="tabpanel" aria-labelledby="tab-writings" hidden>
+      <div class="panel-head">
+        <h2>Writings</h2>
+        <p>Client case studies and longer notes.</p>
+      </div>
+
+      <h3 class="group-heading">Client work</h3>
+
+      <article class="entry">
+        <p class="eyebrow">🏗 Real estate development · Feasibility &amp; financing · Bangladesh · 2022</p>
+        <h3><a href="writings/more-money-more-debt.html">More Money. More Debt. Pick One.</a></h3>
+        <p>A satellite township, a financing gap, and a decision the model could not make for them. A 170-hectare development across two projects, a €325 million revenue case, and four scenarios modelled side by side.</p>
+        <div class="mini-stats">
+          <span class="mini-stat"><b>170 ha</b><span>total site</span></span>
+          <span class="mini-stat"><b>€325M</b><span>projected revenue</span></span>
+          <span class="mini-stat"><b>4</b><span>scenarios</span></span>
+        </div>
+        <div class="entry-actions">
+          <a class="arrow-link" href="writings/more-money-more-debt.html">Read the case study <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+
+      <article class="entry">
+        <p class="eyebrow">⚙ Specialty chemicals · Debt capital markets · MLA · Bangladesh · 2023</p>
+        <h3><a href="writings/raw-material-was-everywhere.html">The Raw Material Was Everywhere. No One Had Used It Yet.</a></h3>
+        <p>A greenfield specialty chemicals plant, a two-tranche syndicated facility, and a circular-economy story written in rice husk ash. Debt arrangement and the Information Memorandum for a financing that made the base case work without optimism.</p>
+        <div class="mini-stats">
+          <span class="mini-stat"><b>~€14M</b><span>total debt arranged</span></span>
+          <span class="mini-stat"><b>23.2%</b><span>project IRR</span></span>
+          <span class="mini-stat"><b>100%</b><span>import substitution</span></span>
+        </div>
+        <div class="entry-actions">
+          <a class="arrow-link" href="writings/raw-material-was-everywhere.html">Read the case study <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+
+      <h3 class="group-heading">Notes</h3>
+
+      <article class="entry">
+        <p class="eyebrow">Essay · March 2026</p>
+        <h3><a href="writings/the-spreadsheet-wont-save-you.html">The Spreadsheet Won't Save You</a></h3>
+        <p>A valuation lesson that spreadsheets can't teach: on R&amp;D capitalisation, accounting convention, and why a model is only as good as the person who can rebuild it from source.</p>
+        <div class="entry-actions">
+          <a class="arrow-link" href="writings/the-spreadsheet-wont-save-you.html">Read the essay <span aria-hidden="true">→</span></a>
+          <a class="arrow-link" href="https://app.powerbi.com/view?r=eyJrIjoiNzc0YjRlNTYtNThiNy00YTVkLWIyZjEtYjM1MWJhN2I2OTZiIiwidCI6ImMyYzI2MjIxLTY3ZDctNGUwZC05MDYwLWNmY2EyNjJjYzRmZSIsImMiOjl9" target="_blank" rel="noopener noreferrer">Open the live model <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════════ CREDENTIALS -->
+    <section class="tab-panel" id="credentials" role="tabpanel" aria-labelledby="tab-credentials" hidden>
+      <div class="panel-head">
+        <h2>Credentials</h2>
+        <p>Education, training, tools and languages — a fuller record than a CV. The CV itself is available on request.</p>
+      </div>
+
+      <section class="cred-block" aria-labelledby="cred-education">
+        <h3 id="cred-education">Education</h3>
+        <div class="cred-entry">
+          <div>
+            <h4>Master of Business Administration, Corporate Finance track</h4>
+            <p class="cred-org">KU Leuven · Antwerp</p>
+            <p class="cred-note">Thesis: long-run performance effects of joint ventures in European chemicals and pharmaceuticals.</p>
+          </div>
+          <p class="cred-side"><strong>2025</strong>Cum Laude</p>
+        </div>
+        <div class="cred-entry">
+          <div>
+            <h4>Bachelor of Business Administration, Finance &amp; Banking</h4>
+            <p class="cred-org">Bangladesh University of Professionals · Dhaka</p>
+          </div>
+          <p class="cred-side"><strong>2021</strong>CGPA 3.51 / 4.00</p>
+        </div>
+      </section>
+
+      <section class="cred-block" aria-labelledby="cred-training">
+        <h3 id="cred-training">Certifications &amp; training</h3>
+        <div class="cred-grid">
+          <div class="cred-card">
+            <p class="eyebrow">Language · Dutch</p>
+            <h4>NT2 programme</h4>
+            <p class="cred-issuer">CVO Encora</p>
+            <div class="cred-item"><span class="state">Certified</span><span>Richtgraad 1 (A2) · May 2026</span></div>
+            <div class="cred-item"><span class="state state-progress">Registered</span><span>Richtgraad 2 (B1) · 2026</span></div>
+          </div>
+          <div class="cred-card">
+            <p class="eyebrow">Analytics · Power BI</p>
+            <h4>Power BI training</h4>
+            <p class="cred-issuer">Pragmatic Works · Microsoft</p>
+            <div class="cred-item"><span class="state">Completed</span><span>Beginner to Pro workshop · Sep 2024</span></div>
+            <div class="cred-item"><span class="state state-progress">In progress</span><span>PL-300 Data Analyst</span></div>
+          </div>
+          <div class="cred-card">
+            <p class="eyebrow">Tools · Finance</p>
+            <h4>Other training</h4>
+            <p class="cred-issuer">SAP · LinkedIn Learning · CFI</p>
+            <div class="cred-item"><span class="state state-progress">In progress</span><span>SAP S/4HANA Fundamentals</span></div>
+            <div class="cred-item"><span class="state state-progress">In progress</span><span>Excel for FP&amp;A</span></div>
+            <div class="cred-item"><span class="state state-planned">Planned</span><span>FP&amp;A Professional (FPAP)</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="cred-block" aria-labelledby="cred-skills">
+        <h3 id="cred-skills">Skills &amp; tools</h3>
+        <div class="skill-row">
+          <h4>Financial</h4>
+          <p>Financial modelling · DCF analysis · Sensitivity analysis · Valuation · Credit analysis · Due diligence · Debt &amp; equity financing · Private placements</p>
+        </div>
+        <div class="skill-row">
+          <h4>Data &amp; tools</h4>
+          <p>Excel (advanced) · PowerPoint (advanced) · Power BI · Python (iXBRL parser) · Stata · R · SPSS · SAP S/4HANA (in training) · IFRS</p>
+        </div>
+        <div class="skill-row">
+          <h4>Working style</h4>
+          <p>Stakeholder management · Client relationships · Cross-functional collaboration · Presentation &amp; reporting</p>
+        </div>
+      </section>
+
+      <section class="cred-block" aria-labelledby="cred-languages">
+        <h3 id="cred-languages">Languages</h3>
+        <div class="lang-list">
+          <div class="lang-row"><span class="lang-name">English</span><span class="lang-level">C1 · Advanced</span></div>
+          <div class="lang-row"><span class="lang-name">Bangla</span><span class="lang-level">Native</span></div>
+          <div class="lang-row"><span class="lang-name">Dutch</span><span class="lang-level">A2 certified · B1 registered</span></div>
+          <div class="lang-row"><span class="lang-name">French</span><span class="lang-level">A1 · Beginner</span></div>
+        </div>
+      </section>
+
+      <section class="cred-block" aria-labelledby="cred-work">
+        <h3 id="cred-work">Work authorisation</h3>
+        <div class="callout">
+          <p><strong>Belgium · zoekjaar permit.</strong> The orientation-year residence permit gives full work rights during the search year, with no employer sponsorship required for the permit itself. Open to finance, control and research roles across the Benelux.</p>
+          <p><a class="text-link" href="work-authorization.html">What this means for an employer <span aria-hidden="true">→</span></a></p>
+        </div>
+        <p class="cred-note">A full CV, including the roles behind the summary at the top, is available on request.</p>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-reads">
+      <p class="micro-label">Pinned reads</p>
+      <ul>
+        <li><a href="https://www.generalist.com/p/hummingbird" target="_blank" rel="noopener noreferrer">The Best Venture Firm You've Never Heard Of</a> <span class="source">The Generalist, Dec 2023</span></li>
+        <li><a href="https://www.generalist.com/p/ai-and-the-burden-of-knowledge" target="_blank" rel="noopener noreferrer">AI and the Burden of Knowledge</a> <span class="source">The Generalist, Jun 2023</span></li>
+      </ul>
+    </div>
+    <div class="footer-meta">
+      <p><a href="mailto:anindya.mutsuddy@gmail.com">Email</a> <span aria-hidden="true">·</span> <a href="https://linkedin.com/in/anindyamutsuddy" target="_blank" rel="noopener noreferrer">LinkedIn</a></p>
+      <p>Antwerp, Belgium <span aria-hidden="true">·</span> Last updated December 2026</p>
+    </div>
+  </footer>
+
+</div>
+<script src="site.js" defer></script>
 </body>
 </html>
