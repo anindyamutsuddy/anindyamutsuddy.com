@@ -1995,4 +1995,8 @@ pre code { padding: 0; background: none; }
     padding-left: 8px;
     padding-right: 8px;
   }
+  .companies-house-page .data-table code.code-wrap {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
 }

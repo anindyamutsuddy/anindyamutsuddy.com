@@ -38,6 +38,8 @@ not break. The 102 Firms essay is no longer part of the site.
   draft to link to.
 - The Companies House work has two Code pages, a measurement note under Writings
   and a parser comparison under Lab Notes.
+- Both Code pages use the technical-note structure: scope, data model, processing,
+  code map, error analysis, validation and limitations.
 - The code and sealed record are not yet public; the measurement note carries
   the manifest hash, but no repository or archive link is published.
 - The site does not republish the local `.key` or machine paths from the parser
