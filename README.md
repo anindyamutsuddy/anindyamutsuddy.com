@@ -1,4 +1,4 @@
-# anindyamutsuddy.com: 15 December 2026
+# anindyamutsuddy.com: 16 December 2026
 
 A static rebuild of the personal site. The folder is the whole site: upload its
 contents to the repository root when it is ready to publish.
@@ -35,8 +35,8 @@ essay is no longer part of the site.
   languages and work authorisation. The CV itself is request-only; no CV PDF is
   published.
 - The SSRN paper lists all six authors. The undergraduate CGPA is 3.51 / 4.00.
-- The CSRD working paper is deliberately not included until there is a shareable
-  draft to link to.
+- The CSRD working paper is listed in Research with an abstract; no public
+  manuscript is linked.
 - The Companies House work has two Code pages, a measurement note under Lab Notes
   and a parser comparison there as well.
 - Pages changed on 15 December 2026 carry a page-level "Last edited" date and a

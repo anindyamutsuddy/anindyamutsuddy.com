@@ -343,6 +343,32 @@ html.js .tab-panel[hidden] { display: none; }
   line-height: 1.7;
 }
 
+.research-interests {
+  padding: 18px 0 20px;
+  border-bottom: 1px solid var(--line);
+}
+.interest-list {
+  max-width: 720px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.interest-list li {
+  position: relative;
+  margin: 0 0 4px;
+  padding-left: 14px;
+  color: var(--ink);
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+.interest-list li:last-child { margin-bottom: 0; }
+.interest-list li::before {
+  content: "·";
+  position: absolute;
+  left: 0;
+  color: var(--iris);
+}
+
 .entry {
   padding: 24px 0;
 }

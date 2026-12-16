@@ -44,7 +44,7 @@
       <header class="case-header">
         <p class="eyebrow">Lab notes · Companies House iXBRL</p>
         <h1>Where two parsers disagree: 58 filings in 260,255</h1>
-        <p class="deck">The account of the filings where the two implementations do not agree.</p>
+        <p class="deck">An account of the filings in which the two implementations disagree.</p>
         <p class="status-line">Version 1.0 <span aria-hidden="true">·</span> 14 December 2026</p>
       </header>
 
@@ -65,25 +65,25 @@
 
       <nav class="toc" aria-label="On this page">
         <span class="micro-label">On this page</span>
-        <a href="#what-was-compared">What was compared</a>
-        <a href="#result">The result</a>
+        <a href="#what-was-compared">Comparison design</a>
+        <a href="#result">Results</a>
         <a href="#concentration">Concentration</a>
-        <a href="#classes">The classes</a>
-        <a href="#measure">What it changes</a>
+        <a href="#classes">Classes of disagreement</a>
+        <a href="#measure">Consequences for the measure</a>
         <a href="#verified">Verification</a>
-        <a href="#cannot-settle">What it cannot settle</a>
+        <a href="#cannot-settle">Limits of the comparison</a>
       </nav>
 
       <section class="code-section" id="what-was-compared">
-        <h2>What was compared</h2>
-        <p>I compared two implementations on the same archive. On every non-zero value they agree in 260,197 of 260,255 filings, or 99.9777%. This is the account of the other 58.</p>
-        <p>The input is the August 2026 Companies House monthly archive: 260,255 inline XBRL documents, parsed twice. Route one begins from <a href="https://github.com/kanedata/ixbrl-parse" target="_blank" rel="noopener noreferrer">ixbrlparse</a> (Kane Data Ltd, MIT licence), used through an adapter. Route two is <a href="../code/companies-house-parser-independent.html">a parser written for the project</a>. For each filing, I matched the two fact sets concept by concept and value by value, and counted non-zero disagreements. I gated the comparison on 2,000 documents, where agreement was 100% on non-zero values, before the full pass.</p>
+        <h2>Comparison design</h2>
+        <p>Two implementations were compared on the same archive. The two routes agree on every non-zero value in 260,197 of 260,255 filings (99.9777%). This note accounts for the remaining 58.</p>
+        <p>The input is the August 2026 Companies House monthly archive: 260,255 inline XBRL documents, parsed twice. Route one begins from <a href="https://github.com/kanedata/ixbrl-parse" target="_blank" rel="noopener noreferrer">ixbrlparse</a> (Kane Data Ltd, MIT licence), used through an adapter. Route two is <a href="../code/companies-house-parser-independent.html">a parser written for the project</a>. For each filing, the two fact sets were matched concept by concept and value by value, and non-zero disagreements were counted. Before the full pass, the comparison was gated on 2,000 documents; agreement on non-zero values in this gate was 100%.</p>
 
         <figure class="route-figure">
           <div class="route-scroll" tabindex="0" role="group" aria-label="Route diagram">
             <svg viewBox="0 0 760 520" width="760" height="520" role="img" aria-labelledby="route-title route-desc" font-family="Lora, Georgia, 'Times New Roman', serif">
               <title id="route-title">How the two extraction routes reach the comparison</title>
-              <desc id="route-desc">The August 2026 archive has 260,255 iXBRL documents. Route 1 uses ixbrlparse with an adapter; route 2 uses an independent parser. Both apply the same construction rules. Each produces 577 cost-of-debt ratios; the two-date and screen counts differ. The document comparison finds that 260,197 of 260,255 filings agree on non-zero values; 58 filings differ on 407 non-zero facts.</desc>
+              <desc id="route-desc">The August 2026 archive has 260,255 iXBRL documents. Route 1 uses ixbrlparse with an adapter; route 2 uses an independent parser. Both apply the same construction rules. Each produces 577 cost-of-debt ratios; the two-date and screen counts differ. The document-level comparison shows that 260,197 of 260,255 filings agree on non-zero values; 58 filings differ on 407 non-zero facts.</desc>
               <defs>
                 <marker id="route-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
                   <path d="M 0 0 L 10 5 L 0 10 z" fill="#6E6988"></path>
@@ -124,12 +124,12 @@
               <text x="380" y="492" text-anchor="middle" font-size="12" font-weight="500" fill="#575279">58 filings differ on 407 non-zero facts</text>
             </svg>
           </div>
-          <figcaption>Two routes from the same archive to a common comparison. The route-specific counts are 542 and 382 for the ixbrlparse route, and 509 and 388 for the independent parser. On a narrow screen, scroll the diagram sideways.</figcaption>
+          <figcaption>The two routes start from the same archive and converge on a common comparison. Route-specific counts are 542 and 382 for the ixbrlparse route and 509 and 388 for the independent parser. On a narrow screen, the diagram scrolls horizontally.</figcaption>
         </figure>
       </section>
 
       <section class="code-section" id="result">
-        <h2>The result</h2>
+        <h2>Results</h2>
         <div class="table-wrap">
           <table class="data-table">
             <thead>
@@ -146,27 +146,27 @@
             </tbody>
           </table>
         </div>
-        <p>The 5,373 filings carry no non-zero value in either parse, so they agree without being tested. The non-vacuous agreement is 254,824 of 254,882.</p>
+        <p>The 5,373 filings carry no non-zero value in either parse and therefore agree vacuously. Excluding them, non-vacuous agreement is 254,824 of 254,882.</p>
       </section>
 
       <section class="code-section" id="concentration">
         <h2>Concentration of the disagreement</h2>
-        <p>I found that two filings account for 305 of the 407 disputed facts. The largest ten account for 353. The pattern points to a few documents where a structure defeats both parsers differently, not a drift across the corpus.</p>
+        <p>Two filings account for 305 of the 407 disputed facts, and the ten largest account for 353. This concentration points to a small number of documents containing structures that the two parsers handle differently, rather than to systematic drift across the corpus.</p>
       </section>
 
       <section class="code-section" id="classes">
-        <h2>The classes of disagreement</h2>
-        <p>The first class is placeholders. A value a filing marks as nil or empty is defined as zero. One parser treats the placeholder as an absent fact and the other as a zero, so the difference is in presence rather than amount.</p>
-        <p>The second class is number formats. Filings write values in forms the text model reads differently: the European decimal convention, leading-decimal notation, and a value with more than one decimal point.</p>
-        <p>Neither class touches the 577 ratios. No ratio was constructed from a disputed concept in a disputed filing.</p>
+        <h2>Classes of disagreement</h2>
+        <p>The first class comprises placeholders. A value a filing marks as nil or empty is defined as zero. One parser treats the placeholder as an absent fact and the other as a zero; the difference therefore concerns presence rather than amount.</p>
+        <p>The second class comprises number-format differences. Filings present values in forms that the text model reads differently: the European decimal convention, leading-decimal notation, and values containing more than one decimal point.</p>
+        <p>Neither class affects the 577 ratios; no ratio was constructed from a disputed concept in a disputed filing.</p>
       </section>
 
       <section class="code-section" id="measure">
-        <h2>The measure-level consequence</h2>
+        <h2>Consequences for the measure</h2>
         <div class="table-wrap">
           <table class="data-table">
             <thead>
-              <tr><th>Figure</th><th class="num">Our parser</th><th class="num">ixbrlparse route</th></tr>
+              <tr><th>Figure</th><th class="num">Independent parser</th><th class="num">ixbrlparse route</th></tr>
             </thead>
             <tbody>
               <tr><td>Ratios constructed</td><td class="num">577</td><td class="num">577</td></tr>
@@ -175,21 +175,21 @@
             </tbody>
           </table>
         </div>
-        <p>The number of ratios is identical. The differences appear only when the denominator is averaged over two balance dates (33 ratios) and in what survives the screen. Both implementations yield 577 from 260,255 filings; they differ on a derived step.</p>
-        <p>The difference is not reconciled away. It is recorded as the boundary of the measurement.</p>
+        <p>Both routes produce the same number of ratios. Differences arise only when the denominator is averaged over two balance dates (33 ratios) and in the ratios that survive the screen. Both implementations yield 577 ratios from 260,255 filings; they differ at a derived stage of the calculation.</p>
+        <p>This discrepancy is not reconciled; it is recorded as the boundary of the measurement.</p>
       </section>
 
       <section class="code-section" id="verified">
         <h2>Verification</h2>
-        <p>On 14 December 2026 I re-extracted the archive end to end with the production code: 260,255 documents, 577 ratios, 509/68, 388 inside 0–30, 369 after the zeros, median 9.9228. The output file is byte-identical to the published one.</p>
-        <p>I recomputed the agreement figure from the comparison records.</p>
+        <p>On 14 December 2026 the archive was re-extracted end to end with the production code: 260,255 documents, 577 ratios, 509/68, 388 inside 0–30, 369 after the zeros, median 9.9228. The output file is byte-identical to the published file.</p>
+        <p>The agreement figure was recomputed from the comparison records.</p>
       </section>
 
       <section class="code-section" id="cannot-settle">
-        <h2>What it cannot settle</h2>
-        <p>Both parsers have the same author. Independence here means independent code, not an independent author. The only external anchors are the library, written by someone else, and the Document API, which is a different retrieval path.</p>
+        <h2>Limits of the comparison</h2>
+        <p>Both parsers were written by the same author. Independence here refers to code, not to authorship. The only external reference points are the library, written by a third party, and the Document API, which provides a different retrieval path.</p>
         <p>No fresh ixbrlparse run was possible on 14 December: the library and the original Python 3.12 environment were unavailable, and nothing was installed. The agreement figure comes from the comparison records, not from a new library run.</p>
-        <p>The comparison records what it found, not why each filing differs. Filing-by-filing diagnoses exist for the largest cases only.</p>
+        <p>The comparison records what it found rather than why each filing differs. Filing-level diagnoses are available for the largest cases only.</p>
       </section>
 
       <div class="source-block">

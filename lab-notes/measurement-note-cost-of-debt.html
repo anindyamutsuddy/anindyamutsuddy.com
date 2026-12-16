@@ -45,7 +45,7 @@
       <header class="case-header">
         <p class="eyebrow">Lab notes · Measurement note</p>
         <h1>Measurement note: a firm-year cost of debt from Companies House iXBRL</h1>
-        <p class="deck">A firm-year cost of debt for UK private companies, from Companies House inline XBRL.</p>
+        <p class="deck">A firm-year cost-of-debt measure for UK private companies, constructed from Companies House inline XBRL.</p>
         <p class="status-line">Version 1.0 <span aria-hidden="true">·</span> 14 December 2026</p>
       </header>
 
@@ -66,36 +66,36 @@
 
       <nav class="toc" aria-label="On this page">
         <span class="micro-label">On this page</span>
-        <a href="#what-the-measure-is">1. What the measure is</a>
-        <a href="#rules">2. The rules</a>
-        <a href="#implementations">3. Two implementations</a>
-        <a href="#checks">4. Checks</a>
+        <a href="#what-the-measure-is">1. Definition of the measure</a>
+        <a href="#rules">2. Construction rules</a>
+        <a href="#implementations">3. Implementation routes</a>
+        <a href="#checks">4. Validation</a>
         <a href="#limitations">5. Limitations</a>
         <a href="#summary">6. One-sentence summary</a>
       </nav>
 
       <section class="code-section" id="what-the-measure-is">
-        <h2>1. What the measure is</h2>
-        <p>A firm-year cost of debt: finance costs divided by interest-bearing debt, both read from the same statutory filing. One observation is one company in one financial year. It is a reconstructed price, not an observed one: no loan-level data exist for this population, and there is no vendor measure to license.</p>
-        <p>The unit matters: it is an all-in rate accrued over a year against a balance sheet figure, so it pools borrowing raised at different times and on different terms. It cannot separate repricing from a change in the mix of debt, and it is coarser than a facility-level spread. It is the only outcome available for this population.</p>
+        <h2>1. Definition of the measure</h2>
+        <p>The measure is a firm-year cost of debt, defined as finance costs divided by interest-bearing debt, with both figures taken from the same statutory filing. Each observation corresponds to one company in one financial year. Because no loan-level data exist for this population and no vendor measure is available for licensing, the measure is reconstructed rather than observed.</p>
+        <p>The measure is an all-in rate accrued over a year against a balance-sheet figure. It therefore pools borrowing raised at different times and on different terms. It cannot distinguish repricing from a change in the composition of debt, and it is coarser than a facility-level spread. It is the only outcome available for this population.</p>
       </section>
 
       <section class="code-section" id="rules">
-        <h2>2. The rules</h2>
-        <p><strong>Numerator.</strong> The profit and loss account's finance-cost total wherever one exists. Where it does not, five named component concepts are summed, never in addition to a total. All 577 constructed ratios take the total; <code>basis = total</code> for every one.</p>
-        <p><strong>Denominator.</strong> Bank loans and overdrafts, current and non-current, with a single combined concept used only where the split is unavailable. Debt must be positive.</p>
-        <p><strong>Averaging.</strong> Finance costs accrue over a year while borrowings are a point-in-time balance, so the denominator is averaged over the opening and closing balance dates wherever both appear. This was possible for 509 of the 577 observations; the other 68 carry one balance date.</p>
-        <p><strong>Screen.</strong> The ratio must lie between 0% and 30%. Applied to the 577 this leaves 388. Of those, 19 are exact zeros (a firm reporting no finance cost), leaving 369 positive ratios with a median of 9.92%.</p>
-        <p><strong>Not yet coded.</strong> The step from 388 to 369 is arithmetic performed outside any script; the code's screen yields 388 and a median of 9.51%. A scripted positive-ratio filter is the next thing to add.</p>
+        <h2>2. Construction rules</h2>
+        <p><strong>Numerator.</strong> The profit and loss account's finance-cost total is used wherever it exists. Where no such total is reported, five named component concepts are summed, never in addition to a total. All 577 constructed ratios use the total; <code>basis = total</code> for every one.</p>
+        <p><strong>Denominator.</strong> Bank loans and overdrafts, current and non-current, are included, with a single combined concept used only where the split is unavailable. Debt must be positive.</p>
+        <p><strong>Averaging.</strong> Finance costs accrue over a year while borrowings are a point-in-time balance, so the denominator is averaged over the opening and closing balance dates wherever both appear. This was possible for 509 of the 577 observations; the remaining 68 carry one balance date.</p>
+        <p><strong>Screen.</strong> The ratio must lie between 0% and 30%. Applying this screen to the 577 ratios leaves 388. Of those, 19 are exact zeros (a firm reporting no finance cost), leaving 369 positive ratios with a median of 9.92%.</p>
+        <p><strong>Implementation status.</strong> The transition from 388 to 369 is currently performed outside the analysis code. The code's screen yields 388 ratios and a median of 9.51%; a scripted positive-ratio filter has not yet been implemented.</p>
       </section>
 
       <section class="code-section" id="implementations">
-        <h2>3. Two implementations</h2>
-        <p>Extraction was done twice from the same archive. The first begins from <code>ixbrlparse</code> (Kane Data Ltd, MIT licence), an open-source inline XBRL library, used through an adapter that exposes its fact model to the rules above. The second is a parser written for the project. The construction rules are the same for both routes and belong to neither implementation.</p>
+        <h2>3. Implementation routes</h2>
+        <p>Extraction was performed twice from the same archive. The first route begins from <code>ixbrlparse</code> (Kane Data Ltd, MIT licence), an open-source inline XBRL library, used through an adapter that exposes its fact model to the rules above. The second route uses a parser written for the project. The construction rules are shared by both routes and are specific to neither implementation.</p>
         <div class="table-wrap">
           <table class="data-table">
             <thead>
-              <tr><th>Figure</th><th class="num">Our parser</th><th class="num"><code>ixbrlparse</code> route</th></tr>
+              <tr><th>Figure</th><th class="num">Independent parser</th><th class="num"><code>ixbrlparse</code> route</th></tr>
             </thead>
             <tbody>
               <tr><td>Documents parsed</td><td class="num">260,255</td><td class="num">260,255</td></tr>
@@ -106,11 +106,11 @@
             </tbody>
           </table>
         </div>
-        <p>The two differ on 33 ratios in the two-date averaging. That is the boundary of the measurement, recorded rather than reconciled away.</p>
+        <p>The two routes differ on 33 ratios under two-date averaging. This discrepancy is retained as the boundary of the measurement and is recorded rather than reconciled.</p>
       </section>
 
       <section class="code-section" id="checks">
-        <h2>4. Checks</h2>
+        <h2>4. Validation</h2>
         <div class="table-wrap">
           <table class="data-table">
             <thead>
@@ -126,25 +126,25 @@
             </tbody>
           </table>
         </div>
-        <p>The negative control is the check that matters most here. A search for the word "interest" produces a mean cost of debt of 5,523% and a maximum above 1,000,000%. No plausible borrowing cost looks like that. Those are the records the rules replace.</p>
-        <p>For completeness, the agreement over <em>all</em> facts, counting zeros, is 69.89%. It is low because both parses record a very large number of facts that are zero in both, and it is not the figure the comparison turns on.</p>
+        <p>The negative control is the principal check in this design. A keyword search for the word "interest" produces a mean cost of debt of 5,523% and a maximum above 1,000,000%. Such values are not plausible borrowing costs; they are the records that the construction rules replace.</p>
+        <p>For completeness, the agreement over <em>all</em> facts, including zeros, is 69.89%. This figure is low because both parses record a very large number of facts that are zero in both; it is not the figure on which the comparison relies.</p>
       </section>
 
       <section class="code-section" id="limitations">
         <h2>5. Limitations</h2>
         <ul class="plain-list">
-          <li><strong>The iXBRL <code>format</code> attribute is ignored.</strong> In two filings, 104 values are read 1,000 times too small; three leading-decimal values are read 10 to 100 times too large; two multi-dot values are dropped. These do not touch the 577 ratios.</li>
-          <li><strong>Nested <code>nonFraction</code> handling is text-only</strong>, and loses 13 facts in six filings.</li>
+          <li><strong>The iXBRL <code>format</code> attribute is ignored.</strong> In two filings, 104 values are read 1,000 times too small; three leading-decimal values are read 10 to 100 times too large; two multi-dot values are dropped. None of these errors affects the 577 ratios.</li>
+          <li><strong>Nested <code>nonFraction</code> handling is text-only</strong> and loses 13 facts in six filings.</li>
           <li><strong>Group packages.</strong> The published figures survive the nested-package exposure, but "the escape was luck, not design".</li>
-          <li><strong>A stored <code>has_pnl</code> column is wrong.</strong> A corrected definition exists, but the stored column has not been regenerated.</li>
-          <li><strong>A debt-screen count of 540</strong> against the production 577 remains an open reconciliation.</li>
-          <li><strong>Both implementations have the same author.</strong> Independence here means independent code, not an independent author. The only external anchors are the library, written by someone else, and the Document API, which is a different retrieval path.</li>
+          <li><strong>The stored <code>has_pnl</code> column is incorrect.</strong> A corrected definition exists, but the stored column has not been regenerated.</li>
+          <li><strong>The discrepancy between a debt-screen count of 540 and the production count of 577 remains unresolved.</strong></li>
+          <li><strong>Both implementations were written by the same author.</strong> Independence here refers to code, not to authorship. The only external reference points are the library, written by a third party, and the Document API, which provides a different retrieval path.</li>
         </ul>
       </section>
 
       <section class="code-section" id="summary">
         <h2>6. One-sentence summary</h2>
-        <p>A firm-year cost of debt for UK private companies, reconstructed from Companies House inline XBRL by two independent implementations whose documented rules produce agreement on 99.978% of filings.</p>
+        <p>This note specifies a firm-year cost of debt for UK private companies, reconstructed from Companies House inline XBRL by two independent implementations whose documented rules produce agreement on 99.978% of filings.</p>
       </section>
 
       <div class="source-block">
