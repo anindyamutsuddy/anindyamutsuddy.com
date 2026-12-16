@@ -8,7 +8,7 @@ contents to the repository root when it is ready to publish.
 | Path | Page |
 |---|---|
 | `index.html` | About, with five tabs: Research, Code, Writings, Credentials, Lab Notes |
-| `jv-long-run-performance.html` | MBA thesis: worked example, figures, tables and limits |
+| `jv-long-run-performance.html` | MBA (MSc) thesis: worked example, figures, tables and limits |
 | `code/companies-house-parser.html` | Reading Companies House iXBRL with ixbrlparse |
 | `code/companies-house-parser-independent.html` | An independent parser for the same 260,255 filings |
 | `writings/more-money-more-debt.html` | Client case study: satellite township |
