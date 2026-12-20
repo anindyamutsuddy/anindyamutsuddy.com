@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The ESRS tagging gap: rulebooks, taxonomies and the hand-coding route · Anindya Mutsuddy</title>
+<meta name="description" content="What ESMA, EFRAG and XBRL International provide, what they do not, and what a hand-coding protocol must specify.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://anindyamutsuddy.com/lab-notes/csrd-tagging-gap.html">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<meta name="theme-color" content="#FAF4ED">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://anindyamutsuddy.com/lab-notes/csrd-tagging-gap.html">
+<meta property="og:title" content="The ESRS tagging gap: rulebooks, taxonomies and the hand-coding route · Anindya Mutsuddy">
+<meta property="og:description" content="What ESMA, EFRAG and XBRL International provide, what they do not, and what a hand-coding protocol must specify.">
+<meta property="og:image" content="https://anindyamutsuddy.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The ESRS tagging gap: rulebooks, taxonomies and the hand-coding route · Anindya Mutsuddy">
+<meta name="twitter:description" content="What ESMA, EFRAG and XBRL International provide, what they do not, and what a hand-coding protocol must specify.">
+<meta name="twitter:image" content="https://anindyamutsuddy.com/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="detail code-page lab-note-page">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="page">
+
+  <header class="site-header">
+    <a class="wordmark" href="../index.html">Anindya Mutsuddy</a>
+    <nav class="contact-nav" aria-label="Contact">
+      <a href="mailto:anindya.mutsuddy@gmail.com">Email</a>
+      <a href="https://linkedin.com/in/anindyamutsuddy" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="mailto:anindya.mutsuddy@gmail.com?subject=CV%20Request%20%E2%80%93%20Anindya%20Mutsuddy&amp;body=Hi%20Anindya%2C%0A%0AI%20came%20across%20your%20profile%20and%20would%20love%20to%20receive%20your%20CV.%0A%0ABest%20regards%2C">Request CV</a>
+    </nav>
+  </header>
+  <div class="rule" role="presentation"></div>
+
+  <p class="backlink"><a href="../index.html#lab-notes"><span aria-hidden="true">←</span> Lab Notes</a></p>
+
+  <main id="main" class="detail">
+    <article class="code-article">
+      <header class="case-header">
+        <p class="eyebrow">Lab notes · CSRD conformance gap · Note 3 of 6</p>
+        <h1>The ESRS tagging gap: rulebooks, taxonomies and the hand-coding route</h1>
+        <p class="deck">What ESMA, EFRAG and XBRL International provide, what they do not, and what a hand-coding protocol must specify.</p>
+        <p class="status-line">Version 1.0 <span aria-hidden="true">·</span> 15 December 2026</p>
+      </header>
+
+
+      <nav class="toc" aria-label="On this page">
+        <span class="micro-label">On this page</span>
+        <a href="#gap">1. Absence of ESRS-tagged facts</a>
+        <a href="#esef">2. The ESEF framework and IFRS reporting</a>
+        <a href="#efrag">3. The ESRS taxonomy</a>
+        <a href="#formats">4. Format specifications and processing tools</a>
+        <a href="#missing">5. Gaps in the official guidance</a>
+        <a href="#protocol">6. Requirements for a coding protocol</a>
+      </nav>
+
+      <section class="code-section" id="gap">
+        <h2>1. Absence of ESRS-tagged facts</h2>
+        <p>All five pilot filings lack ESRS or EFRAG facts. That result cannot be read as non-compliance. The mandatory tagging route was suspended, the ESRS Set 1 taxonomy published in 2024 never entered into force, and the 2026 draft taxonomy does not make tagging mandatory. The absence reflects the state of the reporting infrastructure. It does not establish that the firms failed to disclose sustainability information.</p>
+        <p>The measure therefore requires coding from narrative. The taxonomy and filing materials define the datapoint universe, but they do not supply a ready-made conformance score.</p>
+      </section>
+
+      <section class="code-section" id="esef">
+        <h2>2. The ESEF framework and IFRS reporting</h2>
+        <p>The ESMA <em>ESEF Reporting Manual</em> (ESMA32-60-254, update October 2025) is a 59-page guide to preparing ESEF documents and issuer extension taxonomies. It addresses XHTML and the markup of IFRS consolidated financial statements. A search of its extracted text found no occurrence of “sustainability” or “ESRS”.</p>
+        <p>The ESEF Taxonomy 2025 was published on 21 April 2026 and supports issuers preparing IFRS consolidated financial statements. ESMA stated that it did not plan to amend the ESEF RTS or taxonomy in 2026. This is the accounting taxonomy relevant to the IFRS facts, not an ESRS tagging standard.</p>
+      </section>
+
+      <section class="code-section" id="efrag">
+        <h2>3. The ESRS taxonomy</h2>
+        <p>EFRAG published the ESRS Set 1 XBRL Taxonomy on 30 August 2024 with a 96-page explanatory note and basis for conclusions. The package is a dictionary of elements and labels for ESRS datapoints. The accompanying note states that EFRAG was asked to develop the digital taxonomy while ESMA would define tagging rules and the Commission would adopt them. The 2024 package did not itself impose a legal tagging mandate.</p>
+        <p>A revised draft taxonomy was issued for public consultation on 17 September 2026. The consultation closed on 11 November 2026, with final technical advice expected by the end of 2026. The draft note states that publication does not itself make digital tagging mandatory and that the 2024 taxonomy never went into force. For the reports in the window, the ESRS taxonomy is a source of concepts and labels, not a source of tagged sustainability facts.</p>
+      </section>
+
+      <section class="code-section" id="formats">
+        <h2>4. Format specifications and processing tools</h2>
+        <p>XBRL International provides the format specifications and some practical guidance. <em>Inline XBRL Part 0: Primer 1.1</em> describes how instance data are embedded in HTML or XHTML and how <code>ix:continuation</code> joins split narrative. The <em>Designing HTML for Inline XBRL</em> note was updated in November 2024 and covers performance, text-block tags and HTML/XHTML compatibility. The xBRL-JSON 1.0 recommendation defines the <code>facts</code> object and its dimensions. Arelle's <em>Save Loadable OIM</em> documentation gives a route from a filing archive to JSON, CSV or XLSX.</p>
+        <p>A getting-started guide on using language models for XBRL analysis demonstrates querying xBRL-JSON facts. It states that the approach is not intended for production use and that concepts, duplicate facts and periods must be checked. A separate Python package, <code>xbrl-filings-api</code> 1.0, wraps the public API and downloads packages, XHTML and JSON. It was not tested for this note and is not an ESRS codebook.</p>
+      </section>
+
+      <section class="code-section" id="missing">
+        <h2>5. Gaps in the official guidance</h2>
+        <p>No single official plain-language handbook takes a filing package from <code>filings.xbrl.org</code> through narrative sectioning and ESRS coding. The available materials assume knowledge of XBRL, XML and namespaces, or they describe the data model rather than the research instrument.</p>
+        <p>The materials also lack an official ESRS conformance rubric, a rule for adjudicating ambiguous disclosures and a documented reliability statistic for hand coding. The ESRS Index in a report is a locator supplied by the preparer, not an independent verification. A taxonomy supplies concepts and labels; it does not set a scoring rule.</p>
+      </section>
+
+      <section class="code-section" id="protocol">
+        <h2>6. Requirements for a coding protocol</h2>
+        <p>A usable protocol would need to specify the ESRS datapoint set and its version, the reporting year and the benchmark universe. It would define 0/1 coding at datapoint level, with explicit rules for partial disclosure, immateriality, phase-in relief and ambiguous evidence. It would require page or section anchors, double coding of a sample, adjudication of disagreements and a stated reliability statistic.</p>
+        <p>Those choices would turn the taxonomy into a measurement instrument. Without them, the count would record what a coder noticed rather than what a firm disclosed.</p>
+      </section>
+
+      <div class="source-block">
+        <p class="micro-label">Sources</p>
+        <p>ESMA, <a href="https://www.esma.europa.eu/document/esef-reporting-manual" target="_blank" rel="noopener noreferrer">ESEF Reporting Manual</a> (ESMA32-60-254, update October 2025), <a href="https://www.esma.europa.eu/document/esef-taxonomy-2025" target="_blank" rel="noopener noreferrer">ESEF Taxonomy 2025</a> and <a href="https://www.esma.europa.eu/press-news/esma-news/esma-support-esef-implementation-updated-taxonomy" target="_blank" rel="noopener noreferrer">the updated-taxonomy announcement</a> (21 April 2026).</p>
+        <p>EFRAG, <a href="https://xbrl.efrag.org/downloads/ESRS-Set1-XBRL-Taxonomy.zip" target="_blank" rel="noopener noreferrer">ESRS Set 1 XBRL Taxonomy</a> (30 August 2024), its <a href="https://xbrl.efrag.org/downloads/ESRS-Set1-XBRL-Taxonomy-Explanatory-Note-and-Basis-for-Conclusions.pdf" target="_blank" rel="noopener noreferrer">explanatory note</a> and the <a href="https://www.efrag.org/en/projects/esrs-xbrl-taxonomy/exposure-draft-consultation" target="_blank" rel="noopener noreferrer">2026 exposure-draft consultation</a>.</p>
+        <p>XBRL International, <a href="https://www.xbrl.org/WGN/inlineXBRL-part0/WGN-2015-12-09/inlineXBRL-part0-WGN-2015-12-09.html" target="_blank" rel="noopener noreferrer">Inline XBRL Part 0: Primer 1.1</a>, <a href="https://www.xbrl.org/news/designing-html-for-inline-xbrl-updated-guidance/" target="_blank" rel="noopener noreferrer">Designing HTML for Inline XBRL</a>, <a href="https://www.xbrl.org/Specification/xbrl-json/REC-2021-10-13+errata-2023-04-19/xbrl-json-REC-2021-10-13+corrected-errata-2023-04-19.html" target="_blank" rel="noopener noreferrer">xBRL-JSON 1.0</a> and the <a href="https://www.xbrl.org/a-getting-started-guide-experimenting-with-llms-for-xbrl-analysis/" target="_blank" rel="noopener noreferrer">LLM analysis guide</a>.</p>
+        <p>Arelle, <a href="https://arelle.readthedocs.io/en/2.21.3/plugins/popular/save_loadable_oim.html" target="_blank" rel="noopener noreferrer">Save Loadable OIM</a>; <a href="https://pypi.org/project/xbrl-filings-api/" target="_blank" rel="noopener noreferrer">xbrl-filings-api 1.0</a>.</p>
+      </div>
+
+      <section class="page-actions" aria-label="Related pages">
+        <a class="text-link" href="csrd-filing-package.html"><span aria-hidden="true">←</span> Previous: Inside a CSRD filing package</a>
+        <a class="arrow-link" href="csrd-conformance-gap-measure.html">Next: Measuring the CSRD conformance gap <span aria-hidden="true">→</span></a>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-reads">
+      <p class="micro-label">Pinned reads</p>
+      <ul>
+        <li><a href="https://www.generalist.com/p/hummingbird" target="_blank" rel="noopener noreferrer">The Best Venture Firm You've Never Heard Of</a> <span class="source">The Generalist, Dec 2023</span></li>
+        <li><a href="https://www.generalist.com/p/ai-and-the-burden-of-knowledge" target="_blank" rel="noopener noreferrer">AI and the Burden of Knowledge</a> <span class="source">The Generalist, Jun 2023</span></li>
+      </ul>
+    </div>
+    <div class="footer-meta">
+      <p><a href="mailto:anindya.mutsuddy@gmail.com">Email</a> <span aria-hidden="true">·</span> <a href="https://linkedin.com/in/anindyamutsuddy" target="_blank" rel="noopener noreferrer">LinkedIn</a></p>
+      <p>Antwerp, Belgium <span aria-hidden="true">·</span> Last edited 20 December 2026</p>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>

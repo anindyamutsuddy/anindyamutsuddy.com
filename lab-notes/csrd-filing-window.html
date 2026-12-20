@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The CSRD filing window: what filings.xbrl.org returns · Anindya Mutsuddy</title>
+<meta name="description" content="What the public XBRL filing index contains for period ends in 2024–2026, where its coverage stops, and why a listing is not a firm-year panel.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://anindyamutsuddy.com/lab-notes/csrd-filing-window.html">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<meta name="theme-color" content="#FAF4ED">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://anindyamutsuddy.com/lab-notes/csrd-filing-window.html">
+<meta property="og:title" content="The CSRD filing window: what filings.xbrl.org returns · Anindya Mutsuddy">
+<meta property="og:description" content="What the public XBRL filing index contains for period ends in 2024–2026, where its coverage stops, and why a listing is not a firm-year panel.">
+<meta property="og:image" content="https://anindyamutsuddy.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The CSRD filing window: what filings.xbrl.org returns · Anindya Mutsuddy">
+<meta name="twitter:description" content="What the public XBRL filing index contains for period ends in 2024–2026, where its coverage stops, and why a listing is not a firm-year panel.">
+<meta name="twitter:image" content="https://anindyamutsuddy.com/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="detail code-page lab-note-page">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="page">
+
+  <header class="site-header">
+    <a class="wordmark" href="../index.html">Anindya Mutsuddy</a>
+    <nav class="contact-nav" aria-label="Contact">
+      <a href="mailto:anindya.mutsuddy@gmail.com">Email</a>
+      <a href="https://linkedin.com/in/anindyamutsuddy" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="mailto:anindya.mutsuddy@gmail.com?subject=CV%20Request%20%E2%80%93%20Anindya%20Mutsuddy&amp;body=Hi%20Anindya%2C%0A%0AI%20came%20across%20your%20profile%20and%20would%20love%20to%20receive%20your%20CV.%0A%0ABest%20regards%2C">Request CV</a>
+    </nav>
+  </header>
+  <div class="rule" role="presentation"></div>
+
+  <p class="backlink"><a href="../index.html#lab-notes"><span aria-hidden="true">←</span> Lab Notes</a></p>
+
+  <main id="main" class="detail">
+    <article class="code-article">
+      <header class="case-header">
+        <p class="eyebrow">Lab notes · CSRD conformance gap · Note 1 of 6</p>
+        <h1>The CSRD filing window: what filings.xbrl.org returns</h1>
+        <p class="deck">What the public XBRL filing index contains for period ends in 2024–2026, where its coverage stops, and why a listing is not a firm-year panel.</p>
+        <p class="status-line">Version 1.0 <span aria-hidden="true">·</span> 9 December 2026</p>
+      </header>
+
+      <div class="stat-strip">
+        <div class="stat">
+          <span class="stat-value">7,841</span>
+          <span class="stat-label">window records</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value">4,096</span>
+          <span class="stat-label">unique LEIs</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value">20</span>
+          <span class="stat-label">EU member states present</span>
+        </div>
+      </div>
+
+      <nav class="toc" aria-label="On this page">
+        <span class="micro-label">On this page</span>
+        <a href="#the-index">1. The filing index and its API</a>
+        <a href="#the-window">2. The period-end window</a>
+        <a href="#coverage">3. Coverage and output availability</a>
+        <a href="#not-a-panel">4. Scope limitations of the listing record</a>
+        <a href="#implications">5. Implications for sample construction</a>
+      </nav>
+
+      <section class="code-section" id="the-index">
+        <h2>1. The filing index and its API</h2>
+        <p><a href="https://filings.xbrl.org/" target="_blank" rel="noopener noreferrer">filings.xbrl.org</a> is XBRL International's public filing index. On 19 December 2026, the home page and the API both reported 27,924 filings. The API is a JSON:API service at <code>/api/filings</code>, with related resources for entities and validation messages. The bare <code>/api</code> root returns 404; the resource routes respond.</p>
+        <p>The documentation states a default page size of 30 and a maximum of 1,000, with pages numbered from 1. The API supports filters, sorting, <code>include=entity</code> and JSON-list forms of complex filters. Static files under <code>/indexes/filings-{YEAR}.json</code> are documented as the preferred bulk route.</p>
+        <p>A listing is an index record rather than a firm-year observation. It carries a filing identifier, period end, country, dates, links to the report, package and JSON files, and relationships to an entity and validation messages. The entity record supplies an identifier, typically an LEI, and a name. The listing has no industry, employee count, ownership or CSRD-scope flag. Report dates are inferred from tagged facts, and there is no separate language field.</p>
+      </section>
+
+      <section class="code-section" id="the-window">
+        <h2>2. The period-end window</h2>
+        <p>The yearly files partition on <code>period_end</code>. A window of period ends in calendar years 2024–2026 contains 7,841 records: 4,526 with a 2024 period end, 2,827 with 2025 and 488 with 2026. This is an operational proxy for the CSRD window, not legal CSRD scope or publication year. Non-calendar financial years can straddle calendar years, a report with a 2024 period end can be published in 2025, and the 2026 file is early for calendar-year reporters.</p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>Period end</th><th class="num">Records</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>2024</td><td class="num">4,526</td></tr>
+              <tr><td>2025</td><td class="num">2,827</td></tr>
+              <tr><td>2026</td><td class="num">488</td></tr>
+              <tr><td><strong>Window</strong></td><td class="num"><strong>7,841</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>The 7,841 records are not 7,841 companies. The window contains 4,096 unique LEIs and 7,125 unique LEI–period-end pairs. In 641 pairs, more than one report is listed, up to six; language versions and amended or repeated reports account for the duplication.</p>
+        <p>EU-present records total 4,740 across 20 member states, covering 4,198 LEI–period-end pairs and 2,041 LEIs. Non-EU records total 3,101 from the United Kingdom, Norway, Iceland and Ukraine (GB, NO, IS and UA). The repository also covers UKSEF and the Ukrainian system, so an EU member-state sample must treat these as outside its frame.</p>
+      </section>
+
+      <section class="code-section" id="coverage">
+        <h2>3. Coverage and output availability</h2>
+        <p>Seven EU member states have no rows at all: Bulgaria, Cyprus, Czechia, Germany, Ireland, Latvia and Romania (BG, CY, CZ, DE, IE, LV and RO). The source list has no entry for Bulgaria, Germany or Ireland; it lists sources for Cyprus, Czechia, Latvia and Romania. The About page warns that the repository is not complete and names Germany and Ireland among the missing countries. This is an observed coverage gap, and it cannot be assumed to be missing at random.</p>
+        <p>Download availability is uneven. Most window records have report and JSON files; fewer have a report package. Missing package URLs are not missing metadata: 1,259 window records have a report and JSON but no package URL, while 24 have a package URL but no report or JSON.</p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>Output present</th><th class="num">Records</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Report and JSON</td><td class="num">7,817</td></tr>
+              <tr><td>Report package</td><td class="num">6,582</td></tr>
+              <tr><td>Report, JSON and package</td><td class="num">6,558</td></tr>
+              <tr><td>All three, EU-present</td><td class="num">4,718 of 4,740</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Two rows in the window show that period metadata also needs checking. In each, the <code>period_end</code> value and the package filename disagree by one year. The packages were not opened to resolve the mismatch. Since the index infers dates from tagged facts, the period field should be validated before it is treated as a reporting-year variable.</p>
+        <p>The yearly files total 27,923 records, while the live API and the home page reported 27,924 on the same date. The one-record difference was not reconciled. The yearly files are the better bulk route, but the two counts are not identical at the same moment.</p>
+      </section>
+
+      <section class="code-section" id="not-a-panel">
+        <h2>4. Scope limitations of the listing record</h2>
+        <p>The index is a discovery layer rather than a finished sample: it is not deduplicated to a firm-year, does not define legal CSRD scope, and supplies neither a listed-company frame nor an ownership table. Its country counts are counts of listed report packages rather than counts of issuers. The entity relationship supplies an LEI and a name, not group structure, ownership, industry, employees or market data.</p>
+        <p>Several features of the window require further checks: duplicate LEI–period pairs, language versions, amended or repeated reports, a partly populated 2026 file, non-EU records, inferred dates and seven absent EU member states. Validation messages are technical XBRL diagnostics, not a CSRD compliance measure. The index supplies filings; outcomes and ownership require separate sources.</p>
+      </section>
+
+      <section class="code-section" id="implications">
+        <h2>5. Implications for sample construction</h2>
+        <p>The index is best treated as a route to discovery and retrieval. An EU-wide analysis would need a dated snapshot, deduplication to LEI–period pairs, an external listed-company frame, scope filters, date validation and an explicit coverage report. The 20-state coverage and the seven missing states bound inference; non-EU records should be excluded or treated as a separate regime.</p>
+        <p>The discrepancy between 27,923 and 27,924, and the inferred dates, should be carried into any build. The index can support a reproducible pull, but not an EU-wide claim on its own.</p>
+      </section>
+
+      <div class="source-block">
+        <p class="micro-label">Sources</p>
+        <p>XBRL International, <a href="https://filings.xbrl.org/" target="_blank" rel="noopener noreferrer">filings.xbrl.org</a>, <a href="https://filings.xbrl.org/docs/about" target="_blank" rel="noopener noreferrer">About</a>, <a href="https://filings.xbrl.org/docs/api" target="_blank" rel="noopener noreferrer">API documentation</a> and <a href="https://filings.xbrl.org/source" target="_blank" rel="noopener noreferrer">Filing sources</a>. Accessed 19 December 2026.</p>
+        <p>Static yearly index files: <a href="https://filings.xbrl.org/indexes/filings-2024.json" target="_blank" rel="noopener noreferrer">2024</a>, <a href="https://filings.xbrl.org/indexes/filings-2025.json" target="_blank" rel="noopener noreferrer">2025</a> and <a href="https://filings.xbrl.org/indexes/filings-2026.json" target="_blank" rel="noopener noreferrer">2026</a>. Accessed 19 December 2026.</p>
+      </div>
+
+      <section class="page-actions" aria-label="Related pages">
+        <a class="arrow-link" href="csrd-filing-package.html">Next: Inside a CSRD filing package <span aria-hidden="true">→</span></a>
+        <a class="text-link" href="../index.html#lab-notes"><span aria-hidden="true">←</span> Back to Lab Notes</a>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-reads">
+      <p class="micro-label">Pinned reads</p>
+      <ul>
+        <li><a href="https://www.generalist.com/p/hummingbird" target="_blank" rel="noopener noreferrer">The Best Venture Firm You've Never Heard Of</a> <span class="source">The Generalist, Dec 2023</span></li>
+        <li><a href="https://www.generalist.com/p/ai-and-the-burden-of-knowledge" target="_blank" rel="noopener noreferrer">AI and the Burden of Knowledge</a> <span class="source">The Generalist, Jun 2023</span></li>
+      </ul>
+    </div>
+    <div class="footer-meta">
+      <p><a href="mailto:anindya.mutsuddy@gmail.com">Email</a> <span aria-hidden="true">·</span> <a href="https://linkedin.com/in/anindyamutsuddy" target="_blank" rel="noopener noreferrer">LinkedIn</a></p>
+      <p>Antwerp, Belgium <span aria-hidden="true">·</span> Last edited 20 December 2026</p>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>

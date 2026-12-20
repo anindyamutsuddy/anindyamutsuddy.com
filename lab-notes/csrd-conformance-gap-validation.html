@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Validating the CSRD conformance gap · Anindya Mutsuddy</title>
+<meta name="description" content="What the filings pilot establishes about retrieval, what it cannot establish about the gap measure, and the tests still to run.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://anindyamutsuddy.com/lab-notes/csrd-conformance-gap-validation.html">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<meta name="theme-color" content="#FAF4ED">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://anindyamutsuddy.com/lab-notes/csrd-conformance-gap-validation.html">
+<meta property="og:title" content="Validating the CSRD conformance gap · Anindya Mutsuddy">
+<meta property="og:description" content="What the filings pilot establishes about retrieval, what it cannot establish about the gap measure, and the tests still to run.">
+<meta property="og:image" content="https://anindyamutsuddy.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Validating the CSRD conformance gap · Anindya Mutsuddy">
+<meta name="twitter:description" content="What the filings pilot establishes about retrieval, what it cannot establish about the gap measure, and the tests still to run.">
+<meta name="twitter:image" content="https://anindyamutsuddy.com/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="detail code-page lab-note-page">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="page">
+
+  <header class="site-header">
+    <a class="wordmark" href="../index.html">Anindya Mutsuddy</a>
+    <nav class="contact-nav" aria-label="Contact">
+      <a href="mailto:anindya.mutsuddy@gmail.com">Email</a>
+      <a href="https://linkedin.com/in/anindyamutsuddy" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="mailto:anindya.mutsuddy@gmail.com?subject=CV%20Request%20%E2%80%93%20Anindya%20Mutsuddy&amp;body=Hi%20Anindya%2C%0A%0AI%20came%20across%20your%20profile%20and%20would%20love%20to%20receive%20your%20CV.%0A%0ABest%20regards%2C">Request CV</a>
+    </nav>
+  </header>
+  <div class="rule" role="presentation"></div>
+
+  <p class="backlink"><a href="../index.html#lab-notes"><span aria-hidden="true">←</span> Lab Notes</a></p>
+
+  <main id="main" class="detail">
+    <article class="code-article">
+      <header class="case-header">
+        <p class="eyebrow">Lab notes · CSRD conformance gap · Note 5 of 6</p>
+        <h1>Validating the CSRD conformance gap</h1>
+        <p class="deck">What the filings pilot establishes about retrieval, what it cannot establish about the gap measure, and the tests still to run.</p>
+        <p class="status-line">Version 0.1 <span aria-hidden="true">·</span> 20 December 2026</p>
+      </header>
+
+
+      <nav class="toc" aria-label="On this page">
+        <span class="micro-label">On this page</span>
+        <a href="#retrieval">1. Validation of the retrieval route</a>
+        <a href="#cannot">2. Status of construct validation</a>
+        <a href="#tests">3. Planned validation tests</a>
+        <a href="#reliability">4. Coding reliability requirements</a>
+        <a href="#existence">5. Evidence of explicit non-conformance</a>
+        <a href="#next">6. Priorities for validation</a>
+      </nav>
+
+      <section class="code-section" id="retrieval">
+        <h2>1. Validation of the retrieval route</h2>
+        <p>The pilot has completed retrieval checks. Five of five packages passed ZIP CRC verification and strict XML parsing. Raw Inline XBRL fact counts matched the xBRL-JSON fact counts in every filing: 2,329 facts in each route. Of these, 1,648 are numeric and 681 non-numeric. No ESRS or EFRAG facts were found.</p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>Check completed in the pilot</th><th>Result</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Package integrity</td><td>5 of 5 passed ZIP CRC verification and parsed as strict XML</td></tr>
+              <tr><td>Fact count, raw Inline XBRL versus xBRL-JSON</td><td>Exact agreement in 5 of 5; 2,329 facts in each route</td></tr>
+              <tr><td>Numeric versus non-numeric facts</td><td>1,648 numeric and 681 non-numeric</td></tr>
+              <tr><td>ESRS or EFRAG facts</td><td>0 in both routes</td></tr>
+              <tr><td>Corpus count, live API and home page versus yearly files</td><td>27,924 versus 27,923; one-record difference not reconciled</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>These checks validate the retrieval and fact-extraction route. They do not validate the conformance-gap construct.</p>
+      </section>
+
+      <section class="code-section" id="cannot">
+        <h2>2. Status of construct validation</h2>
+        <p>No construct validation of the gap has been performed, because no gap has been constructed. There is no firm-level value, distribution or reliability estimate. The pilot uses FY2024 and FY2025 post-CSRD statements, while the proposed measure is defined over a pre-CSRD baseline report. The pilot cannot be used to compute the measure.</p>
+      </section>
+
+      <section class="code-section" id="tests">
+        <h2>3. Planned validation tests</h2>
+        <p>Three checks are specified for a future index. None has been run, and the statements below describe design expectations rather than results. A correlation with vendor scores is expected to be positive but well below one, because the two objects are related but distinct; a correlation close to one would suggest that the index reproduces a vendor score. A correlation with firm size is expected to be strong; a weak result would signal an extraction problem. Face validity would compare a small number of firm-level values with what is known about the firms.</p>
+      </section>
+
+      <section class="code-section" id="reliability">
+        <h2>4. Coding reliability requirements</h2>
+        <p>A coding protocol is a precondition for validation. It has to specify rules for partial or ambiguous disclosure, the treatment of boilerplate, the adjudication of disagreements and a reliability statistic. Double coding of a sample and random manual verification are part of the design, but the final rules and statistic have not been fixed. A preparer's ESRS Index may help locate disclosures; it is not an independent verification of the code.</p>
+      </section>
+
+      <section class="code-section" id="existence">
+        <h2>5. Evidence of explicit non-conformance</h2>
+        <p>One pilot report records an explicit non-conformance conclusion in its own reporting and auditor language. This establishes that such variation is observable in narrative and audit text. It does not estimate its prevalence, replace a datapoint-level score or audit the legal conformity of the other four reports.</p>
+      </section>
+
+      <section class="code-section" id="next">
+        <h2>6. Priorities for validation</h2>
+        <p>The next stage is to freeze the required datapoint list and the coding protocol, code the pre-CSRD baseline reports and double-code a sample. The planned tests can then be run against the resulting values. Until those steps are complete, the gap has no construct validation.</p>
+      </section>
+
+      <div class="source-block">
+        <p class="micro-label">Sources</p>
+        <p>XBRL International, <a href="https://filings.xbrl.org/" target="_blank" rel="noopener noreferrer">filings.xbrl.org</a> and <a href="https://filings.xbrl.org/docs/about" target="_blank" rel="noopener noreferrer">About</a>. Accessed 19 December 2026.</p>
+        <p>EFRAG, <a href="https://xbrl.efrag.org/downloads/ESRS-Set1-XBRL-Taxonomy.zip" target="_blank" rel="noopener noreferrer">ESRS Set 1 XBRL Taxonomy</a> and <a href="https://xbrl.efrag.org/downloads/ESRS-Set1-XBRL-Taxonomy-Explanatory-Note-and-Basis-for-Conclusions.pdf" target="_blank" rel="noopener noreferrer">explanatory note</a> (30 August 2024).</p>
+      </div>
+
+      <section class="page-actions" aria-label="Related pages">
+        <a class="text-link" href="csrd-conformance-gap-measure.html"><span aria-hidden="true">←</span> Previous: Measuring the CSRD conformance gap</a>
+        <a class="arrow-link" href="csrd-conformance-gap-limits.html">Next: Limits of the CSRD conformance gap <span aria-hidden="true">→</span></a>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-reads">
+      <p class="micro-label">Pinned reads</p>
+      <ul>
+        <li><a href="https://www.generalist.com/p/hummingbird" target="_blank" rel="noopener noreferrer">The Best Venture Firm You've Never Heard Of</a> <span class="source">The Generalist, Dec 2023</span></li>
+        <li><a href="https://www.generalist.com/p/ai-and-the-burden-of-knowledge" target="_blank" rel="noopener noreferrer">AI and the Burden of Knowledge</a> <span class="source">The Generalist, Jun 2023</span></li>
+      </ul>
+    </div>
+    <div class="footer-meta">
+      <p><a href="mailto:anindya.mutsuddy@gmail.com">Email</a> <span aria-hidden="true">·</span> <a href="https://linkedin.com/in/anindyamutsuddy" target="_blank" rel="noopener noreferrer">LinkedIn</a></p>
+      <p>Antwerp, Belgium <span aria-hidden="true">·</span> Last edited 20 December 2026</p>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://anindyamutsuddy.com/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://anindyamutsuddy.com/</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://anindyamutsuddy.com/jv-long-run-performance.html</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://anindyamutsuddy.com/code/companies-house-parser.html</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://anindyamutsuddy.com/code/companies-house-parser-independent.html</loc><lastmod>2026-12-16</lastmod></url>
@@ -9,5 +9,11 @@
   <url><loc>https://anindyamutsuddy.com/writings/the-spreadsheet-wont-save-you.html</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://anindyamutsuddy.com/lab-notes/measurement-note-cost-of-debt.html</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://anindyamutsuddy.com/lab-notes/where-two-parsers-disagree.html</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://anindyamutsuddy.com/lab-notes/csrd-filing-window.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://anindyamutsuddy.com/lab-notes/csrd-filing-package.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://anindyamutsuddy.com/lab-notes/csrd-tagging-gap.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://anindyamutsuddy.com/lab-notes/csrd-conformance-gap-measure.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://anindyamutsuddy.com/lab-notes/csrd-conformance-gap-validation.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://anindyamutsuddy.com/lab-notes/csrd-conformance-gap-limits.html</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://anindyamutsuddy.com/work-authorization.html</loc><lastmod>2026-12-16</lastmod></url>
 </urlset>
