@@ -45,7 +45,7 @@ essay is no longer part of the site.
   manuscript is linked.
 - The Companies House work has two Code pages, a measurement note under Lab Notes
   and a parser comparison there as well.
-- Lab Notes is an oldest-first chronological list using the version date shown on
+- Lab Notes is a newest-first chronological list using the version date shown on
   each card, not grouped by project. The CSRD series has six notes covering the
   filing window, package anatomy, the ESRS tagging gap, the measure, validation
   and limits. The two Companies House notes share 14 December and remain in the
