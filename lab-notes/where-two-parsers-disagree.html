@@ -44,8 +44,7 @@
       <header class="case-header">
         <p class="eyebrow">Lab notes · Companies House iXBRL</p>
         <h1>Where two parsers disagree: 58 filings in 260,255</h1>
-        <p class="deck">An account of the filings in which the two implementations disagree.</p>
-        <p class="status-line">Version 1.0 <span aria-hidden="true">·</span> 14 December 2026</p>
+<p class="status-line">Version 1.0 <span aria-hidden="true">·</span> 14 December 2026</p>
       </header>
 
       <div class="stat-strip">
@@ -67,17 +66,17 @@
         <span class="micro-label">On this page</span>
         <a href="#what-was-compared">Comparison design</a>
         <a href="#result">Results</a>
-        <a href="#concentration">Concentration</a>
+        <a href="#concentration">Concentration of disagreement</a>
         <a href="#classes">Classes of disagreement</a>
         <a href="#measure">Consequences for the measure</a>
-        <a href="#verified">Verification</a>
+        <a href="#verified">Re-extraction check</a>
         <a href="#cannot-settle">Limits of the comparison</a>
       </nav>
 
       <section class="code-section" id="what-was-compared">
         <h2>Comparison design</h2>
-        <p>Two implementations were compared on the same archive. The two routes agree on every non-zero value in 260,197 of 260,255 filings (99.9777%). This note accounts for the remaining 58.</p>
-        <p>The input is the August 2026 Companies House monthly archive: 260,255 inline XBRL documents, parsed twice. Route one begins from <a href="https://github.com/kanedata/ixbrl-parse" target="_blank" rel="noopener noreferrer">ixbrlparse</a> (Kane Data Ltd, MIT licence), used through an adapter. Route two is <a href="../code/companies-house-parser-independent.html">a parser written for the project</a>. For each filing, the two fact sets were matched concept by concept and value by value, and non-zero disagreements were counted. Before the full pass, the comparison was gated on 2,000 documents; agreement on non-zero values in this gate was 100%.</p>
+        <p>Two implementations were compared on the same archive. The two routes agree on every non-zero value in 260,197 of 260,255 filings (99.9777%). This note examines the remaining 58.</p>
+        <p>The input is the August 2026 Companies House monthly archive: 260,255 inline XBRL documents, parsed twice. Route one uses <a href="https://github.com/kanedata/ixbrl-parse" target="_blank" rel="noopener noreferrer">ixbrlparse</a> (Kane Data Ltd, MIT licence), through an adapter. Route two is <a href="../code/companies-house-parser-independent.html">a parser written for the project</a>. For each filing, the two fact sets were matched concept by concept and value by value, and non-zero disagreements were counted. Before the full pass, the comparison was preceded by a 2,000-document gate; agreement on non-zero values in this gate was 100%.</p>
 
         <figure class="route-figure">
           <div class="route-scroll" tabindex="0" role="group" aria-label="Route diagram">
@@ -150,8 +149,8 @@
       </section>
 
       <section class="code-section" id="concentration">
-        <h2>Concentration of the disagreement</h2>
-        <p>Two filings account for 305 of the 407 disputed facts, and the ten largest account for 353. This concentration points to a small number of documents containing structures that the two parsers handle differently, rather than to systematic drift across the corpus.</p>
+        <h2>Concentration of disagreement</h2>
+        <p>Two filings account for 305 of the 407 disputed facts, and the ten largest account for 353. This concentration is consistent with a small number of documents containing structures that the two parsers handle differently; it does not indicate systematic drift across the corpus.</p>
       </section>
 
       <section class="code-section" id="classes">
@@ -180,14 +179,14 @@
       </section>
 
       <section class="code-section" id="verified">
-        <h2>Verification</h2>
-        <p>On 14 December 2026 the archive was re-extracted end to end with the production code: 260,255 documents, 577 ratios, 509/68, 388 inside 0–30, 369 after the zeros, median 9.9228. The output file is byte-identical to the published file.</p>
+        <h2>Re-extraction check</h2>
+        <p>The archive was re-extracted end to end with the production code on 14 December 2026: 260,255 documents, 577 ratios, 509/68, 388 inside 0–30, 369 after the zeros, median 9.9228. The output file is byte-identical to the published file.</p>
       </section>
 
       <section class="code-section" id="cannot-settle">
         <h2>Limits of the comparison</h2>
         <p>Both parsers were written by the same author. Independence here refers to code, not to authorship. The only external reference points are the library, written by a third party, and the Document API, which provides a different retrieval path.</p>
-        <p>The comparison reports what it found rather than why each filing differs. Filing-level diagnoses are available for the largest cases only.</p>
+        <p>The comparison reports observed differences and does not explain why each filing differs. Filing-level diagnoses are available for the largest cases only.</p>
       </section>
 
       <div class="source-block">
@@ -213,7 +212,7 @@
     </div>
     <div class="footer-meta">
       <p><a href="mailto:anindya.mutsuddy@gmail.com">Email</a> <span aria-hidden="true">·</span> <a href="https://linkedin.com/in/anindyamutsuddy" target="_blank" rel="noopener noreferrer">LinkedIn</a></p>
-    <p>Antwerp, Belgium <span aria-hidden="true">·</span> Last edited 16 December 2026</p>
+    <p>Antwerp, Belgium <span aria-hidden="true">·</span> Last edited 27 December 2026</p>
     </div>
   </footer>
 

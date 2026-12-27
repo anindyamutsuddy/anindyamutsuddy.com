@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Inside a CSRD filing package: narrative reports and no ESRS tags · Anindya Mutsuddy</title>
-<meta name="description" content="What five Belgian CSRD report packages contain, how their facts are tagged, and why the sustainability statement cannot be queried as a set of ESRS facts.">
+<meta name="description" content="What five named Belgian CSRD report packages contain, how their facts are tagged, and why the sustainability statement cannot be queried as a set of ESRS facts.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://anindyamutsuddy.com/lab-notes/csrd-filing-package.html">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
@@ -12,11 +12,11 @@
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://anindyamutsuddy.com/lab-notes/csrd-filing-package.html">
 <meta property="og:title" content="Inside a CSRD filing package: narrative reports and no ESRS tags · Anindya Mutsuddy">
-<meta property="og:description" content="What five Belgian CSRD report packages contain, how their facts are tagged, and why the sustainability statement cannot be queried as a set of ESRS facts.">
+<meta property="og:description" content="What five named Belgian CSRD report packages contain, how their facts are tagged, and why the sustainability statement cannot be queried as a set of ESRS facts.">
 <meta property="og:image" content="https://anindyamutsuddy.com/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Inside a CSRD filing package: narrative reports and no ESRS tags · Anindya Mutsuddy">
-<meta name="twitter:description" content="What five Belgian CSRD report packages contain, how their facts are tagged, and why the sustainability statement cannot be queried as a set of ESRS facts.">
+<meta name="twitter:description" content="What five named Belgian CSRD report packages contain, how their facts are tagged, and why the sustainability statement cannot be queried as a set of ESRS facts.">
 <meta name="twitter:image" content="https://anindyamutsuddy.com/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -44,8 +44,7 @@
       <header class="case-header">
         <p class="eyebrow">Lab notes · CSRD conformance gap · Note 2 of 6</p>
         <h1>Inside a CSRD filing package: narrative reports and no ESRS tags</h1>
-        <p class="deck">What five Belgian report packages contain, how their facts are tagged, and why the sustainability statement cannot be queried as a set of ESRS facts.</p>
-        <p class="status-line">Version 1.0 <span aria-hidden="true">·</span> 12 December 2026</p>
+<p class="status-line">Version 1.0 <span aria-hidden="true">·</span> 12 December 2026</p>
       </header>
 
       <div class="stat-strip">
@@ -70,35 +69,51 @@
         <a href="#report">3. The sustainability statement within the integrated report</a>
         <a href="#markup">4. Markup heterogeneity and text extraction</a>
         <a href="#facts">5. Tagged facts and namespace coverage</a>
-        <a href="#route">6. The hybrid extraction route</a>
+        <a href="#route">6. Extraction design</a>
       </nav>
 
       <section class="code-section" id="pilot">
         <h2>1. Pilot design</h2>
-        <p>The pilot draws on Belgium, which has 196 records, 80 LEIs and 115 LEI–period pairs in the window. Five report packages were selected purposively for manageable size, a mix of issuers and one FY2025 Dutch report. All five had report, JSON and package URLs, passed ZIP CRC verification and parsed as well-formed XML. This is a technical pilot, not a representative sample.</p>
+        <p>The pilot is drawn from Belgium, where the window contains 196 records, 80 LEIs and 115 LEI–period pairs. Five report packages were selected purposively for manageable size, a mix of issuers and one FY2025 Dutch report: Proximus, Umicore, Azelis, X-Fab and Galapagos. All five had report, JSON and package URLs, passed ZIP CRC verification and parsed as well-formed XML. The selection is purposive; no representativeness is claimed.</p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>Issuer and reporting year</th><th>Report member</th><th class="num">Inline facts (numeric / narrative)</th><th class="num">ESRS or EFRAG facts</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Proximus, FY2024</td><td><code>.xhtml</code></td><td class="num">502 / 151 = 653</td><td class="num">0</td></tr>
+              <tr><td>Umicore, FY2024</td><td><code>.html</code></td><td class="num">337 / 155 = 492</td><td class="num">0</td></tr>
+              <tr><td>Azelis, FY2024</td><td><code>.html</code></td><td class="num">306 / 145 = 451</td><td class="num">0</td></tr>
+              <tr><td>X-Fab, FY2024</td><td><code>.xhtml</code></td><td class="num">242 / 96 = 338</td><td class="num">0</td></tr>
+              <tr><td>Galapagos, FY2025</td><td><code>.xhtml</code> (Dutch)</td><td class="num">261 / 134 = 395</td><td class="num">0</td></tr>
+              <tr><td><strong>Total</strong></td><td></td><td class="num"><strong>1,648 / 681 = 2,329</strong></td><td class="num"><strong>0</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
       </section>
 
       <section class="code-section" id="package">
         <h2>2. Report-package structure</h2>
-        <p>Each package has <code>META-INF/catalog.xml</code> and <code>META-INF/taxonomyPackage.xml</code>, one report member under <code>reports/</code>, and an issuer extension taxonomy directory. The extension directory contains an <code>.xsd</code> file and linkbases such as <code>_cal.xml</code>, <code>_def.xml</code>, <code>_lab-en.xml</code>, <code>_pre.xml</code> and sometimes <code>_ref.xml</code>. One package also includes <code>META-INF/reportPackage.json</code>.</p>
-        <p>There is no separate management-report file and no separate sustainability-statement file. Each package contains one report document. Two report members end in <code>.html</code> and three in <code>.xhtml</code>; the <code>.html</code> members are also well-formed XHTML/XML with Inline XBRL. A file filter that accepts only <code>.xhtml</code> would miss valid reports.</p>
+        <p>Each of the five packages contains <code>META-INF/catalog.xml</code> and <code>META-INF/taxonomyPackage.xml</code>, one report member under <code>reports/</code>, and an issuer extension taxonomy directory. The extension directory contains an <code>.xsd</code> file and linkbases such as <code>_cal.xml</code>, <code>_def.xml</code>, <code>_lab-en.xml</code>, <code>_pre.xml</code> and sometimes <code>_ref.xml</code>. X-Fab's package also includes <code>META-INF/reportPackage.json</code>.</p>
+        <p>Neither a separate management-report file nor a separate sustainability-statement file is present. Each package contains one report document. Umicore and Azelis file <code>.html</code> report members; Proximus, X-Fab and Galapagos file <code>.xhtml</code> members. The <code>.html</code> members are also well-formed XHTML/XML with Inline XBRL. A file filter that accepts only <code>.xhtml</code> would miss valid reports.</p>
       </section>
 
       <section class="code-section" id="report">
         <h2>3. The sustainability statement within the integrated report</h2>
-        <p>The report member is the integrated annual report, not a management-report container. In one pilot report, the sustainability statement and the management report are separate top-level parts of the same XHTML document, and the statement precedes the management report. The package does not provide a clean <code>managementReport</code> element around the statement.</p>
-        <p>One report includes an ESRS Index that maps datapoint identifiers to sections of the annual report. Some entries point outside the sustainability statement, to the corporate governance statement or to the report on activities. The index is a preparer-supplied locator, not tagged data and not independent verification of conformance.</p>
+        <p>The report member is an integrated annual report rather than a management-report container. In Proximus's FY2024 filing, the Sustainability Statement and the Management Report are separate top-level parts of the same XHTML document; the statement precedes the management report, and the package provides no clean <code>managementReport</code> element around it. Proximus places a 137-page Sustainability Statement at pp. 84–220 and an ESRS Index at p. 415. Umicore's FY2024 filing contains a section headed “Sustainability statements” with semantic headings for ESRS 2 and the thematic standards, together with an appendix ESRS disclosure index. Azelis's FY2024 filing contains a “Sustainability statement” covering general disclosures, a double-materiality assessment and sections for E1, S1, S2, S4 and G1. Galapagos's FY2025 Dutch <em>Jaarverslag</em> contains a <em>Duurzaamheidsverklaring</em> beginning at p. 31, with general, environmental, social, governance and entity-specific information.</p>
+        <p>The ESRS Index in the Proximus filing maps datapoint identifiers to sections of the annual report. Some entries point outside the Sustainability Statement, to the corporate governance statement or to the report on activities. Such an index is a preparer-supplied locator, not tagged data and not independent verification of conformance.</p>
+        <p>X-Fab's FY2024 filing is a boundary case rather than an ESRS statement. The chapter headed “Sustainability at X-FAB” states that “full alignment with CSRD requirements has not yet been achieved” and that the company would rely on the GRI Standards. The statutory auditor's report reproduced in the filing states that the double materiality assessment required under ESRS 2/IRO-1 “has not yet been completed” and that the board used standards other than ESRS, so the sustainability information did not comply with the relevant Belgian requirement. This note records the filing's reporting and audit language; it does not independently audit that conclusion or the other four filings.</p>
       </section>
 
       <section class="code-section" id="markup">
         <h2>4. Markup heterogeneity and text extraction</h2>
-        <p>Markup differs across filers. One pilot report is a PDF-derived layout XHTML file with 254,849 <code>span</code> elements and 26,054 <code>div</code> elements but no <code>h1</code>–<code>h6</code> headings and no <code>p</code> elements. Its text is split across glyph-level spans. Inserting spaces between all text nodes fragments words; concatenating adjacent nodes produces readable prose. The same file contains 8,314 <code>ix:continuation</code> elements, so naïve tag stripping would also break narrative facts.</p>
-        <p>Of the remaining four reports, two expose semantic heading hierarchies and two use span-and-div layouts without heading tags. One report declares Dutch as its language. A single generic extractor is unlikely to work across these documents. A usable pipeline needs page or section anchors, careful handling of continuation elements and regression tests by generator.</p>
+        <p>Markup varies across the five filers. Proximus's report member is a PDF-derived layout XHTML file with 254,849 <code>span</code> elements and 26,054 <code>div</code> elements but no <code>h1</code>–<code>h6</code> headings and no <code>p</code> elements. Its text is split across glyph-level spans. Inserting spaces between all text nodes fragments words; concatenating adjacent nodes produces readable prose. The same file contains 8,314 <code>ix:continuation</code> elements, so naïve tag stripping would also break narrative facts.</p>
+        <p>Umicore and Azelis expose semantic heading hierarchies (349 and 328 <code>h1</code>–<code>h6</code> elements respectively). X-Fab and Galapagos use span-and-div layouts without heading tags: X-Fab has 38,543 <code>span</code> and 23,848 <code>div</code> elements, and Galapagos has 17,874 <code>div</code> elements. Galapagos declares Dutch (<code>xml:lang="nl"</code>). A single generic extractor is unlikely to work across these documents.</p>
       </section>
 
       <section class="code-section" id="facts">
         <h2>5. Tagged facts and namespace coverage</h2>
-        <p>The raw Inline XBRL facts and the xBRL-JSON facts were counted independently and agree exactly in all five filings.</p>
+        <p>The raw Inline XBRL and xBRL-JSON fact counts agree exactly in all five filings.</p>
         <div class="table-wrap">
           <table class="data-table">
             <thead>
@@ -113,19 +128,20 @@
             </tbody>
           </table>
         </div>
-        <p>The only concept namespaces used were <code>ifrs-full</code> and the issuer extension. No raw document declared an EFRAG or ESRS namespace, and no concept name contained <code>esrs</code> or <code>efrag</code>. Searches for “ESRS”, “EFRAG” and “CSRD” returned prose, headings and auditor language, not tagged sustainability datapoints.</p>
-        <p>Zero ESRS facts is not a compliance result. It reflects the absence of a mandatory ESRS tagging route in the period, not the absence of disclosure. The xBRL-JSON files contain only tagged facts and have no document outline or section positions, so they cannot return the conformance gap.</p>
+        <p>The only concept namespaces used were <code>ifrs-full</code> and the issuer extension. X-Fab also declares the <code>esef_cor</code> namespace but uses no fact from it. No raw document declared an EFRAG or ESRS namespace, and no concept name contained <code>esrs</code> or <code>efrag</code>. Searches for “ESRS”, “EFRAG” and “CSRD” returned prose, headings and auditor language, not tagged sustainability datapoints.</p>
+        <p>The absence of ESRS facts is not a compliance finding. It reflects the absence of a mandatory ESRS tagging route in the period, not an absence of disclosure. X-Fab's auditor conclusion, discussed above, is a narrative and audit outcome rather than an XBRL fact. The xBRL-JSON files contain only tagged facts and have no document outline or section positions; they cannot return the conformance gap.</p>
       </section>
 
       <section class="code-section" id="route">
-        <h2>6. The hybrid extraction route</h2>
-        <p>In practice, the route is hybrid: xBRL-JSON is the efficient source for accounting facts, while the report XHTML supplies meaning, location and the sustainability statement. Coding that statement requires a documented protocol and human judgement; it is not a field in the filing index or the JSON files.</p>
+        <h2>6. Extraction design</h2>
+        <p>The proposed extraction design combines xBRL-JSON for accounting facts with the report XHTML for narrative text and location. Coding the sustainability statement requires a documented protocol and human judgement; it is not a field in the filing index or the JSON files.</p>
       </section>
 
       <div class="source-block">
         <p class="micro-label">Sources</p>
         <p>XBRL International, <a href="https://filings.xbrl.org/" target="_blank" rel="noopener noreferrer">filings.xbrl.org</a>, <a href="https://filings.xbrl.org/docs/about" target="_blank" rel="noopener noreferrer">About</a> and <a href="https://filings.xbrl.org/docs/api" target="_blank" rel="noopener noreferrer">API documentation</a>. Accessed 19 December 2026.</p>
         <p>XBRL International, <a href="https://www.xbrl.org/Specification/xbrl-json/REC-2021-10-13+errata-2023-04-19/xbrl-json-REC-2021-10-13+corrected-errata-2023-04-19.html" target="_blank" rel="noopener noreferrer">xBRL-JSON 1.0</a> and <a href="https://www.xbrl.org/WGN/inlineXBRL-part0/WGN-2015-12-09/inlineXBRL-part0-WGN-2015-12-09.html" target="_blank" rel="noopener noreferrer">Inline XBRL Part 0: Primer 1.1</a>.</p>
+        <p>Pilot report packages: <a href="https://filings.xbrl.org/549300CWRXC5EP004533/2024-12-31/ESEF/BE/2/549300CWRXC5EP004533-2024-12-31-0-en.zip" target="_blank" rel="noopener noreferrer">Proximus FY2024</a>; <a href="https://filings.xbrl.org/529900F3AIQECS8ZSV61/2024-12-31/ESEF/BE/1/UMIC-2024-12-31-en.zip" target="_blank" rel="noopener noreferrer">Umicore FY2024</a>; <a href="https://filings.xbrl.org/699400M9RRMTV264FM70/2024-12-31/ESEF/BE/1/699400M9RRMTV264FM70-2024-12-31-en.zip" target="_blank" rel="noopener noreferrer">Azelis FY2024</a>; <a href="https://filings.xbrl.org/5493003UDPENPUQBJH65/2024-12-31/ESEF/BE/1/xfab-2024-12-31-en.zip" target="_blank" rel="noopener noreferrer">X-Fab FY2024</a>; <a href="https://filings.xbrl.org/549300QKJ78IY0IOV655/2025-12-31/ESEF/BE/0/549300QKJ78IY0IOV655-2025-12-31.zip" target="_blank" rel="noopener noreferrer">Galapagos FY2025</a>.</p>
       </div>
 
       <section class="page-actions" aria-label="Related pages">
@@ -145,7 +161,7 @@
     </div>
     <div class="footer-meta">
       <p><a href="mailto:anindya.mutsuddy@gmail.com">Email</a> <span aria-hidden="true">·</span> <a href="https://linkedin.com/in/anindyamutsuddy" target="_blank" rel="noopener noreferrer">LinkedIn</a></p>
-      <p>Antwerp, Belgium <span aria-hidden="true">·</span> Last edited 20 December 2026</p>
+      <p>Antwerp, Belgium <span aria-hidden="true">·</span> Last edited 27 December 2026</p>
     </div>
   </footer>
 

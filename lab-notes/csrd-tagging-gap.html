@@ -44,8 +44,7 @@
       <header class="case-header">
         <p class="eyebrow">Lab notes · CSRD conformance gap · Note 3 of 6</p>
         <h1>The ESRS tagging gap: rulebooks, taxonomies and the hand-coding route</h1>
-        <p class="deck">What ESMA, EFRAG and XBRL International provide, what they do not, and what a hand-coding protocol must specify.</p>
-        <p class="status-line">Version 1.0 <span aria-hidden="true">·</span> 15 December 2026</p>
+<p class="status-line">Version 1.0 <span aria-hidden="true">·</span> 15 December 2026</p>
       </header>
 
 
@@ -61,38 +60,38 @@
 
       <section class="code-section" id="gap">
         <h2>1. Absence of ESRS-tagged facts</h2>
-        <p>All five pilot filings lack ESRS or EFRAG facts. That result cannot be read as non-compliance. The mandatory tagging route was suspended, the ESRS Set 1 taxonomy published in 2024 never entered into force, and the 2026 draft taxonomy does not make tagging mandatory. The absence reflects the state of the reporting infrastructure. It does not establish that the firms failed to disclose sustainability information.</p>
-        <p>The measure therefore requires coding from narrative. The taxonomy and filing materials define the datapoint universe, but they do not supply a ready-made conformance score.</p>
+        <p>None of the five pilot filings contains ESRS or EFRAG facts. This absence does not constitute evidence of non-compliance. The mandatory tagging route was suspended; the ESRS Set 1 taxonomy published in 2024 never entered into force; and the 2026 draft taxonomy does not make tagging mandatory. The absence reflects the state of the reporting infrastructure and does not establish that the firms failed to disclose sustainability information.</p>
+        <p>The measure therefore requires coding from narrative text. The taxonomy and filing materials define the datapoint universe but do not supply a ready-made conformance score.</p>
       </section>
 
       <section class="code-section" id="esef">
         <h2>2. The ESEF framework and IFRS reporting</h2>
-        <p>The ESMA <em>ESEF Reporting Manual</em> (ESMA32-60-254, update October 2025) is a 59-page guide to preparing ESEF documents and issuer extension taxonomies. It addresses XHTML and the markup of IFRS consolidated financial statements. A search of its extracted text found no occurrence of “sustainability” or “ESRS”.</p>
-        <p>The ESEF Taxonomy 2025 was published on 21 April 2026 and supports issuers preparing IFRS consolidated financial statements. ESMA stated that it did not plan to amend the ESEF RTS or taxonomy in 2026. This is the accounting taxonomy relevant to the IFRS facts, not an ESRS tagging standard.</p>
+        <p>The ESMA <em>ESEF Reporting Manual</em> (ESMA32-60-254, update October 2025) is a 59-page guide to preparing ESEF documents and issuer extension taxonomies. It addresses XHTML and the markup of IFRS consolidated financial statements. A text search found no occurrence of “sustainability” or “ESRS”.</p>
+        <p>The ESEF Taxonomy 2025 was published on 21 April 2026 and supports issuers preparing IFRS consolidated financial statements. ESMA stated that it did not plan to amend the ESEF RTS or taxonomy in 2026. This is the accounting taxonomy relevant to the IFRS facts and not an ESRS tagging standard.</p>
       </section>
 
       <section class="code-section" id="efrag">
         <h2>3. The ESRS taxonomy</h2>
-        <p>EFRAG published the ESRS Set 1 XBRL Taxonomy on 30 August 2024 with a 96-page explanatory note and basis for conclusions. The package is a dictionary of elements and labels for ESRS datapoints. The accompanying note states that EFRAG was asked to develop the digital taxonomy while ESMA would define tagging rules and the Commission would adopt them. The 2024 package did not itself impose a legal tagging mandate.</p>
-        <p>A revised draft taxonomy was issued for public consultation on 17 September 2026. The consultation closed on 11 November 2026, with final technical advice expected by the end of 2026. The draft note states that publication does not itself make digital tagging mandatory and that the 2024 taxonomy never went into force. For the reports in the window, the ESRS taxonomy is a source of concepts and labels, not a source of tagged sustainability facts.</p>
+        <p>EFRAG published the ESRS Set 1 XBRL Taxonomy on 30 August 2024 with a 96-page explanatory note and basis for conclusions. The package is a dictionary of elements and labels for ESRS datapoints. The accompanying note states that EFRAG was asked to develop the digital taxonomy, ESMA would define tagging rules, and the Commission would adopt them. The 2024 package did not itself impose a legal tagging mandate.</p>
+        <p>A revised draft taxonomy was issued for public consultation on 17 September 2026. The consultation closed on 11 November 2026, with final technical advice expected by the end of 2026. The draft note states that publication does not itself make digital tagging mandatory and that the 2024 taxonomy never went into force. For the reports in the window, the ESRS taxonomy is a source of concepts and labels rather than a source of tagged sustainability facts.</p>
       </section>
 
       <section class="code-section" id="formats">
         <h2>4. Format specifications and processing tools</h2>
         <p>XBRL International provides the format specifications and some practical guidance. <em>Inline XBRL Part 0: Primer 1.1</em> describes how instance data are embedded in HTML or XHTML and how <code>ix:continuation</code> joins split narrative. The <em>Designing HTML for Inline XBRL</em> note was updated in November 2024 and covers performance, text-block tags and HTML/XHTML compatibility. The xBRL-JSON 1.0 recommendation defines the <code>facts</code> object and its dimensions. Arelle's <em>Save Loadable OIM</em> documentation gives a route from a filing archive to JSON, CSV or XLSX.</p>
-        <p>A getting-started guide on using language models for XBRL analysis demonstrates querying xBRL-JSON facts. It states that the approach is not intended for production use and that concepts, duplicate facts and periods must be checked. A separate Python package, <code>xbrl-filings-api</code> 1.0, wraps the public API and downloads packages, XHTML and JSON. It was not tested for this note and is not an ESRS codebook.</p>
+        <p>A guide to using language models for XBRL analysis demonstrates querying xBRL-JSON facts. It states that the approach is not intended for production use and that concepts, duplicate facts and periods must be checked. A separate Python package, <code>xbrl-filings-api</code> 1.0, wraps the public API and downloads packages, XHTML and JSON. It was not tested for this note and is not an ESRS codebook.</p>
       </section>
 
       <section class="code-section" id="missing">
         <h2>5. Gaps in the official guidance</h2>
-        <p>No single official plain-language handbook takes a filing package from <code>filings.xbrl.org</code> through narrative sectioning and ESRS coding. The available materials assume knowledge of XBRL, XML and namespaces, or they describe the data model rather than the research instrument.</p>
-        <p>The materials also lack an official ESRS conformance rubric, a rule for adjudicating ambiguous disclosures and a documented reliability statistic for hand coding. The ESRS Index in a report is a locator supplied by the preparer, not an independent verification. A taxonomy supplies concepts and labels; it does not set a scoring rule.</p>
+        <p>No official plain-language handbook was identified in the materials reviewed that takes a filing package at <code>filings.xbrl.org</code> through narrative sectioning to ESRS coding. The available materials assume knowledge of XBRL, XML and namespaces, or they describe the data model rather than the research instrument.</p>
+        <p>No official ESRS conformance rubric, rule for adjudicating ambiguous disclosures or documented reliability statistic for hand coding was identified in the materials reviewed. An ESRS Index in a report is a locator supplied by the preparer rather than independent verification. A taxonomy supplies concepts and labels but does not establish a scoring rule.</p>
       </section>
 
       <section class="code-section" id="protocol">
         <h2>6. Requirements for a coding protocol</h2>
-        <p>A usable protocol would need to specify the ESRS datapoint set and its version, the reporting year and the benchmark universe. It would define 0/1 coding at datapoint level, with explicit rules for partial disclosure, immateriality, phase-in relief and ambiguous evidence. It would require page or section anchors, double coding of a sample, adjudication of disagreements and a stated reliability statistic.</p>
-        <p>Those choices would turn the taxonomy into a measurement instrument. Without them, the count would record what a coder noticed rather than what a firm disclosed.</p>
+        <p>A coding protocol requires specification of the ESRS datapoint set and its version, the reporting year and the benchmark universe. It must define 0/1 coding at datapoint level, with explicit rules for partial disclosure, immateriality, phase-in relief and ambiguous evidence. It requires page or section anchors, double coding of a sample, adjudication of disagreements and a stated reliability statistic.</p>
+        <p>These choices would convert the taxonomy into a measurement instrument. In their absence, the count would record what a coder noticed rather than what a firm disclosed.</p>
       </section>
 
       <div class="source-block">
@@ -120,7 +119,7 @@
     </div>
     <div class="footer-meta">
       <p><a href="mailto:anindya.mutsuddy@gmail.com">Email</a> <span aria-hidden="true">·</span> <a href="https://linkedin.com/in/anindyamutsuddy" target="_blank" rel="noopener noreferrer">LinkedIn</a></p>
-      <p>Antwerp, Belgium <span aria-hidden="true">·</span> Last edited 20 December 2026</p>
+      <p>Antwerp, Belgium <span aria-hidden="true">·</span> Last edited 27 December 2026</p>
     </div>
   </footer>
 

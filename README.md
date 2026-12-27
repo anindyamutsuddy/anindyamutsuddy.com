@@ -1,4 +1,4 @@
-# anindyamutsuddy.com: 20 December 2026
+# anindyamutsuddy.com: 27 December 2026
 
 A static rebuild of the personal site. The folder is the whole site: upload its
 contents to the repository root when it is ready to publish.
@@ -22,6 +22,7 @@ contents to the repository root when it is ready to publish.
 | `lab-notes/csrd-conformance-gap-measure.html` | CSRD lab note 4: measuring the conformance gap |
 | `lab-notes/csrd-conformance-gap-validation.html` | CSRD lab note 5: validating the conformance gap |
 | `lab-notes/csrd-conformance-gap-limits.html` | CSRD lab note 6: limits of the conformance gap |
+| `lab-notes/csrd-filing-map.html` | CSRD companion note: national portals, populations and coverage |
 | `work-authorization.html` | Belgian work authorisation explainer |
 | `404.html` | Not found |
 
@@ -42,22 +43,33 @@ essay is no longer part of the site.
   published.
 - The SSRN paper lists all six authors. The undergraduate CGPA is 3.51 / 4.00.
 - The CSRD working paper is listed in Research with an abstract; no public
-  manuscript is linked.
+  manuscript is linked. The public card attributes the two-year postponement to
+  Directive (EU) 2025/794 and records the national exemption after FY2024.
 - The Companies House work has two Code pages, a measurement note under Lab Notes
   and a parser comparison there as well.
 - Lab Notes is a newest-first chronological list using the version date shown on
   each card, not grouped by project. The CSRD series has six notes covering the
   filing window, package anatomy, the ESRS tagging gap, the measure, validation
-  and limits. The two Companies House notes share 14 December and remain in the
-  order measurement note, then parser comparison.
-- The CSRD series uses public source material and reports only the aggregate
-  pilot. It does not name pilot issuers, publish package hashes or local paths,
-  or disclose the working paper's internal design.
+  and limits, plus a separate companion note on the legal calendar, national
+  filing portals, reporting populations and coverage. The two Companies House
+  notes share 14 December and remain in the order measurement note, then parser
+  comparison.
+- The CSRD series uses public source material. Note 2 names the five Belgian
+  pilot issuers and reproduces the X-Fab FY2024 reporting and auditor language
+  with attribution. It does not publish package hashes, local paths or the
+  working paper's internal feasibility audit.
 - Version dates for the first three CSRD notes are 9, 12 and 15 December 2026.
-  All six were built and last edited on 20 December 2026. Page "Last edited" and
-  sitemap dates record the actual page edits, not the version dates.
-- Pages changed on 20 December 2026 carry a page-level "Last edited" date and a
+  The six were built on 20 December 2026 and last edited on 27 December 2026.
+  The companion note is Version 1.0, dated 27 December 2026. Page "Last edited"
+  and sitemap dates record actual page edits, not the version dates.
+- Pages changed on 27 December 2026 carry a page-level "Last edited" date and a
   matching sitemap `lastmod`. The earlier version dates are separate.
+- Lab Notes pages omit the deck or subtitle under the H1. The home-card summaries
+  remain as navigation text.
+- Lab Notes report observations, scoped inferences and explicitly labelled design
+  proposals. Recommendations and evaluative framing are excluded; there is no
+  Implications section. Note 1 closes with Sampling constraints, and the former
+  validation-priorities section in Note 5 has been removed.
 - Both Code pages use the technical-note structure: scope, data model, processing,
   code map, error analysis, validation and limitations.
 - The site does not republish the local `.key` or machine paths from the parser
